@@ -13,3 +13,5 @@ Live at **https://jjuuansee.github.io/**
 ## Stack
 
 Plain HTML, CSS and a little JavaScript, with no build step and no trackers. Fonts (Inter, JetBrains Mono) are self-hosted. Diagrams are hand-made SVG. The wind-turbine chart uses synthetic data because the real data is confidential.
+
+Diagrams are regenerated with `python3 tools/make_figures.py assets/img`.
