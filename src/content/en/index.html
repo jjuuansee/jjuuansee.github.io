@@ -1,0 +1,189 @@
+<!--
+title: Juan Sebastián Paroli Costa — Data Analyst & Machine Learning
+description: Portfolio of Juan Sebastián Paroli Costa: Data Analyst and AI & Data Science Engineering student in Montevideo. End-to-end ML projects in privacy-preserving face recognition, wind-turbine anomaly detection and medical imaging.
+og_title: Juan Sebastián Paroli Costa — Data Analyst & Machine Learning
+og_description: End-to-end ML projects: encrypted face recognition, wind-turbine early warning, chest X-ray classification.
+-->
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span> Montevideo, Uruguay · Open to opportunities</p>
+        <h1>Juan Sebastián Paroli<br><span class="soft">Data analyst building ML that holds up.</span></h1>
+        <p class="lede">I build end-to-end machine-learning systems, from raw sensor streams and medical images to models that are <b>evaluated honestly</b> and <b>explained clearly</b>. Data Analyst (UCU, 2026), AI &amp; Data Science Engineering student, and Teaching Assistant in Machine Learning.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+          <a class="btn" href="https://www.linkedin.com/in/juan-sebastian-paroli-costa" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/jjuuansee" rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+          <a class="btn" data-email href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+        </div>
+      </div>
+      <img class="portrait" src="{{a}}assets/img/juan-paroli.webp" width="220" height="220" alt="Portrait of Juan Sebastián Paroli Costa">
+    </div>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>3</b><span>end-to-end ML projects, documented</span></div>
+        <div class="stat"><b>28</b><span>wind turbines monitored, no labels</span></div>
+        <div class="stat"><b>128-bit</b><span>encrypted face matching</span></div>
+        <div class="stat"><b>2</b><span>ML courses as Teaching Assistant</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>Selected work</h2><p>Three end-to-end projects. Each case study covers the problem, the data, what I tried and how it was measured.</p></div>
+
+      <div class="projects">
+        <article class="project reveal">
+          <a class="visual" href="{{h}}projects/privacy-first-face-recognition.html" tabindex="-1" aria-hidden="true">
+            <img src="{{img}}face-thumb.svg" alt="" loading="lazy" width="800" height="500">
+          </a>
+          <div>
+            <div class="meta-line"><span class="n">01</span><span>2026 – present</span><span>UCU · client project</span></div>
+            <h3><a href="{{h}}projects/privacy-first-face-recognition.html">Privacy-first face recognition</a></h3>
+            <p>Real-time face recognition that runs entirely on-device and matches people against an <strong>encrypted gallery</strong>: embeddings are compared with homomorphic encryption and are never stored in readable form.</p>
+            <div class="metrics">
+              <div class="metric"><b>~2·10⁻⁶</b><span>error vs. plaintext matching</span></div>
+              <div class="metric"><b>128-bit</b><span>CKKS security level</span></div>
+              <div class="metric"><b>30 fps</b><span>live view on a CPU</span></div>
+            </div>
+            <ul class="tags"><li>Python</li><li>ONNX Runtime</li><li>SCRFD</li><li>ArcFace</li><li>CKKS · TenSEAL</li><li>YOLO11</li><li>OpenCV</li></ul>
+            <div class="links">
+              <a class="read" href="{{h}}projects/privacy-first-face-recognition.html">Read case study</a>
+              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (client work) · walkthrough on request</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="visual" href="{{h}}projects/wind-turbine-anomaly-detection.html" tabindex="-1" aria-hidden="true">
+            <img src="{{img}}wind-thumb.svg" alt="" loading="lazy" width="800" height="500">
+          </a>
+          <div>
+            <div class="meta-line"><span class="n">02</span><span>2026</span><span>Industry challenge</span></div>
+            <h3><a href="{{h}}projects/wind-turbine-anomaly-detection.html">Wind-turbine vibration anomaly detection</a></h3>
+            <p>An unsupervised early-warning layer over the vibration sensors a 28-turbine fleet already has. It learns each machine's own normal for every wind regime and raises a notice only when several sensors at the same spot agree.</p>
+            <div class="metrics">
+              <div class="metric"><b>9 / 19</b><span>alarms anticipated on held-out turbines</span></div>
+              <div class="metric"><b>0.34</b><span>false alarms per healthy turbine-year</span></div>
+              <div class="metric"><b>0</b><span>failure labels used to train</span></div>
+            </div>
+            <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>Parquet</li><li>Streamlit</li><li>Grafana</li><li>Docker</li></ul>
+            <div class="links">
+              <a class="read" href="{{h}}projects/wind-turbine-anomaly-detection.html">Read case study</a>
+              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (confidential data)</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <a class="visual photo" href="{{h}}projects/chest-xray-pneumonia-detection.html" tabindex="-1" aria-hidden="true">
+            <img src="{{a}}assets/img/xray-thumb.webp" alt="" loading="lazy" width="480" height="234">
+          </a>
+          <div>
+            <div class="meta-line"><span class="n">03</span><span>2026</span><span>Deep Learning · UCU</span></div>
+            <h3><a href="{{h}}projects/chest-xray-pneumonia-detection.html">Chest X-ray pneumonia detection</a></h3>
+            <p>A pediatric chest X-ray classifier with a patient-grouped, leakage-free evaluation, an EfficientNet-B2 soft-voting ensemble and Grad-CAM. The case study includes a post-mortem on why the internal score did not transfer to an external test set.</p>
+            <div class="metrics">
+              <div class="metric"><b>0.992</b><span>F1, held-out internal test</span></div>
+              <div class="metric"><b>0.869</b><span>F1, external test (prior shift)</span></div>
+              <div class="metric"><b>24</b><span>configs swept, tracked in MLflow</span></div>
+            </div>
+            <ul class="tags"><li>PyTorch</li><li>timm</li><li>EfficientNet-B2</li><li>Albumentations</li><li>MLflow</li><li>Grad-CAM</li></ul>
+            <div class="links">
+              <a class="read" href="{{h}}projects/chest-xray-pneumonia-detection.html">Read case study</a>
+              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (course work) · available on request</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>Experience &amp; education</h2></div>
+      <ol class="timeline">
+        <li class="reveal">
+          <span class="when">Feb 2026 – now</span>
+          <div>
+            <h3>Teaching Assistant, Machine Learning &amp; Mathematics for ML</h3>
+            <span class="org">Universidad Católica del Uruguay</span>
+            <p>I support students in classification, ensemble methods and model evaluation, and in the math underneath: linear algebra, matrix decompositions, SVD and optimization. I design hands-on Python labs with NumPy, SciPy and scikit-learn and grade them with automated tests and written feedback.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">Aug 2026</span>
+          <div>
+            <h3>Data Analyst <span class="badge">DEGREE</span></h3>
+            <span class="org">Universidad Católica del Uruguay</span>
+            <p>Intermediate degree awarded within the AI &amp; Data Science Engineering program.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2024 – now</span>
+          <div>
+            <h3>B.Sc. Engineering in Artificial Intelligence &amp; Data Science</h3>
+            <span class="org">Universidad Católica del Uruguay</span>
+            <p>Machine Learning, Deep Learning, Mathematics for ML, Symbolic AI, Algorithms &amp; Data Structures, Data Engineering, Databases, Business Intelligence, Probability &amp; Statistics, Inferential Statistics, Secure Software Development.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="when">2024</span>
+          <div>
+            <h3>AI &amp; Data Science Challenge</h3>
+            <span class="org">CEIBAL</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>Skills &amp; tooling</h2></div>
+      <div class="skills">
+        <div class="skill reveal"><h3>Programming</h3><ul><li>Python</li><li>SQL</li><li>R</li><li>Git</li></ul></div>
+        <div class="skill reveal"><h3>ML &amp; AI</h3><ul><li>scikit-learn</li><li>PyTorch</li><li>timm</li><li>OpenCV</li><li>ONNX Runtime</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>MLflow</li></ul></div>
+        <div class="skill reveal"><h3>Data</h3><ul><li>ETL pipelines</li><li>API integration</li><li>Data warehousing</li><li>Dimensional modeling</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Parquet</li></ul></div>
+        <div class="skill reveal"><h3>Visualization</h3><ul><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>ggplot2</li><li>Streamlit</li><li>Grafana</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>About</h2></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I like problems where the hard part is <b>being honest about the data</b>: splitting X-rays by patient so a model cannot memorize people, digging into why a 0.99 internal score fell to 0.87 on new data, learning a turbine's baseline only on months verified as healthy, or refusing to calibrate a face-matching threshold when there are no impostor pairs to measure it on.</p>
+          <p>Teaching Machine Learning every week has made me better at explaining results to people who were not in the room, and stricter when reviewing my own work. I'm looking for a team where I can keep building data and ML systems end to end, and learn from people who do it well.</p>
+        </div>
+        <ul class="facts reveal">
+          <li><span>Based in</span><b>Montevideo, Uruguay</b></li>
+          <li><span>Degree</span><b>Data Analyst · UCU, 2026</b></li>
+          <li><span>Studying</span><b>AI &amp; Data Science Eng.</b></li>
+          <li><span>Currently</span><b>TA in Machine Learning</b></li>
+          <li><span>Languages</span><b>Spanish (native) · English</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap reveal">
+      <h2>Let's talk.</h2>
+      <p>I'm open to roles in data analysis and machine learning. Email is the fastest way to reach me.</p>
+      <div class="cta">
+        <a class="btn primary" data-email href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send me an email</a>
+        <a class="btn" href="https://www.linkedin.com/in/juan-sebastian-paroli-costa" rel="me noopener" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://github.com/jjuuansee" rel="me noopener" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </section>

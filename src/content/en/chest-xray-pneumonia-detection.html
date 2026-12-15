@@ -1,0 +1,122 @@
+<!--
+title: Chest X-ray pneumonia detection — Juan Sebastián Paroli Costa
+description: Case study: pediatric chest X-ray classification with a patient-grouped split, an EfficientNet-B2 soft-voting ensemble, Grad-CAM, and a post-mortem on why an in-distribution F1 of 0.992 became 0.869 on the external test.
+og_title: Chest X-ray pneumonia detection — case study
+og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, and an honest look at distribution shift.
+-->
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="{{h}}index.html#work">← All projects</a>
+      <p class="eyebrow">Project 03 · Computer vision · Medical imaging</p>
+      <h1>Chest X-ray pneumonia detection</h1>
+      <p class="lede">A pediatric chest X-ray classifier (normal vs. pneumonia) built around a <b>leakage-free evaluation</b>, plus the most useful part of the project: understanding why a near-perfect internal score did not carry over to an external test set.</p>
+      <dl class="meta-grid">
+        <div><dt>Context</dt><dd>Final challenge of the Deep Learning course, UCU (Kaggle-style competition)</dd></div>
+        <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
+        <div><dt>Timeline</dt><dd>Jun 2026</dd></div>
+        <div><dt>Stack</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+      </dl>
+      <div class="glance">
+        <div class="metric"><b>0.992</b><span>F1 on the held-out internal test (same distribution)</span></div>
+        <div class="metric"><b>0.869</b><span>F1 on the external test set (different distribution)</span></div>
+        <div class="metric"><b>24</b><span>configurations in the augmentation × loss × sampler sweep</span></div>
+        <div class="metric"><b>5,232</b><span>labeled training images, ~2.9 pneumonia per normal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="figure-hero reveal">
+      <img src="{{img}}xray-pipeline.svg" alt="Protocol diagram: patient-grouped split, four augmentation recipes, EfficientNet-B2 transfer learning, a top-5 soft-voting ensemble, and a threshold chosen on validation before a single evaluation on test." width="1120" height="250">
+      <figcaption>The evaluation protocol. Every decision is made on validation; the internal test set is used once.</figcaption>
+    </figure>
+
+    <div class="case">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#split">A split without leakage</a></li>
+          <li><a href="#model">Model and training</a></li>
+          <li><a href="#sweep">What the sweep showed</a></li>
+          <li><a href="#results">Internal results</a></li>
+          <li><a href="#gradcam">Where the model looks</a></li>
+          <li><a href="#shift">The external test</a></li>
+          <li><a href="#learned">What I'd do differently</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="problem">The problem</h2>
+        <p>Classify pediatric chest X-rays as <strong>normal</strong> or <strong>pneumonia</strong>, scored by F1 with pneumonia as the positive class. The labeled set has 5,232 images (1,349 normal, 3,883 pneumonia), so accuracy is misleading: always answering “pneumonia” already scores 74%.</p>
+
+        <h2 id="split">A split without leakage</h2>
+        <p>The dataset has <strong>several images per patient</strong>: about 2.4 per patient on the pneumonia side, and up to 30 for one person. A random image-level split puts the same child in train and test, and the model gets rewarded for recognizing people instead of disease.</p>
+        <p>So the data was split with <code>StratifiedGroupKFold</code>, stratified by class and <strong>grouped by patient</strong>, into 70 / 20 / 10 (train / validation / internal test), and the split was saved to disk so every experiment used the same one. Augmentation is applied to training images only.</p>
+
+        <h2 id="model">Model and training</h2>
+        <ul>
+          <li><strong>EfficientNet-B2</strong> pretrained on ImageNet (~7.7 M parameters): enough capacity for ~5k images, and it fits on a free T4 GPU at batch 32.</li>
+          <li><strong>Two-stage fine-tuning</strong>: first only the new classification head with the backbone frozen, then the whole network at a 10× lower learning rate. AdamW, weight decay 1e-4, cosine annealing.</li>
+          <li><strong>Four augmentation recipes</strong>, from minimal (A: flips and small rotations) to aggressive (D), including a radiology-specific one (C: CLAHE, elastic and grid distortion).</li>
+          <li><strong>Three ways to handle imbalance</strong>: plain cross-entropy, class-weighted cross-entropy and focal loss, each with and without a weighted random sampler.</li>
+          <li>Every run was logged to <strong>MLflow</strong> (parameters, per-epoch metrics, confusion matrix and checkpoint).</li>
+        </ul>
+
+        <h2 id="sweep">What the sweep showed</h2>
+        <p>The full grid (4 augmentations × 3 losses × sampler on/off = <strong>24 runs</strong>) was trained on a short budget to compare cheaply. Three findings:</p>
+        <ul>
+          <li><strong>Moderate augmentation wins.</strong> B and C led on average; the aggressive recipe D erased diagnostic signal and the minimal one under-regularized.</li>
+          <li><strong>The imbalance tricks did not help.</strong> The best single model used plain cross-entropy with no sampler. Focal loss was the worst on average, and the sampler raised the floor but not the ceiling.</li>
+          <li><strong>The architecture was not the bottleneck.</strong> All 24 runs landed between 0.966 and 0.986 F1, so the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
+        </ul>
+
+        <h2 id="results">Internal results</h2>
+        <p>The decision threshold was chosen on validation and applied <strong>once</strong> to the internal test set (508 images):</p>
+        <table>
+          <thead><tr><th>Model</th><th class="num">F1 (internal test)</th></tr></thead>
+          <tbody>
+            <tr><td>Best single model (aug B, plain CE)</td><td class="num">0.986</td></tr>
+            <tr class="hl"><td>Top-5 soft-voting ensemble</td><td class="num">0.992</td></tr>
+          </tbody>
+        </table>
+        <div class="cm" role="table" aria-label="Confusion matrix of the ensemble on the internal test set">
+          <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
+          <div class="h">Normal</div><div class="ok"><b>120</b>true neg.</div><div class="bad"><b>2</b>false pos.</div>
+          <div class="h">Pneumonia</div><div class="bad"><b>4</b>false neg.</div><div class="ok"><b>382</b>true pos.</div>
+        </div>
+        <p>Precision 0.995, recall 0.990, specificity 0.984. Test-time augmentation lowered F1 slightly, so it was left out.</p>
+
+        <h2 id="gradcam">Where the model looks</h2>
+        <figure>
+          <img src="{{a}}assets/img/xray-gradcam.webp" alt="Four panels: a normal chest X-ray and its Grad-CAM heatmap, then a pneumonia X-ray and its Grad-CAM heatmap concentrated on the lung field." width="974" height="234" loading="lazy">
+          <figcaption>Grad-CAM examples: a normal case (left pair) and a pneumonia case (right pair). Brighter regions contributed more to the prediction.</figcaption>
+        </figure>
+        <p>Grad-CAM was used to check that predictions come from the lungs rather than from text markers or borders. Error analysis showed that <strong>three of the four missed pneumonias were viral</strong>, which tends to look more diffuse than bacterial pneumonia.</p>
+
+        <h2 id="shift">The external test: 0.992 became 0.869</h2>
+        <p>The competition scored a separate, official test set of 624 images. There, the production ensemble (the same recipe retrained on ~95% of the labeled data) scored <strong>F1 = 0.869</strong>. Working backwards from the submission:</p>
+        <ul>
+          <li><strong>Recall stayed high</strong> (≈ 0.98): almost every pneumonia was still caught.</li>
+          <li><strong>Precision fell to ≈ 0.78</strong>: about 100 normal X-rays were flagged as pneumonia.</li>
+        </ul>
+        <p>The cause was a <strong>prior shift</strong>. Training data is 74% pneumonia; the external test is 62.5%. The model learned to expect more positives, and the threshold, chosen on a validation set with the same 74% prior, could not reveal the problem. The internal split, while leakage-free, came from the same distribution as training, so it measured something easier than the real target.</p>
+        <div class="callout"><p>The lesson I took from it: <strong>a held-out set only tells you about the distribution it was drawn from.</strong> A clean split prevents leakage, but it does not anticipate a shift in the data the model will face.</p></div>
+
+        <h2 id="learned">What I'd do differently</h2>
+        <ol>
+          <li><strong>Calibrate before cutting</strong> (temperature or Platt scaling) and set the threshold for the expected positive rate, not the training prior.</li>
+          <li><strong>Diversify the ensemble across architectures</strong> (e.g. EfficientNet + DenseNet + ConvNeXt). Five models of the same network make correlated errors; the +0.006 they added in-distribution did not transfer.</li>
+          <li><strong>Spend effort where there is headroom.</strong> Once every configuration scores 0.97–0.99 internally, further tuning there is noise. Calibration, diversity and native resolution (260 px for B2) were the levers left.</li>
+          <li><strong>Treat a near-perfect score as a question</strong>, and estimate the realistic ceiling on data that looks like the target before trusting it.</li>
+        </ol>
+        <p>Also worth stating plainly: this is a course project on a single public dataset, not a medical device, and it was never validated on clinical data.</p>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="More projects">
+      <a href="{{h}}projects/wind-turbine-anomaly-detection.html"><small>← Previous</small>Wind-turbine anomaly detection</a>
+      <a href="{{h}}projects/privacy-first-face-recognition.html"><small>Next →</small>Privacy-first face recognition</a>
+    </nav>
+  </div>

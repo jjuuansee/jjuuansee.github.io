@@ -1,0 +1,124 @@
+<!--
+title: Privacy-first face recognition — Juan Sebastián Paroli Costa
+description: Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.
+og_title: Privacy-first face recognition — case study
+og_description: On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.
+-->
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="{{h}}index.html#work">← All projects</a>
+      <p class="eyebrow">Project 01 · Computer vision · Privacy engineering</p>
+      <h1>Privacy-first face recognition</h1>
+      <p class="lede">Face recognition that runs entirely on the user's machine and decides <b>“same person or not”</b> against a gallery it cannot read: every stored embedding is encrypted with CKKS homomorphic encryption, and the comparison happens on ciphertexts.</p>
+      <dl class="meta-grid">
+        <div><dt>Context</dt><dd>3rd-year project, Universidad Católica del Uruguay, with an external client</dd></div>
+        <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
+        <div><dt>Timeline</dt><dd>Aug 2026 – present</dd></div>
+        <div><dt>Stack</dt><dd>Python · ONNX Runtime · InsightFace · TenSEAL / SEAL · YOLO11 · OpenCV</dd></div>
+      </dl>
+      <div class="glance">
+        <div class="metric"><b>~2·10⁻⁶</b><span>max. error of encrypted vs. plaintext similarity</span></div>
+        <div class="metric"><b>128-bit</b><span>security of the CKKS parameters</span></div>
+        <div class="metric"><b>~20 ms</b><span>per identity, per encrypted query, on CPU</span></div>
+        <div class="metric"><b>Local</b><span>by default: frames, embeddings and gallery stay on the machine</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="figure-hero reveal">
+      <img src="{{img}}face-pipeline.svg" alt="Pipeline diagram: detect, track, align, quality gate, embed; then encrypt the query, compute encrypted dot products, decrypt the scores, apply threshold and margin, and vote per track." width="1120" height="470">
+      <figcaption>The live loop. Steps 1–5 turn a camera frame into a 512-number face embedding; steps 6–10 compare it with the gallery without ever decrypting what is stored.</figcaption>
+    </figure>
+
+    <div class="case">
+      <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#encrypted">Encrypted matching</a></li>
+          <li><a href="#realtime">Making it real-time</a></li>
+          <li><a href="#threshold">Choosing the threshold</a></li>
+          <li><a href="#privacy">Privacy by design</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#next">Limitations &amp; next steps</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="problem">The problem</h2>
+        <p>Most face-recognition systems store a <em>face embedding</em> (a vector of 512 numbers) instead of the photo, as if that were private. It is not: embeddings can be inverted into a recognizable face, so a leaked gallery leaks faces.</p>
+        <p>Our research question was concrete: <strong>does the distance between two faces survive encryption?</strong> If it does, a system can decide “same person” without ever seeing a real embedding.</p>
+        <p>In September 2026 the project got a client: a team that wanted a camera on a quadruped robot to recognize people against a whitelist in real time. That added hard constraints: CPU only, no cloud, and a live view that does not stutter.</p>
+
+        <h2 id="approach">Approach</h2>
+        <ol>
+          <li><strong>Detect</strong> faces with SCRFD-10G (box plus five landmarks per face).</li>
+          <li><strong>Track</strong> each face across frames with an IoU tracker, so decisions can be pooled per person.</li>
+          <li><strong>Align</strong> the face to a canonical 112 × 112 crop with a similarity transform (Umeyama) on the landmarks.</li>
+          <li><strong>Quality gate</strong>: reject crops that are out of focus, too dark, too small or too rotated before they can produce a bad match. Enrollment uses stricter thresholds than live recognition, because at enrollment you can simply take another photo.</li>
+          <li><strong>Embed</strong> with ArcFace (w600k_r50) into a unit-length 512-d vector, so cosine similarity is a dot product.</li>
+        </ol>
+        <p>A YOLO11 person detector keeps the name attached to the <em>body</em>: once a face is recognized, the identity stays with that person when they turn around, and comes back without flickering to “unknown” when the face is visible again. One name can never be on two people at once.</p>
+
+        <h2 id="encrypted">Encrypted matching</h2>
+        <p>The gallery stores each person's embedding encrypted with <strong>CKKS</strong> (TenSEAL on Microsoft SEAL) and each name encrypted with AES-256-GCM. A query works in three steps:</p>
+        <ol>
+          <li>The client normalizes the live embedding and encrypts it with CKKS.</li>
+          <li>The gallery side, which only has the public context and ciphertexts, computes the <strong>encrypted dot product</strong> against every identity.</li>
+          <li>The client, the only party with the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
+        </ol>
+        <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2·10⁻⁶</strong>, far below any decision threshold.</p></div>
+
+        <h2 id="realtime">Making it real-time on a CPU</h2>
+        <p>On CPU, SCRFD takes ~470–590 ms per frame and ArcFace ~260 ms per face, which would freeze a naive loop. Instead:</p>
+        <ul>
+          <li>The camera is read on its own thread at 30 fps; detection and embedding run asynchronously on another.</li>
+          <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5–8 ms per frame), so the window stays at 30 fps while the detector delivers 2–3 results per second.</li>
+          <li>Each result arrives late, so it is propagated from the frame it analyzed to the current one before being drawn, so the box never jumps.</li>
+          <li>Decisions are made by a <strong>majority vote over the last N readings of each track</strong>, which absorbs single-frame mistakes.</li>
+        </ul>
+
+        <h2 id="threshold">Choosing the threshold</h2>
+        <p>In access control the two errors do not cost the same: letting a stranger in is worse than asking the owner to try again. So the threshold is not tuned for accuracy. The default criterion fixes a maximum tolerable <strong>FAR</strong> (false accept rate, 0.001 by default) and picks the most permissive threshold that respects it. The evaluation tool reports FAR, FRR, EER, TAR@FAR, ROC/AUC and the identity pairs most likely to be confused.</p>
+        <p>With a single enrolled identity there are no impostor pairs, so the threshold <em>cannot</em> be calibrated. The tools say so explicitly instead of returning an invented number.</p>
+
+        <h2 id="privacy">Privacy by design</h2>
+        <p>“Privacy-first” is a set of concrete decisions in the code, not a label:</p>
+        <ul>
+          <li>Nothing is written to disk unless explicitly requested, and recognized names are not logged.</li>
+          <li>One command purges every biometric artifact.</li>
+          <li>By default, the only internet connection is downloading the model weights, once. An optional cloud-GPU mode for demos removes keys, gallery and transcripts from the remote machine with one command.</li>
+          <li>A phone camera can be used as input only over the local network, encrypted and protected by an access code.</li>
+          <li>An optional voice extension transcribes speech locally (Whisper) and stores it encrypted per identity, keyed by the encrypted embedding rather than by name. Audio never touches the disk, and a phrase is attributed only to the person whose lips were moving.</li>
+        </ul>
+
+        <h2 id="results">Results</h2>
+        <table>
+          <thead><tr><th>What</th><th class="num">Measured</th></tr></thead>
+          <tbody>
+            <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2·10⁻⁶ error</td></tr>
+            <tr><td>Security level of the CKKS parameters</td><td class="num">128-bit</td></tr>
+            <tr><td>Cost of an encrypted query</td><td class="num">~20 ms per identity (CPU)</td></tr>
+            <tr><td>Live view while detector runs at 2–3 results/s</td><td class="num">30 fps</td></tr>
+          </tbody>
+        </table>
+        <p>On the client's own videos, with a single reference photo, the system identified the registered person in one video and did not confuse anyone else with them. In the other video it missed the person, who appears far from the camera: a resolution problem, not a matching one.</p>
+
+        <h2 id="next">Limitations &amp; next steps</h2>
+        <ul>
+          <li><strong>Linear cost.</strong> ~20 ms per identity is fine for a whitelist of dozens of people, not thousands. Packing several identities into the slots of one CKKS ciphertext would cut that cost.</li>
+          <li><strong>One process.</strong> Client and gallery already talk only through serialized bytes, but still run in the same process. Splitting them over the network is the next step towards a real deployment.</li>
+          <li><strong>Enrollment photos</strong> are still stored in plaintext as the source for rebuilding the gallery.</li>
+          <li><strong>Distant faces</strong> fall below the useful resolution. Higher-resolution crops for small faces would help on the robot.</li>
+        </ul>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="More projects">
+      <a href="{{h}}projects/chest-xray-pneumonia-detection.html"><small>← Previous</small>Chest X-ray pneumonia detection</a>
+      <a href="{{h}}projects/wind-turbine-anomaly-detection.html"><small>Next →</small>Wind-turbine anomaly detection</a>
+    </nav>
+  </div>

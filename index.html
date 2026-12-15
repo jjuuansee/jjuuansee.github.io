@@ -7,7 +7,13 @@
 <meta name="description" content="Portfolio of Juan Sebastián Paroli Costa: Data Analyst and AI & Data Science Engineering student in Montevideo. End-to-end ML projects in privacy-preserving face recognition, wind-turbine anomaly detection and medical imaging.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/">
+<link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/">
+<link rel="alternate" hreflang="es" href="https://jjuuansee.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://jjuuansee.github.io/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://jjuuansee.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://jjuuansee.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Juan Sebastián Paroli Costa — Data Analyst & Machine Learning">
 <meta property="og:description" content="End-to-end ML projects: encrypted face recognition, wind-turbine early warning, chest X-ray classification.">
 <meta property="og:url" content="https://jjuuansee.github.io/">
@@ -19,14 +25,16 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
   (function () {
-    var t = null;
-    try { t = localStorage.getItem("theme"); } catch (e) {}
+    var d = document.documentElement, t = null, l = null;
+    try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.dataset.theme = t;
+    d.dataset.theme = t;
+    var alt = {"en": "index.html", "es": "es/index.html", "fr": "fr/index.html", "pt": "pt/index.html"};
+    if (l && l !== "en" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Juan Sebastián Paroli Costa","jobTitle":"Data Analyst","url":"https://jjuuansee.github.io/","address":{"@type":"PostalAddress","addressLocality":"Montevideo","addressCountry":"UY"},"alumniOf":"Universidad Católica del Uruguay","sameAs":["https://www.linkedin.com/in/juan-sebastian-paroli-costa","https://github.com/jjuuansee"]}
+{"@context": "https://schema.org", "@type": "Person", "name": "Juan Sebastián Paroli Costa", "jobTitle": "Data Analyst", "url": "https://jjuuansee.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"}, "alumniOf": "Universidad Católica del Uruguay", "sameAs": ["https://www.linkedin.com/in/juan-sebastian-paroli-costa", "https://github.com/jjuuansee"]}
 </script>
 </head>
 <body>
@@ -35,17 +43,28 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Juan Paroli, home"><span class="dot">JP</span> Juan Paroli</a>
-    <ul>
+    <ul class="nav-links">
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode">
-      <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+    <div class="nav-tools">
+      <details class="lang">
+        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="lang-menu">
+          <li><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="code">EN</span>English</a></li>
+          <li><a href="es/index.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
+          <li><a href="fr/index.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
+          <li><a href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
+        </ul>
+      </details>
+      <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Switch to dark theme" data-to-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 

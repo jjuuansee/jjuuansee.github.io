@@ -1,0 +1,124 @@
+<!--
+title: Reconocimiento facial con privacidad por diseño — Juan Sebastián Paroli Costa
+description: Caso de estudio: reconocimiento facial en tiempo real, en el propio equipo, que compara personas contra una galería cifrada con CKKS sin descifrar los embeddings guardados.
+og_title: Reconocimiento facial con privacidad por diseño — caso de estudio
+og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFace + cifrado homomórfico CKKS.
+-->
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="{{h}}index.html#work">← Todos los proyectos</a>
+      <p class="eyebrow">Proyecto 01 · Visión por computadora · Ingeniería de privacidad</p>
+      <h1>Reconocimiento facial con privacidad por diseño</h1>
+      <p class="lede">Reconocimiento facial que corre entero en la máquina del usuario y decide <b>“¿es la misma persona o no?”</b> contra una galería que no puede leer: cada embedding guardado está cifrado con cifrado homomórfico CKKS, y la comparación se hace sobre los datos cifrados.</p>
+      <dl class="meta-grid">
+        <div><dt>Contexto</dt><dd>Proyecto de 3.er año, Universidad Católica del Uruguay, con un cliente externo</dd></div>
+        <div><dt>Rol</dt><dd>Codesarrollador (equipo de 2)</dd></div>
+        <div><dt>Período</dt><dd>ago. 2026 – hoy</dd></div>
+        <div><dt>Stack</dt><dd>Python · ONNX Runtime · InsightFace · TenSEAL / SEAL · YOLO11 · OpenCV</dd></div>
+      </dl>
+      <div class="glance">
+        <div class="metric"><b>~2·10⁻⁶</b><span>error máximo de la similitud cifrada frente a la calculada en claro</span></div>
+        <div class="metric"><b>128 bits</b><span>de seguridad con los parámetros de CKKS</span></div>
+        <div class="metric"><b>~20 ms</b><span>por identidad y por consulta cifrada, en CPU</span></div>
+        <div class="metric"><b>Local</b><span>por defecto: cuadros, embeddings y galería no salen del equipo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="figure-hero reveal">
+      <img src="{{img}}face-pipeline.svg" alt="Diagrama del pipeline: detectar, seguir, alinear, filtrar por calidad y extraer el embedding; luego cifrar la consulta, calcular productos punto cifrados, descifrar los puntajes, aplicar umbral y margen, y votar por track." width="1120" height="470">
+      <figcaption>El bucle en vivo. Los pasos 1–5 convierten un cuadro de la cámara en un embedding facial de 512 números; los pasos 6–10 lo comparan con la galería sin descifrar nunca lo que está guardado.</figcaption>
+    </figure>
+
+    <div class="case">
+      <nav class="toc" aria-label="En esta página">
+        <p>En esta página</p>
+        <ol>
+          <li><a href="#problem">El problema</a></li>
+          <li><a href="#approach">Enfoque</a></li>
+          <li><a href="#encrypted">Comparación cifrada</a></li>
+          <li><a href="#realtime">Tiempo real</a></li>
+          <li><a href="#threshold">Cómo elegir el umbral</a></li>
+          <li><a href="#privacy">Privacidad por diseño</a></li>
+          <li><a href="#results">Resultados</a></li>
+          <li><a href="#next">Limitaciones y próximos pasos</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="problem">El problema</h2>
+        <p>La mayoría de los sistemas de reconocimiento facial guardan un <em>embedding facial</em> (un vector de 512 números) en lugar de la foto, como si eso fuera privado. No lo es: un embedding se puede invertir hasta obtener una cara reconocible, así que una galería filtrada filtra caras.</p>
+        <p>Nuestra pregunta de investigación era concreta: <strong>¿la distancia entre dos caras sobrevive al cifrado?</strong> Si sobrevive, un sistema puede decidir “es la misma persona” sin ver nunca un embedding real.</p>
+        <p>En septiembre de 2026 el proyecto sumó un cliente: un equipo que quería que una cámara montada en un robot cuadrúpedo reconociera en tiempo real a las personas de una lista autorizada. Eso agregó restricciones duras: solo CPU, nada de nube y una vista en vivo que no se trabe.</p>
+
+        <h2 id="approach">Enfoque</h2>
+        <ol>
+          <li><strong>Detectar</strong> caras con SCRFD-10G (caja y cinco puntos clave por cara).</li>
+          <li><strong>Seguir</strong> cada cara entre cuadros con un tracker IoU, para poder juntar las decisiones por persona.</li>
+          <li><strong>Alinear</strong> la cara a un recorte canónico de 112 × 112 con una transformación de similitud (Umeyama) sobre los puntos clave.</li>
+          <li><strong>Filtro de calidad</strong>: descartar recortes desenfocados, muy oscuros, muy chicos o muy girados antes de que produzcan una mala comparación. El registro usa umbrales más estrictos que el reconocimiento en vivo, porque al registrar alcanza con sacar otra foto.</li>
+          <li><strong>Extraer el embedding</strong> con ArcFace (w600k_r50): un vector de 512 dimensiones y norma 1, así la similitud coseno es un producto punto.</li>
+        </ol>
+        <p>Un detector de personas YOLO11 mantiene el nombre pegado al <em>cuerpo</em>: una vez reconocida la cara, la identidad sigue a esa persona aunque se dé vuelta, y vuelve sin parpadear a “desconocido” cuando la cara se ve de nuevo. Un mismo nombre nunca puede estar en dos personas a la vez.</p>
+
+        <h2 id="encrypted">Comparación cifrada</h2>
+        <p>La galería guarda el embedding de cada persona cifrado con <strong>CKKS</strong> (TenSEAL sobre Microsoft SEAL) y cada nombre cifrado con AES-256-GCM. Una consulta funciona en tres pasos:</p>
+        <ol>
+          <li>El cliente normaliza el embedding en vivo y lo cifra con CKKS.</li>
+          <li>El lado de la galería, que solo tiene el contexto público y los datos cifrados, calcula el <strong>producto punto cifrado</strong> contra cada identidad.</li>
+          <li>El cliente, el único con la clave secreta, descifra las similitudes, aplica umbral y margen, y descifra el nombre del ganador.</li>
+        </ol>
+        <div class="callout"><p>Parámetros: grado del polinomio 8192, módulos de coeficientes [60, 40, 40, 60] y escala 2⁴⁰, lo que da <strong>128 bits de seguridad</strong>. Medido contra el mismo cálculo en claro, el error ronda <strong>2·10⁻⁶</strong>, muy por debajo de cualquier umbral de decisión.</p></div>
+
+        <h2 id="realtime">Tiempo real en una CPU</h2>
+        <p>En CPU, SCRFD tarda ~470–590 ms por cuadro y ArcFace ~260 ms por cara, lo que congelaría un bucle ingenuo. En cambio:</p>
+        <ul>
+          <li>La cámara se lee en su propio hilo a 30 fps; la detección y el embedding corren de forma asíncrona en otro.</li>
+          <li>Las cajas siguen a cada cara y persona en <strong>cada</strong> cuadro con flujo óptico (~5–8 ms por cuadro), así la ventana se mantiene a 30 fps mientras el detector entrega 2–3 resultados por segundo.</li>
+          <li>Cada resultado llega con retraso, así que se propaga desde el cuadro que analizó hasta el actual antes de dibujarse, y la caja nunca salta.</li>
+          <li>Las decisiones se toman por <strong>mayoría sobre las últimas N lecturas de cada track</strong>, lo que absorbe errores de un solo cuadro.</li>
+        </ul>
+
+        <h2 id="threshold">Cómo elegir el umbral</h2>
+        <p>En control de acceso los dos errores no cuestan lo mismo: dejar pasar a un desconocido es peor que pedirle al dueño que lo intente de nuevo. Por eso el umbral no se ajusta por accuracy. El criterio por defecto fija un <strong>FAR</strong> máximo tolerable (tasa de falsa aceptación, 0,001 por defecto) y elige el umbral más permisivo que lo respeta. La herramienta de evaluación reporta FAR, FRR, EER, TAR@FAR, ROC/AUC y los pares de identidades con más riesgo de confundirse.</p>
+        <p>Con una sola identidad registrada no hay pares de impostores, así que el umbral <em>no se puede</em> calibrar. Las herramientas lo dicen explícitamente en lugar de devolver un número inventado.</p>
+
+        <h2 id="privacy">Privacidad por diseño</h2>
+        <p>“Privacidad por diseño” es un conjunto de decisiones concretas en el código, no una etiqueta:</p>
+        <ul>
+          <li>No se escribe nada en disco salvo que se pida explícitamente, y los nombres reconocidos no quedan en los logs.</li>
+          <li>Un solo comando borra todos los artefactos biométricos.</li>
+          <li>Por defecto, la única conexión a internet es para bajar los pesos de los modelos, una sola vez. Un modo opcional con GPU en la nube, pensado para demos, borra claves, galería y transcripciones de la máquina remota con un comando.</li>
+          <li>La cámara de un celular puede usarse como entrada solo por la red local, cifrada y protegida con un código de acceso.</li>
+          <li>Una extensión opcional de voz transcribe el habla localmente (Whisper) y la guarda cifrada por identidad, asociada al embedding cifrado y no al nombre. El audio nunca toca el disco, y una frase se atribuye solo a la persona que movía los labios.</li>
+        </ul>
+
+        <h2 id="results">Resultados</h2>
+        <table>
+          <thead><tr><th>Qué</th><th class="num">Medido</th></tr></thead>
+          <tbody>
+            <tr><td>Similitud coseno cifrada vs. en claro</td><td class="num">≈ 2·10⁻⁶ de error</td></tr>
+            <tr><td>Nivel de seguridad de los parámetros CKKS</td><td class="num">128 bits</td></tr>
+            <tr><td>Costo de una consulta cifrada</td><td class="num">~20 ms por identidad (CPU)</td></tr>
+            <tr><td>Vista en vivo mientras el detector da 2–3 resultados/s</td><td class="num">30 fps</td></tr>
+          </tbody>
+        </table>
+        <p>En videos del propio cliente, con una sola foto de referencia, el sistema identificó a la persona registrada en uno de los videos y no confundió a nadie más con ella. En el otro video no la reconoció: aparece lejos de la cámara, un problema de resolución y no de comparación.</p>
+
+        <h2 id="next">Limitaciones y próximos pasos</h2>
+        <ul>
+          <li><strong>Costo lineal.</strong> ~20 ms por identidad está bien para una lista de decenas de personas, no de miles. Empaquetar varias identidades en los slots de un mismo texto cifrado CKKS bajaría ese costo.</li>
+          <li><strong>Un solo proceso.</strong> Cliente y galería ya se comunican solo mediante bytes serializados, pero todavía corren en el mismo proceso. Separarlos en la red es el próximo paso hacia un despliegue real.</li>
+          <li><strong>Las fotos de registro</strong> todavía se guardan en claro, como fuente para reconstruir la galería.</li>
+          <li><strong>Las caras lejanas</strong> quedan por debajo de la resolución útil. Recortes de mayor resolución para caras chicas ayudarían en el robot.</li>
+        </ul>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="Más proyectos">
+      <a href="{{h}}projects/chest-xray-pneumonia-detection.html"><small>← Anterior</small>Detección de neumonía en radiografías de tórax</a>
+      <a href="{{h}}projects/wind-turbine-anomaly-detection.html"><small>Siguiente →</small>Detección de anomalías en aerogeneradores</a>
+    </nav>
+  </div>

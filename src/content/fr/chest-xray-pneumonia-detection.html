@@ -1,0 +1,122 @@
+<!--
+title: Détection de pneumonie sur radiographies thoraciques — Juan Sebastián Paroli Costa
+description: Étude de cas : classification de radiographies thoraciques pédiatriques avec un découpage groupé par patient, un ensemble d'EfficientNet-B2 par vote souple, Grad-CAM, et une analyse expliquant pourquoi un F1 de 0,992 en distribution est devenu 0,869 sur le test externe.
+og_title: Détection de pneumonie sur radiographies thoraciques — étude de cas
+og_description: Ensemble d'EfficientNet-B2, évaluation groupée par patient, Grad-CAM et un regard honnête sur le décalage de distribution.
+-->
+
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="{{h}}index.html#work">← Tous les projets</a>
+      <p class="eyebrow">Projet 03 · Vision par ordinateur · Imagerie médicale</p>
+      <h1>Détection de pneumonie sur radiographies thoraciques</h1>
+      <p class="lede">Un classifieur de radiographies thoraciques pédiatriques (normal vs. pneumonie) construit autour d'une <b>évaluation sans fuite</b>, et la partie la plus utile du projet : comprendre pourquoi un score interne quasi parfait ne s'est pas retrouvé sur un jeu de test externe.</p>
+      <dl class="meta-grid">
+        <div><dt>Contexte</dt><dd>Défi final du cours de Deep Learning, UCU (compétition de type Kaggle)</dd></div>
+        <div><dt>Rôle</dt><dd>Co-développeur (équipe de 2)</dd></div>
+        <div><dt>Période</dt><dd>juin 2026</dd></div>
+        <div><dt>Stack technique</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+      </dl>
+      <div class="glance">
+        <div class="metric"><b>0,992</b><span>F1 sur le test interne mis de côté (même distribution)</span></div>
+        <div class="metric"><b>0,869</b><span>F1 sur le jeu de test externe (autre distribution)</span></div>
+        <div class="metric"><b>24</b><span>configurations dans le balayage augmentation × loss × sampler</span></div>
+        <div class="metric"><b>5 232</b><span>images d'entraînement étiquetées, ~2,9 pneumonies pour une normale</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="figure-hero reveal">
+      <img src="{{img}}xray-pipeline.svg" alt="Schéma du protocole : découpage groupé par patient, quatre recettes d'augmentation, transfer learning avec EfficientNet-B2, un ensemble top 5 par vote souple et un seuil choisi sur la validation avant une seule évaluation sur le test." width="1120" height="250">
+      <figcaption>Le protocole d'évaluation. Toutes les décisions se prennent sur la validation ; le test interne ne sert qu'une fois.</figcaption>
+    </figure>
+
+    <div class="case">
+      <nav class="toc" aria-label="Sur cette page">
+        <p>Sur cette page</p>
+        <ol>
+          <li><a href="#problem">Le problème</a></li>
+          <li><a href="#split">Un découpage sans fuite</a></li>
+          <li><a href="#model">Modèle et entraînement</a></li>
+          <li><a href="#sweep">Ce que le balayage a montré</a></li>
+          <li><a href="#results">Résultats internes</a></li>
+          <li><a href="#gradcam">Où regarde le modèle</a></li>
+          <li><a href="#shift">Le test externe</a></li>
+          <li><a href="#learned">Ce que je ferais autrement</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="problem">Le problème</h2>
+        <p>Classer des radiographies thoraciques pédiatriques en <strong>normales</strong> ou <strong>pneumonie</strong>, avec le F1 comme métrique et la pneumonie comme classe positive. L'ensemble étiqueté compte 5 232 images (1 349 normales, 3 883 pneumonies) : l'exactitude est trompeuse, puisque répondre toujours « pneumonie » donne déjà 74 %.</p>
+
+        <h2 id="split">Un découpage sans fuite</h2>
+        <p>Le jeu de données contient <strong>plusieurs images par patient</strong> : environ 2,4 par patient côté pneumonie, et jusqu'à 30 pour une même personne. Un découpage aléatoire par image met le même enfant dans l'entraînement et dans le test, et le modèle est récompensé pour reconnaître des personnes plutôt que la maladie.</p>
+        <p>Les données ont donc été découpées avec <code>StratifiedGroupKFold</code>, stratifiées par classe et <strong>groupées par patient</strong>, en 70 / 20 / 10 (entraînement / validation / test interne), et le découpage a été enregistré pour que toutes les expériences utilisent le même. L'augmentation ne s'applique qu'aux images d'entraînement.</p>
+
+        <h2 id="model">Modèle et entraînement</h2>
+        <ul>
+          <li><strong>EfficientNet-B2</strong> préentraîné sur ImageNet (~7,7 M de paramètres) : assez de capacité pour ~5 000 images, et il tient sur un GPU T4 gratuit avec un batch de 32.</li>
+          <li><strong>Fine-tuning en deux étapes</strong> : d'abord la nouvelle tête de classification seule, backbone gelé, puis tout le réseau avec un learning rate divisé par 10. AdamW, weight decay 1e-4, cosine annealing.</li>
+          <li><strong>Quatre recettes d'augmentation</strong>, de minimale (A : retournements et légères rotations) à agressive (D), dont une propre à la radiologie (C : CLAHE, distorsions élastique et de grille).</li>
+          <li><strong>Trois façons de gérer le déséquilibre</strong> : cross-entropy simple, cross-entropy pondérée par classe et focal loss, chacune avec et sans weighted random sampler.</li>
+          <li>Chaque exécution a été enregistrée dans <strong>MLflow</strong> (paramètres, métriques par époque, matrice de confusion et checkpoint).</li>
+        </ul>
+
+        <h2 id="sweep">Ce que le balayage a montré</h2>
+        <p>La grille complète (4 augmentations × 3 losses × sampler oui/non = <strong>24 exécutions</strong>) a été entraînée avec un budget court pour comparer à moindre coût. Trois constats :</p>
+        <ul>
+          <li><strong>L'augmentation modérée gagne.</strong> B et C ont mené en moyenne ; la recette agressive D a effacé du signal diagnostique et la minimale a trop peu régularisé.</li>
+          <li><strong>Les astuces contre le déséquilibre n'ont pas aidé.</strong> Le meilleur modèle seul utilisait une cross-entropy simple, sans sampler. La focal loss a été la pire en moyenne, et le sampler a relevé le plancher mais pas le plafond.</li>
+          <li><strong>L'architecture n'était pas le goulot d'étranglement.</strong> Les 24 exécutions se situaient entre 0,966 et 0,986 de F1 ; le gain restant a donc été cherché par ensemble : les cinq meilleures configurations ont été combinées en moyennant leurs probabilités (vote souple).</li>
+        </ul>
+
+        <h2 id="results">Résultats internes</h2>
+        <p>Le seuil de décision a été choisi sur la validation et appliqué <strong>une seule fois</strong> au test interne (508 images) :</p>
+        <table>
+          <thead><tr><th>Modèle</th><th class="num">F1 (test interne)</th></tr></thead>
+          <tbody>
+            <tr><td>Meilleur modèle seul (aug B, CE simple)</td><td class="num">0,986</td></tr>
+            <tr class="hl"><td>Ensemble top 5 par vote souple</td><td class="num">0,992</td></tr>
+          </tbody>
+        </table>
+        <div class="cm" role="table" aria-label="Matrice de confusion de l'ensemble sur le test interne">
+          <div class="h"></div><div class="h">Préd. normale</div><div class="h">Préd. pneumonie</div>
+          <div class="h">Normale</div><div class="ok"><b>120</b>vrais nég.</div><div class="bad"><b>2</b>faux pos.</div>
+          <div class="h">Pneumonie</div><div class="bad"><b>4</b>faux nég.</div><div class="ok"><b>382</b>vrais pos.</div>
+        </div>
+        <p>Précision 0,995, rappel 0,990, spécificité 0,984. L'augmentation au moment du test (TTA) baissait légèrement le F1 : elle a été écartée.</p>
+
+        <h2 id="gradcam">Où regarde le modèle</h2>
+        <figure>
+          <img src="{{a}}assets/img/xray-gradcam.webp" alt="Quatre panneaux : une radiographie thoracique normale et sa carte de chaleur Grad-CAM, puis une radiographie avec pneumonie et sa carte Grad-CAM concentrée sur le champ pulmonaire." width="974" height="234" loading="lazy">
+          <figcaption>Exemples Grad-CAM : un cas normal (paire de gauche) et un cas de pneumonie (paire de droite). Les zones les plus claires ont le plus pesé dans la prédiction.</figcaption>
+        </figure>
+        <p>Grad-CAM a servi à vérifier que les prédictions viennent des poumons et non de marqueurs de texte ou des bords. L'analyse des erreurs a montré que <strong>trois des quatre pneumonies manquées étaient virales</strong>, qui ont tendance à paraître plus diffuses que les bactériennes.</p>
+
+        <h2 id="shift">Le test externe : de 0,992 à 0,869</h2>
+        <p>La compétition notait sur un jeu de test officiel distinct de 624 images. Là, l'ensemble de production (la même recette réentraînée sur ~95 % des données étiquetées) a obtenu <strong>F1 = 0,869</strong>. En remontant à partir de la soumission :</p>
+        <ul>
+          <li><strong>Le rappel est resté élevé</strong> (≈ 0,98) : presque toutes les pneumonies étaient encore détectées.</li>
+          <li><strong>La précision est tombée à ≈ 0,78</strong> : une centaine de radiographies normales ont été classées en pneumonie.</li>
+        </ul>
+        <p>La cause était un <strong>décalage de prior</strong>. Les données d'entraînement comptent 74 % de pneumonies ; le test externe, 62,5 %. Le modèle a appris à attendre plus de positifs, et le seuil, choisi sur une validation avec le même 74 %, ne pouvait pas révéler le problème. Le découpage interne, bien que sans fuite, venait de la même distribution que l'entraînement : il mesurait quelque chose de plus facile que la cible réelle.</p>
+        <div class="callout"><p>La leçon que j'en ai tirée : <strong>un jeu mis de côté ne renseigne que sur la distribution dont il est issu.</strong> Un découpage propre évite les fuites, mais n'anticipe pas un changement dans les données que le modèle rencontrera.</p></div>
+
+        <h2 id="learned">Ce que je ferais autrement</h2>
+        <ol>
+          <li><strong>Calibrer avant de couper</strong> (temperature ou Platt scaling) et fixer le seuil selon le taux de positifs attendu, pas selon le prior d'entraînement.</li>
+          <li><strong>Diversifier l'ensemble entre architectures</strong> (par ex. EfficientNet + DenseNet + ConvNeXt). Cinq modèles du même réseau font des erreurs corrélées ; le +0,006 gagné en distribution ne s'est pas transféré.</li>
+          <li><strong>Mettre l'effort là où il reste de la marge.</strong> Quand toutes les configurations obtiennent 0,97–0,99 en interne, continuer à régler là-dessus, c'est du bruit. Calibration, diversité et résolution native (260 px pour B2) étaient les leviers restants.</li>
+          <li><strong>Traiter un score quasi parfait comme une question</strong>, et estimer le plafond réaliste sur des données proches de la cible avant de s'y fier.</li>
+        </ol>
+        <p>À dire clairement aussi : c'est un projet de cours sur un seul jeu de données public, pas un dispositif médical, et il n'a jamais été validé sur des données cliniques.</p>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="Autres projets">
+      <a href="{{h}}projects/wind-turbine-anomaly-detection.html"><small>← Précédent</small>Détection d'anomalies sur éoliennes</a>
+      <a href="{{h}}projects/privacy-first-face-recognition.html"><small>Suivant →</small>Reconnaissance faciale respectueuse de la vie privée</a>
+    </nav>
+  </div>

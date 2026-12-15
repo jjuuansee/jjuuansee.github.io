@@ -2,7 +2,7 @@
 
 Personal portfolio of **Juan Sebastián Paroli Costa**: Data Analyst and AI & Data Science Engineering student at Universidad Católica del Uruguay.
 
-Live at **https://jjuuansee.github.io/**
+Live at **https://jjuuansee.github.io/** in four languages: [English](https://jjuuansee.github.io/), [Español](https://jjuuansee.github.io/es/), [Français](https://jjuuansee.github.io/fr/) and [Português](https://jjuuansee.github.io/pt/). Light and dark themes follow the system setting and can be switched from the navigation bar.
 
 ## Case studies
 
@@ -12,6 +12,17 @@ Live at **https://jjuuansee.github.io/**
 
 ## Stack
 
-Plain HTML, CSS and a little JavaScript, with no build step and no trackers. Fonts (Inter, JetBrains Mono) are self-hosted. Diagrams are hand-made SVG. The wind-turbine chart uses synthetic data because the real data is confidential.
+Plain HTML, CSS and a little JavaScript, with no trackers and nothing to install on the server. Fonts (Inter, JetBrains Mono) are self-hosted. Diagrams are hand-made SVG. The wind-turbine chart uses synthetic data because the real data is confidential.
 
-Diagrams are regenerated with `python3 tools/make_figures.py assets/img`.
+## Editing
+
+The published pages are generated, so edit the sources and rebuild:
+
+| What | Where | Rebuild |
+|---|---|---|
+| Page content, per language | `src/content/<en\|es\|fr\|pt>/*.html` | `python3 tools/build.py` |
+| Navigation, footer, language menu, `<head>` | `tools/build.py` | `python3 tools/build.py` |
+| Diagrams and their translations | `tools/make_figures.py` | `python3 tools/make_figures.py assets/img` |
+| Social preview images | `tools/make_og.py` | `python3 tools/make_og.py` (needs Chromium) |
+
+English lives at the root and the other languages under `/es/`, `/fr/` and `/pt/`. Every page links its translations with `hreflang`, and a language picked from the menu is remembered on the next visit to the English pages.

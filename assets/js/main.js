@@ -3,13 +3,35 @@
   const root = document.documentElement;
 
   // Tema claro/oscuro (el valor inicial lo pone el script en <head> para no parpadear)
-  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+  const themeButtons = document.querySelectorAll("[data-theme-toggle]");
+  const labelThemes = () => themeButtons.forEach((btn) => {
+    const label = root.dataset.theme === "dark" ? btn.dataset.toLight : btn.dataset.toDark;
+    if (label) { btn.setAttribute("aria-label", label); btn.title = label; }
+  });
+  labelThemes();
+  themeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("theme", next); } catch (_) { /* modo privado */ }
+      labelThemes();
     });
   });
+
+  // Idioma: el menú se cierra al hacer clic afuera o con Escape, y la elección se recuerda
+  const langMenu = document.querySelector("details.lang");
+  if (langMenu) {
+    document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); }
+    });
+    langMenu.querySelectorAll("a[data-lang]").forEach((a) => {
+      a.addEventListener("click", () => {
+        try { localStorage.setItem("lang", a.dataset.lang); } catch (_) { /* modo privado */ }
+        a.href = a.getAttribute("href").split("#")[0] + location.hash;
+      });
+    });
+  }
 
   // Borde de la barra al hacer scroll
   const nav = document.querySelector(".nav");

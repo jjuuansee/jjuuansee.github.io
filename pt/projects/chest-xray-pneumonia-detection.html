@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detecção de pneumonia em radiografias de tórax — Juan Sebastián Paroli Costa</title>
+<meta name="description" content="Estudo de caso: classificação de radiografias de tórax pediátricas com divisão agrupada por paciente, um ensemble de EfficientNet-B2 com soft voting, Grad-CAM e uma análise de por que um F1 de 0,992 na mesma distribuição virou 0,869 no teste externo.">
+<meta name="author" content="Juan Sebastián Paroli Costa">
+<link rel="canonical" href="https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html">
+<link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
+<link rel="alternate" hreflang="es" href="https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html">
+<link rel="alternate" hreflang="fr" href="https://jjuuansee.github.io/fr/projects/chest-xray-pneumonia-detection.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html">
+<link rel="alternate" hreflang="x-default" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Detecção de pneumonia em radiografias de tórax — estudo de caso">
+<meta property="og:description" content="Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e um olhar honesto sobre a mudança de distribuição.">
+<meta property="og:url" content="https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html">
+<meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-pt.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>
+  (function () {
+    var d = document.documentElement, t = null, l = null;
+    try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.dataset.theme = t;
+    var alt = {};
+    if (l && l !== "pt" && alt[l]) location.replace(alt[l] + location.hash);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, início"><span class="dot">JP</span> Juan Paroli</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#work">Projetos</a></li>
+      <li><a href="../index.html#experience">Experiência</a></li>
+      <li><a href="../index.html#contact">Contato</a></li>
+    </ul>
+    <div class="nav-tools">
+      <details class="lang">
+        <summary title="Idioma" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul class="lang-menu">
+          <li><a href="../../projects/chest-xray-pneumonia-detection.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
+          <li><a href="../../es/projects/chest-xray-pneumonia-detection.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
+          <li><a href="../../fr/projects/chest-xray-pneumonia-detection.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
+          <li><a href="../../pt/projects/chest-xray-pneumonia-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="true"><span class="code">PT</span>Português</a></li>
+        </ul>
+      </details>
+      <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Mudar para o tema escuro" data-to-light="Mudar para o tema claro" aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="case-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#work">← Todos os projetos</a>
+      <p class="eyebrow">Projeto 03 · Visão computacional · Imagens médicas</p>
+      <h1>Detecção de pneumonia em radiografias de tórax</h1>
+      <p class="lede">Um classificador de radiografias de tórax pediátricas (normal vs. pneumonia) construído em torno de uma <b>avaliação sem vazamento</b>, e a parte mais útil do projeto: entender por que um resultado interno quase perfeito não se repetiu em um teste externo.</p>
+      <dl class="meta-grid">
+        <div><dt>Contexto</dt><dd>Desafio final da disciplina de Deep Learning, UCU (competição no estilo Kaggle)</dd></div>
+        <div><dt>Papel</dt><dd>Codesenvolvedor (equipe de 2)</dd></div>
+        <div><dt>Período</dt><dd>jun. 2026</dd></div>
+        <div><dt>Stack</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+      </dl>
+      <div class="glance">
+        <div class="metric"><b>0,992</b><span>F1 no teste interno separado (mesma distribuição)</span></div>
+        <div class="metric"><b>0,869</b><span>F1 no teste externo (outra distribuição)</span></div>
+        <div class="metric"><b>24</b><span>configurações na varredura aumento × loss × sampler</span></div>
+        <div class="metric"><b>5.232</b><span>imagens de treino rotuladas, ~2,9 pneumonias para cada normal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="figure-hero reveal">
+      <img src="../../assets/img/pt/xray-pipeline.svg" alt="Diagrama do protocolo: divisão agrupada por paciente, quatro receitas de aumento de dados, transfer learning com EfficientNet-B2, um ensemble top-5 com soft voting e um limiar escolhido na validação antes de uma única avaliação no teste." width="1120" height="250">
+      <figcaption>O protocolo de avaliação. Todas as decisões são tomadas na validação; o teste interno é usado uma única vez.</figcaption>
+    </figure>
+
+    <div class="case">
+      <nav class="toc" aria-label="Nesta página">
+        <p>Nesta página</p>
+        <ol>
+          <li><a href="#problem">O problema</a></li>
+          <li><a href="#split">Uma divisão sem vazamento</a></li>
+          <li><a href="#model">Modelo e treino</a></li>
+          <li><a href="#sweep">O que a varredura mostrou</a></li>
+          <li><a href="#results">Resultados internos</a></li>
+          <li><a href="#gradcam">Para onde o modelo olha</a></li>
+          <li><a href="#shift">O teste externo</a></li>
+          <li><a href="#learned">O que eu faria diferente</a></li>
+        </ol>
+      </nav>
+
+      <article class="prose">
+        <h2 id="problem">O problema</h2>
+        <p>Classificar radiografias de tórax pediátricas como <strong>normais</strong> ou com <strong>pneumonia</strong>, com F1 como métrica e pneumonia como classe positiva. O conjunto rotulado tem 5.232 imagens (1.349 normais, 3.883 com pneumonia), então a acurácia engana: responder sempre “pneumonia” já dá 74%.</p>
+
+        <h2 id="split">Uma divisão sem vazamento</h2>
+        <p>O dataset tem <strong>várias imagens por paciente</strong>: cerca de 2,4 por paciente do lado da pneumonia, e até 30 para uma mesma pessoa. Uma divisão aleatória por imagem coloca a mesma criança no treino e no teste, e o modelo é recompensado por reconhecer pessoas em vez da doença.</p>
+        <p>Por isso os dados foram divididos com <code>StratifiedGroupKFold</code>, estratificando por classe e <strong>agrupando por paciente</strong>, em 70 / 20 / 10 (treino / validação / teste interno), e a divisão foi salva em disco para que todos os experimentos usassem a mesma. O aumento de dados é aplicado só às imagens de treino.</p>
+
+        <h2 id="model">Modelo e treino</h2>
+        <ul>
+          <li><strong>EfficientNet-B2</strong> pré-treinada no ImageNet (~7,7 M de parâmetros): capacidade suficiente para ~5 mil imagens, e cabe em uma GPU T4 gratuita com batch 32.</li>
+          <li><strong>Fine-tuning em duas etapas</strong>: primeiro só a nova cabeça de classificação com o backbone congelado, depois a rede inteira com learning rate 10 vezes menor. AdamW, weight decay 1e-4, cosine annealing.</li>
+          <li><strong>Quatro receitas de aumento de dados</strong>, da mínima (A: flips e rotações leves) à agressiva (D), incluindo uma específica para radiologia (C: CLAHE, distorção elástica e de grade).</li>
+          <li><strong>Três formas de lidar com o desbalanceamento</strong>: cross-entropy simples, cross-entropy ponderada por classe e focal loss, cada uma com e sem um weighted random sampler.</li>
+          <li>Cada execução foi registrada no <strong>MLflow</strong> (parâmetros, métricas por época, matriz de confusão e checkpoint).</li>
+        </ul>
+
+        <h2 id="sweep">O que a varredura mostrou</h2>
+        <p>A grade completa (4 aumentos × 3 losses × sampler sim/não = <strong>24 execuções</strong>) foi treinada com um orçamento curto para comparar sem gastar muito. Três achados:</p>
+        <ul>
+          <li><strong>O aumento moderado vence.</strong> B e C lideraram em média; a receita agressiva D apagou sinal diagnóstico e a mínima regularizou pouco.</li>
+          <li><strong>Os truques para o desbalanceamento não ajudaram.</strong> O melhor modelo individual usou cross-entropy simples e sem sampler. A focal loss foi a pior em média, e o sampler elevou o piso, mas não o teto.</li>
+          <li><strong>A arquitetura não era o gargalo.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
+        </ul>
+
+        <h2 id="results">Resultados internos</h2>
+        <p>O limiar de decisão foi escolhido na validação e aplicado <strong>uma única vez</strong> ao teste interno (508 imagens):</p>
+        <table>
+          <thead><tr><th>Modelo</th><th class="num">F1 (teste interno)</th></tr></thead>
+          <tbody>
+            <tr><td>Melhor modelo individual (aug B, CE simples)</td><td class="num">0,986</td></tr>
+            <tr class="hl"><td>Ensemble top-5 com soft voting</td><td class="num">0,992</td></tr>
+          </tbody>
+        </table>
+        <div class="cm" role="table" aria-label="Matriz de confusão do ensemble no teste interno">
+          <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
+          <div class="h">Normal</div><div class="ok"><b>120</b>verdadeiros neg.</div><div class="bad"><b>2</b>falsos pos.</div>
+          <div class="h">Pneumonia</div><div class="bad"><b>4</b>falsos neg.</div><div class="ok"><b>382</b>verdadeiros pos.</div>
+        </div>
+        <p>Precisão 0,995, recall 0,990, especificidade 0,984. O aumento de dados no teste (TTA) baixou um pouco o F1, então ficou de fora.</p>
+
+        <h2 id="gradcam">Para onde o modelo olha</h2>
+        <figure>
+          <img src="../../assets/img/xray-gradcam.webp" alt="Quatro painéis: uma radiografia de tórax normal e seu mapa de calor Grad-CAM, depois uma radiografia com pneumonia e seu mapa Grad-CAM concentrado no campo pulmonar." width="974" height="234" loading="lazy">
+          <figcaption>Exemplos de Grad-CAM: um caso normal (par da esquerda) e um com pneumonia (par da direita). As regiões mais claras pesaram mais na predição.</figcaption>
+        </figure>
+        <p>O Grad-CAM foi usado para verificar que as predições vêm dos pulmões e não de marcas de texto ou das bordas. A análise de erros mostrou que <strong>três das quatro pneumonias não detectadas eram virais</strong>, que costumam parecer mais difusas que as bacterianas.</p>
+
+        <h2 id="shift">O teste externo: de 0,992 para 0,869</h2>
+        <p>A competição avaliava com um teste oficial separado, de 624 imagens. Nele, o ensemble de produção (a mesma receita retreinada com ~95% dos dados rotulados) obteve <strong>F1 = 0,869</strong>. Reconstruindo a partir da submissão:</p>
+        <ul>
+          <li><strong>O recall continuou alto</strong> (≈ 0,98): quase todas as pneumonias ainda eram detectadas.</li>
+          <li><strong>A precisão caiu para ≈ 0,78</strong>: cerca de 100 radiografias normais foram marcadas como pneumonia.</li>
+        </ul>
+        <p>A causa foi uma <strong>mudança de prior</strong>. Os dados de treino têm 74% de pneumonia; o teste externo, 62,5%. O modelo aprendeu a esperar mais positivos, e o limiar, escolhido em uma validação com os mesmos 74%, não podia revelar o problema. A divisão interna, embora sem vazamento, vinha da mesma distribuição do treino, então media algo mais fácil do que o alvo real.</p>
+        <div class="callout"><p>A lição que tirei: <strong>um conjunto separado só informa sobre a distribuição de onde saiu.</strong> Uma divisão limpa evita vazamento, mas não antecipa uma mudança nos dados que o modelo vai enfrentar.</p></div>
+
+        <h2 id="learned">O que eu faria diferente</h2>
+        <ol>
+          <li><strong>Calibrar antes de cortar</strong> (temperature ou Platt scaling) e definir o limiar pela taxa de positivos esperada, não pelo prior do treino.</li>
+          <li><strong>Diversificar o ensemble entre arquiteturas</strong> (por exemplo, EfficientNet + DenseNet + ConvNeXt). Cinco modelos da mesma rede cometem erros correlacionados; o +0,006 que somaram na mesma distribuição não se transferiu.</li>
+          <li><strong>Colocar o esforço onde há margem.</strong> Quando todas as configurações dão 0,97–0,99 internamente, continuar ajustando ali é ruído. Calibração, diversidade e resolução nativa (260 px para a B2) eram as alavancas que restavam.</li>
+          <li><strong>Tratar um resultado quase perfeito como uma pergunta</strong>, e estimar o teto realista com dados parecidos com o alvo antes de confiar nele.</li>
+        </ol>
+        <p>Também vale dizer com clareza: é um projeto de disciplina sobre um único dataset público, não um dispositivo médico, e nunca foi validado com dados clínicos.</p>
+      </article>
+    </div>
+
+    <nav class="next" aria-label="Mais projetos">
+      <a href="../projects/wind-turbine-anomaly-detection.html"><small>← Anterior</small>Detecção de anomalias em aerogeradores</a>
+      <a href="../projects/privacy-first-face-recognition.html"><small>Próximo →</small>Reconhecimento facial com privacidade desde a concepção</a>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Juan Sebastián Paroli Costa</span>
+    <span><a href="../index.html#contact">Entre em contato</a></span>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
