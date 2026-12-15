@@ -8,7 +8,7 @@
 
 Qué revisa:
   1. Build: build.py corre (en una copia temporal, sin tocar el repo ni git) y lo publicado está al día con src/.
-  2. HTML: etiquetas sin cerrar, ids duplicados, marcadores {{...}} sin reemplazar, JSON-LD válido.
+  2. HTML: etiquetas sin cerrar, ids duplicados, marcadores {{...}} sin reemplazar, JSON-LD válido, cada logo con su <symbol>.
   3. Enlaces y recursos: links internos y anclas #id, img/css/js/fuentes, url() del CSS, recursos del JS,
      relación de aspecto de las imágenes y archivos de assets/ que nadie usa.
   4. SEO: <html lang> por carpeta, canonical, hreflang recíproco con x-default, og:*, un solo <h1>, título y descripción.
@@ -430,6 +430,17 @@ def check_html(rep, pages):
                     json.loads(raw)
                 except ValueError as e:
                     rep.error("html", pg.where(n.line), f"JSON-LD inválido: {e}")
+        # logos (tools/logos.py): cada <use href="#logo-…"> necesita su <symbol> en el sprite de la misma página
+        symbols = {n.get("id") for n in pg.root.find_all("symbol")}
+        used = set()
+        for n in pg.root.find_all("use"):
+            ref = n.get("href") or n.get("xlink:href")
+            if ref.startswith("#logo-"):
+                used.add(ref[1:])
+                if ref[1:] not in symbols:
+                    rep.error("html", pg.where(n.line), f'el logo "{ref}" no tiene su <symbol> en la página (correr python3 tools/build.py)')
+        for ident in sorted(i for i in symbols if i.startswith("logo-") and i not in used):
+            rep.warn("html", pg.rel, f'<symbol id="{ident}"> que ningún logo de la página usa (sobra en el sprite)')
         if not pg.text.lstrip().lower().startswith("<!doctype html>"):
             rep.error("html", pg.where(1), "falta <!DOCTYPE html> al principio")
 

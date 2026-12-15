@@ -8,8 +8,13 @@ La página 404 se copia tal cual desde src/404.html.
 """
 import json
 import re
+import sys
 from html import unescape
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import logos  # noqa: E402  logos de marcas e instituciones: tools/logos.py, datos en src/logos/
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "content"
@@ -154,7 +159,7 @@ LAYOUT = """<!DOCTYPE html>
     <span>{{footer_right}}</span>
   </div>
 </footer>
-<script src="{{a}}assets/js/main.js" defer></script>
+{{logo_sprite}}<script src="{{a}}assets/js/main.js" defer></script>
 <script src="{{a}}assets/js/effects.js" defer></script>
 </body>
 </html>
@@ -264,6 +269,7 @@ def render(code, prefix, name, html_lang, og_locale, slug, page_path):
     h = "../" * (depth - prefix.count("/"))
     is_index = slug == "index"
     meta, content = read_fragment(SRC / code / f"{slug}.html")
+    content, logo_sprite = logos.get().apply(content, out_path)
 
     alternates = []
     alt_rel = {}
@@ -302,7 +308,7 @@ def render(code, prefix, name, html_lang, og_locale, slug, page_path):
         "lang_menu": "\n".join(menu), "menu_links": menu_links, "menu_label": ui["menu"], "sections_label": ui["sections"], "burger": ICON_MENU, "globe": ICON_GLOBE, "chevron": ICON_CHEVRON, "moon": ICON_MOON, "sun": ICON_SUN,
         "to_dark": ui["to_dark"], "to_light": ui["to_light"],
         "footer_right": ui["footer"] if is_index else f'<a href="{h}index.html#contact">{ui["touch"]}</a>',
-        "content": content,
+        "logo_sprite": logo_sprite, "content": content,
     }
     html = LAYOUT
     for key, value in values.items():
@@ -326,6 +332,7 @@ def main():
     written.append("404.html")
     print(f"{len(written)} páginas:", ", ".join(written))
     print("además:", ", ".join(write_sitemap()))
+    logos.get().report()
 
 
 if __name__ == "__main__":

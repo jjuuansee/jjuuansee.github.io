@@ -60,7 +60,7 @@ TR = {
         "Pipeline : détecter, suivre, aligner, contrôler la qualité, extraire l'embedding ; puis chiffrer, produit scalaire chiffré, déchiffrer, seuil et vote",
         "Pipeline: detectar, rastrear, alinhar, filtrar por qualidade e extrair o embedding; depois cifrar, produto escalar cifrado, decifrar, limiar e voto"),
     # turbinas: miniatura
-    "WIND-TURBINE EARLY WARNING": ("ALERTA TEMPRANA EN AEROGENERADORES", "DÉTECTION PRÉCOCE · ÉOLIENNES", "ALERTA PRECOCE EM AEROGERADORES"),
+    "WIND-TURBINE EARLY WARNING": ("ALERTA TEMPRANA EN MOLINOS DE VIENTO", "DÉTECTION PRÉCOCE · ÉOLIENNES", "ALERTA PRECOCE EM AEROGERADORES"),
     "illustrative · synthetic data": ("ilustrativo · datos sintéticos", "illustratif · données synthétiques", "ilustrativo · dados sintéticos"),
     "open: z > 5 in 15 of 30 samples": ("abre: z > 5 en 15 de 30 muestras", "ouverture : z > 5 pour 15 des 30 derniers points", "abre: z > 5 em 15 de 30 amostras"),
     "close: z < 2.5 sustained for 6 h": ("cierra: z < 2,5 durante 6 h", "fermeture : z < 2,5 pendant 6 h", "fecha: z < 2,5 por 6 h"),

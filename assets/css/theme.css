@@ -206,3 +206,25 @@ tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--c1); }
   body { background: #fff; }
   .contact h2 { color: #000; -webkit-text-fill-color: #000; background: none; }
 }
+
+/* ---------- logos ---------- */
+/* Los pone tools/build.py según el texto de cada chip, organización o Stack (datos en src/logos/logos.json):
+   <svg class="logo"><use href="#logo-…"/></svg> con width/height fijos en el HTML y un sprite inline por página.
+   Acá solo alineación y color. --brand y --brand-dark vienen del build, ya ajustados para contraste ≥ 3:1 sobre
+   el fondo del chip en cada tema. El relleno sale de `color` (fill: currentColor), así lo que oculta el texto
+   también oculta el logo. .g = pictograma genérico (Lucide) para conceptos sin logo: usa el color del texto. */
+.logo { display: inline-block; flex: none; vertical-align: -.2em; margin-right: .42em; color: var(--brand, currentColor); fill: currentColor; }
+:root[data-theme="dark"] .logo { color: var(--brand-dark, var(--brand, currentColor)); }
+.logo.g { opacity: .85; }
+/* chips de una línea (line-height 1): el margen negativo evita que el ícono agrande el chip */
+.tags .logo { margin-block: -2px; vertical-align: -3px; margin-right: 6px; }
+.timeline .org .logo { vertical-align: -4px; margin-right: 7px; }
+/* el ícono no se separa de su palabra al cortar la línea */
+.logo-i { white-space: nowrap; }
+.facts .logo-i { color: inherit; } /* .facts span (la etiqueta) es gris */
+/* celdas del Stack de ~127 px (2 columnas en celulares chicos): "ícono + Albumentations" entra solo con el ícono más chico */
+@media (max-width: 370px) { .meta-grid .logo { width: 13px; height: 13px; margin-right: 3px; vertical-align: -1px; } }
+/* y si "palabra ·" no entra en la línea, el "·" baja antes que salirse de la celda */
+.meta-grid dd { overflow-wrap: break-word; }
+@media print { :root[data-theme="dark"] .logo { color: var(--brand, currentColor); } }
+@media (forced-colors: active) { .logo, :root[data-theme="dark"] .logo { color: CanvasText; } }

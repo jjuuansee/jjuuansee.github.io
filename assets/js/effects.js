@@ -30,7 +30,7 @@
       kernels: ["Bordes", "Sobel", "Desenfoque"], filters: "Filtro de la convolución", conv: ["entrada", "filtro 3×3", "salida"],
       term: ["24 configuraciones · división agrupada por paciente", "entrenando", "mejor modelo individual (aug B, CE estándar): F1 0,986",
         "promediando probabilidades", "F1 en el test interno: 0,992", "F1 en el test externo: 0,869  (cambio de prior)"],
-      det: ["ALERTA TEMPRANA EN AEROGENERADORES", "ilustrativo · datos sintéticos", "abre: z > 5 en 15 de 30 muestras",
+      det: ["ALERTA TEMPRANA EN MOLINOS DE VIENTO", "ilustrativo · datos sintéticos", "abre: z > 5 en 15 de 30 muestras",
         "cierra: z < 2,5 durante 6 h", "se abre la alerta",
         "z suavizado (EWMA) de un canal vs. su línea base sana (mismo rango de viento)",
         "consenso por zona", "en alerta", " ≥ máx(3, 30%) → aviso"],
