@@ -107,11 +107,6 @@ html { scrollbar-color: color-mix(in srgb, var(--c2) 40%, var(--line)) transpare
 
 /* ---------- títulos de sección ---------- */
 .sec-head { border-image: linear-gradient(90deg, var(--k, var(--accent)), color-mix(in srgb, var(--k, var(--accent)) 25%, var(--line)) 35%, var(--line) 70%) 1; }
-.sec-head .num {
-  padding: 3px 8px; border-radius: 999px; line-height: 1.3;
-  background: color-mix(in srgb, var(--k, var(--accent)) 13%, transparent);
-  color: color-mix(in srgb, var(--k, var(--accent)) 80%, var(--text));
-}
 .sec-head h2::after { width: 52px; height: 4px; background: linear-gradient(90deg, var(--k, var(--accent)), transparent); }
 
 /* ---------- tarjetas con borde degradado ---------- */
@@ -129,7 +124,6 @@ html { scrollbar-color: color-mix(in srgb, var(--c2) 40%, var(--line)) transpare
 /* fondo de las miniaturas = BG de tools/make_figures.py; el filo las separa de la tarjeta en tema oscuro */
 .visual { background: #0b1020; outline: 1px solid color-mix(in srgb, var(--k, var(--accent)) 28%, transparent); outline-offset: -1px; }
 .visual:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
-.meta-line .n { color: var(--k, var(--accent)); }
 .project h3 a:hover { color: var(--k); text-decoration: none; }
 .project .metric { background: color-mix(in srgb, var(--k) 6%, var(--card)); border-color: color-mix(in srgb, var(--k) 22%, var(--line)); }
 .project .metric b { color: var(--k); }
@@ -224,7 +218,7 @@ tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--c1); }
 .facts .logo-i { color: inherit; } /* .facts span (la etiqueta) es gris */
 /* celdas del Stack de ~127 px (2 columnas en celulares chicos): "ícono + Albumentations" entra solo con el ícono más chico */
 @media (max-width: 370px) { .meta-grid .logo { width: 13px; height: 13px; margin-right: 3px; vertical-align: -1px; } }
-/* y si "palabra ·" no entra en la línea, el "·" baja antes que salirse de la celda */
+/* y si una palabra larga no entra en la línea, se corta antes que salirse de la celda */
 .meta-grid dd { overflow-wrap: break-word; }
 @media print { :root[data-theme="dark"] .logo { color: var(--brand, currentColor); } }
 @media (forced-colors: active) { .logo, :root[data-theme="dark"] .logo { color: CanvasText; } }

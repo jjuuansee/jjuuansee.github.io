@@ -1,21 +1,21 @@
 <!--
-title: Detecção de pneumonia em radiografias de tórax — Juan Paroli
+title: Detecção de pneumonia em radiografias de tórax | Juan Paroli
 description: Estudo de caso: pneumonia em radiografias de tórax pediátricas, divisão por paciente, ensemble de EfficientNet-B2 e Grad-CAM. F1 de 0,992 interno e 0,869 externo.
-og_title: Detecção de pneumonia em radiografias de tórax — estudo de caso
-og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e um olhar honesto sobre a mudança de distribuição.
+og_title: Detecção de pneumonia em radiografias de tórax
+og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e uma análise da mudança de distribuição.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← Todos os projetos</a>
-      <p class="eyebrow">Projeto 03 · Visão computacional · Imagens médicas</p>
+      <p class="eyebrow">Visão computacional e imagens médicas</p>
       <h1>Detecção de pneumonia em radiografias de tórax</h1>
-      <p class="lede">Um classificador de radiografias de tórax pediátricas (normal vs. pneumonia) construído em torno de uma <b>avaliação sem vazamento</b>, e a parte mais útil do projeto: entender por que um resultado interno quase perfeito não se repetiu em um teste externo.</p>
+      <p class="lede">Um classificador de radiografias de tórax pediátricas (normal vs. pneumonia), avaliado sem vazamento entre pacientes. A página também analisa por que um resultado interno quase perfeito caiu em um teste externo.</p>
       <dl class="meta-grid">
         <div><dt>Contexto</dt><dd>Desafio final da disciplina de Deep Learning, UCU (competição no estilo Kaggle)</dd></div>
         <div><dt>Papel</dt><dd>Codesenvolvedor (equipe de 2)</dd></div>
         <div><dt>Período</dt><dd>jun. 2026</dd></div>
-        <div><dt>Stack</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+        <div><dt>Stack</dt><dd>PyTorch, timm, Albumentations, scikit-learn, MLflow, Grad-CAM</dd></div>
       </dl>
       <div class="glance">
         <div class="metric"><b>0,992</b><span>F1 no teste interno separado (mesma distribuição)</span></div>
@@ -113,16 +113,16 @@ og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, 
           <li><strong>A precisão caiu para ≈ 0,78</strong>: cerca de 100 radiografias normais foram marcadas como pneumonia.</li>
         </ul>
         <p>A causa foi uma <strong>mudança de prior</strong>. Os dados de treino têm 74% de pneumonia; o teste externo, 62,5%. O modelo aprendeu a esperar mais positivos, e o limiar, escolhido em uma validação com os mesmos 74%, não podia revelar o problema. A divisão interna, embora sem vazamento, vinha da mesma distribuição do treino, então media algo mais fácil do que o alvo real.</p>
-        <div class="callout"><p>A lição que tirei: <strong>um conjunto separado só informa sobre a distribuição de onde saiu.</strong> Uma divisão limpa evita vazamento, mas não antecipa uma mudança nos dados que o modelo vai enfrentar.</p></div>
+        <div class="callout"><p>Um teste interno tirado da mesma distribuição do treino não consegue mostrar como o modelo se sai com dados de outra distribuição. A divisão limpa evitou vazamento, mas não tinha como detectar essa mudança.</p></div>
 
         <h2 id="learned">O que eu faria diferente</h2>
         <ol>
-          <li><strong>Calibrar antes de cortar</strong> (temperature ou Platt scaling) e definir o limiar pela taxa de positivos esperada, não pelo prior do treino.</li>
+          <li><strong>Calibrar as probabilidades</strong> (temperature ou Platt scaling) e definir o limiar pela taxa de positivos esperada, não pelo prior do treino.</li>
           <li><strong>Diversificar o ensemble entre arquiteturas</strong> (por exemplo, EfficientNet + DenseNet + ConvNeXt). Cinco modelos da mesma rede cometem erros correlacionados; o +0,006 que somaram na mesma distribuição não se transferiu.</li>
-          <li><strong>Colocar o esforço onde há margem.</strong> Quando todas as configurações dão 0,97–0,99 internamente, continuar ajustando ali é ruído. Calibração, diversidade e resolução nativa (260 px para a B2) eram as alavancas que restavam.</li>
-          <li><strong>Tratar um resultado quase perfeito como uma pergunta</strong>, e estimar o teto realista com dados parecidos com o alvo antes de confiar nele.</li>
+          <li><strong>Parar de ajustar quando os resultados saturam.</strong> Quando todas as configurações dão 0,97-0,99 internamente, continuar ajustando é ruído. Faltava testar calibração, arquiteturas diferentes e resolução nativa (260 px para a B2).</li>
+          <li><strong>Desconfiar de um resultado quase perfeito</strong> e verificá-lo com dados parecidos com o alvo antes de confiar nele.</li>
         </ol>
-        <p>Também vale dizer com clareza: é um projeto de disciplina sobre um único dataset público, não um dispositivo médico, e nunca foi validado com dados clínicos.</p>
+        <p>É um projeto de disciplina sobre um único dataset público. Não é um dispositivo médico e nunca foi validado com dados clínicos.</p>
       </article>
     </div>
 

@@ -3,7 +3,7 @@
 Los pone solos según el texto, así los textos de src/content pueden cambiar sin tocar nada acá:
   - chips de habilidades (.skill li) y etiquetas de proyectos (.tags li): el texto entero del chip;
   - organizaciones de la línea de tiempo (.timeline .org) y datos de "Sobre mí" (.facts b): el nombre de la institución;
-  - Stack de cada caso de estudio (.meta-grid dd con una lista "A · B · C"): cada elemento.
+  - Stack de cada caso de estudio (.meta-grid dd con una lista "A, B, C"): cada elemento.
 En párrafos de texto corrido no se pone nada.
 
 Datos: src/logos/logos.json (texto -> id; id -> título, tipo, color, fuente y licencia) y un src/logos/<id>.svg por id.
@@ -247,15 +247,15 @@ class Logos:
 
         def stack(block):
             def dd(m):
-                parts = re.split(r"(\s+·\s+)", m.group(2))
+                parts = re.split(r"(,\s+)", m.group(2))
                 items = parts[0::2]
                 found = [self.find(t) if "<" not in t else None for t in items]
                 if len(items) < 2 or sum(1 for f in found if f) < 2:
                     return m.group(0)  # no es una lista de herramientas
                 out = []
                 for i, part in enumerate(parts):
-                    if i % 2:  # el "·" queda pegado al elemento anterior: la línea se corta después, nunca antes
-                        out.append("\u00a0· ")
+                    if i % 2:  # la coma queda pegada al elemento anterior: la línea se corta después
+                        out.append(", ")
                         continue
                     ident = found[i // 2]
                     if ident:  # el ícono va pegado a la primera palabra; el resto del nombre puede cortarse

@@ -1,24 +1,24 @@
 <!--
-title: Reconnaissance faciale respectueuse de la vie privée — Juan Paroli
+title: Reconnaissance faciale respectueuse de la vie privée | Juan Paroli
 description: Étude de cas : reconnaissance faciale en temps réel, en local, qui compare les personnes à une galerie chiffrée avec CKKS sans déchiffrer les embeddings stockés.
-og_title: Reconnaissance faciale respectueuse de la vie privée — étude de cas
+og_title: Reconnaissance faciale respectueuse de la vie privée
 og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD + ArcFace + chiffrement homomorphe CKKS.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← Tous les projets</a>
-      <p class="eyebrow">Projet 01 · Vision par ordinateur · Ingénierie de la confidentialité</p>
+      <p class="eyebrow">Vision par ordinateur et ingénierie de la confidentialité</p>
       <h1>Reconnaissance faciale respectueuse de la vie privée</h1>
       <p class="lede">Une reconnaissance faciale qui tourne entièrement sur la machine de l'utilisateur et décide <b>« même personne ou non »</b> face à une galerie qu'elle ne peut pas lire : chaque embedding stocké est chiffré avec le chiffrement homomorphe CKKS, et la comparaison se fait sur les données chiffrées.</p>
       <dl class="meta-grid">
         <div><dt>Contexte</dt><dd>Projet de 3e année, Universidad Católica del Uruguay, avec un client externe</dd></div>
         <div><dt>Rôle</dt><dd>Co-développeur (équipe de 2)</dd></div>
-        <div><dt>Période</dt><dd>août 2026 – aujourd'hui</dd></div>
-        <div><dt>Stack technique</dt><dd>Python · ONNX Runtime · InsightFace · TenSEAL / SEAL · YOLO11 · OpenCV</dd></div>
+        <div><dt>Période</dt><dd>Depuis août 2026</dd></div>
+        <div><dt>Stack technique</dt><dd>Python, ONNX Runtime, InsightFace, TenSEAL / SEAL, YOLO11, OpenCV</dd></div>
       </dl>
       <div class="glance">
-        <div class="metric"><b>~2·10⁻⁶</b><span>écart max. entre similarité chiffrée et en clair</span></div>
+        <div class="metric"><b>~2×10⁻⁶</b><span>écart max. entre similarité chiffrée et en clair</span></div>
         <div class="metric"><b>128 bits</b><span>de sécurité avec les paramètres CKKS</span></div>
         <div class="metric"><b>~20 ms</b><span>par identité et par requête chiffrée, sur CPU</span></div>
         <div class="metric"><b>Local</b><span>par défaut : images, embeddings et galerie restent sur la machine</span></div>
@@ -50,7 +50,7 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
       <article class="prose">
         <h2 id="problem">Le problème</h2>
         <p>La plupart des systèmes de reconnaissance faciale stockent un <em>embedding de visage</em> (un vecteur de 512 nombres) plutôt que la photo, comme si c'était privé. Ce n'est pas le cas : un embedding peut être inversé en un visage reconnaissable, donc une galerie qui fuit fait fuiter des visages.</p>
-        <p>Notre question de recherche était concrète : <strong>la distance entre deux visages survit-elle au chiffrement ?</strong> Si oui, un système peut décider « même personne » sans jamais voir un vrai embedding.</p>
+        <p>Notre question de recherche était de savoir si la distance entre deux visages survit au chiffrement. Si oui, un système peut décider « même personne » sans jamais voir un vrai embedding.</p>
         <p>En septembre 2026, le projet a trouvé un client : une équipe qui voulait qu'une caméra montée sur un robot quadrupède reconnaisse en temps réel les personnes d'une liste autorisée. Cela a ajouté des contraintes fortes : CPU uniquement, pas de cloud et un affichage en direct sans saccades.</p>
 
         <h2 id="approach">Approche</h2>
@@ -70,13 +70,13 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
           <li>Le côté galerie, qui ne dispose que du contexte public et des chiffrés, calcule le <strong>produit scalaire chiffré</strong> avec chaque identité.</li>
           <li>Le côté client, seul détenteur de la clé secrète, déchiffre les similarités, applique le seuil et la marge, puis déchiffre le nom du gagnant.</li>
         </ol>
-        <div class="callout"><p>Paramètres : degré du polynôme 8192, modules des coefficients [60, 40, 40, 60] et échelle 2⁴⁰, soit <strong>128 bits de sécurité</strong>. Comparé au même calcul en clair, l'écart est d'environ <strong>2·10⁻⁶</strong>, bien en dessous de tout seuil de décision.</p></div>
+        <div class="callout"><p>Paramètres : degré du polynôme 8192, modules des coefficients [60, 40, 40, 60] et échelle 2⁴⁰, soit <strong>128 bits de sécurité</strong>. Comparé au même calcul en clair, l'écart est d'environ <strong>2×10⁻⁶</strong>, bien en dessous de tout seuil de décision.</p></div>
 
         <h2 id="realtime">Du temps réel sur CPU</h2>
-        <p>Sur CPU, SCRFD prend ~470–590 ms par image et ArcFace ~260 ms par visage, ce qui figerait une boucle naïve. À la place :</p>
+        <p>Sur CPU, SCRFD prend ~470-590 ms par image et ArcFace ~260 ms par visage, ce qui figerait une boucle naïve. À la place :</p>
         <ul>
           <li>La caméra est lue dans son propre thread à 30 fps ; la détection et l'embedding tournent de façon asynchrone dans un autre.</li>
-          <li>Les boîtes suivent chaque visage et chaque personne sur <strong>chaque</strong> image grâce au flux optique (~5–8 ms par image) : la fenêtre reste à 30 fps pendant que le détecteur livre 2 à 3 résultats par seconde.</li>
+          <li>Les boîtes suivent chaque visage et chaque personne sur <strong>chaque</strong> image grâce au flux optique (~5-8 ms par image) : la fenêtre reste à 30 fps pendant que le détecteur livre 2 à 3 résultats par seconde.</li>
           <li>Chaque résultat arrive en retard ; il est donc propagé de l'image analysée jusqu'à l'image courante avant d'être affiché, et la boîte ne saute jamais.</li>
           <li>Les décisions se prennent par <strong>vote majoritaire sur les N dernières lectures de chaque piste</strong>, ce qui absorbe les erreurs ponctuelles.</li>
         </ul>
@@ -86,7 +86,7 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
         <p>Avec une seule identité enrôlée, il n'y a pas de paires d'imposteurs : le seuil <em>ne peut pas</em> être calibré. Les outils le disent explicitement au lieu de renvoyer un chiffre inventé.</p>
 
         <h2 id="privacy">Confidentialité dès la conception</h2>
-        <p>« La vie privée d'abord » est un ensemble de décisions concrètes dans le code, pas une étiquette :</p>
+        <p>En plus de la galerie chiffrée, le code fait ces choix :</p>
         <ul>
           <li>Rien n'est écrit sur le disque sans demande explicite, et les noms reconnus ne sont pas journalisés.</li>
           <li>Une seule commande purge tous les artefacts biométriques.</li>
@@ -100,13 +100,13 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
           <caption class="sr-only">Résultats mesurés du système de reconnaissance faciale</caption>
           <thead><tr><th scope="col">Quoi</th><th scope="col" class="num">Mesuré</th></tr></thead>
           <tbody>
-            <tr><td>Similarité cosinus chiffrée vs. en clair</td><td class="num">≈ 2·10⁻⁶ d'écart</td></tr>
+            <tr><td>Similarité cosinus chiffrée vs. en clair</td><td class="num">≈ 2×10⁻⁶ d'écart</td></tr>
             <tr><td>Niveau de sécurité des paramètres CKKS</td><td class="num">128 bits</td></tr>
             <tr><td>Coût d'une requête chiffrée</td><td class="num">~20 ms par identité (CPU)</td></tr>
-            <tr><td>Affichage en direct, détecteur à 2–3 résultats/s</td><td class="num">30 fps</td></tr>
+            <tr><td>Affichage en direct, détecteur à 2-3 résultats/s</td><td class="num">30 fps</td></tr>
           </tbody>
         </table>
-        <p>Sur les vidéos du client, avec une seule photo de référence, le système a identifié la personne enregistrée dans l'une des vidéos sans confondre personne d'autre avec elle. Dans l'autre vidéo, il l'a manquée : elle apparaît loin de la caméra, un problème de résolution et non de comparaison.</p>
+        <p>Sur les vidéos du client, avec une seule photo de référence, le système a identifié la personne enregistrée dans l'une des vidéos sans confondre personne d'autre avec elle. Dans l'autre vidéo, il l'a manquée : elle apparaît loin de la caméra et son visage est trop petit pour un embedding fiable.</p>
 
         <h2 id="next">Limites et prochaines étapes</h2>
         <ul>

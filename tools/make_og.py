@@ -9,17 +9,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = {
-    "en": ("Portfolio · jjuuansee.github.io", "Data Analyst · ML",
-           "End-to-end machine-learning projects, evaluated honestly and explained clearly.",
+    "en": ("jjuuansee.github.io", "Data Analyst",
+           "Machine-learning projects with sensor data, live video and medical images.",
            ["Encrypted face recognition", "Wind-turbine early warning", "Chest X-ray CNN"]),
-    "es": ("Portfolio · jjuuansee.github.io/es", "Analista de Datos · ML",
-           "Proyectos de machine learning de punta a punta, evaluados con honestidad y explicados con claridad.",
+    "es": ("jjuuansee.github.io/es", "Analista de Datos",
+           "Proyectos de machine learning con datos de sensores, video en vivo e imágenes médicas.",
            ["Reconocimiento facial cifrado", "Alerta temprana eólica", "CNN de radiografías"]),
-    "fr": ("Portfolio · jjuuansee.github.io/fr", "Analyste de données · ML",
-           "Des projets de machine learning de bout en bout, évalués honnêtement et expliqués clairement.",
+    "fr": ("jjuuansee.github.io/fr", "Analyste de données",
+           "Projets de machine learning avec des données de capteurs, de la vidéo en direct et des images médicales.",
            ["Reconnaissance faciale chiffrée", "Alerte précoce éolienne", "CNN radiographies"]),
-    "pt": ("Portfólio · jjuuansee.github.io/pt", "Analista de Dados · ML",
-           "Projetos de machine learning de ponta a ponta, avaliados com honestidade e explicados com clareza.",
+    "pt": ("jjuuansee.github.io/pt", "Analista de Dados",
+           "Projetos de machine learning com dados de sensores, vídeo ao vivo e imagens médicas.",
            ["Reconhecimento facial cifrado", "Alerta precoce eólico", "CNN de radiografias"]),
 }
 PAGE = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>

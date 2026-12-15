@@ -38,22 +38,22 @@ UI = {
     "en": dict(skip="Skip to content", home="Juan Paroli, home", lang="Language", menu="Menu", sections="Sections",
                to_dark="Switch to dark theme", to_light="Switch to light theme",
                nav=["Work", "Experience", "Skills", "About", "Contact"],
-               footer="Hand-built HTML &amp; CSS · Hosted on GitHub Pages", touch="Get in touch",
+               footer="Montevideo, Uruguay", touch="Contact",
                job="Data Analyst"),
     "es": dict(skip="Saltar al contenido", home="Juan Paroli, inicio", lang="Idioma", menu="Menú", sections="Secciones",
                to_dark="Cambiar a tema oscuro", to_light="Cambiar a tema claro",
                nav=["Proyectos", "Experiencia", "Habilidades", "Sobre mí", "Contacto"],
-               footer="HTML y CSS hechos a mano · Publicado en GitHub Pages", touch="Contacto",
+               footer="Montevideo, Uruguay", touch="Contacto",
                job="Analista de Datos"),
     "fr": dict(skip="Aller au contenu", home="Juan Paroli, accueil", lang="Langue", menu="Menu", sections="Sections",
                to_dark="Passer au thème sombre", to_light="Passer au thème clair",
                nav=["Projets", "Parcours", "Compétences", "À propos", "Contact"],
-               footer="HTML et CSS écrits à la main · Hébergé sur GitHub Pages", touch="Me contacter",
+               footer="Montevideo, Uruguay", touch="Contact",
                job="Analyste de données"),
     "pt": dict(skip="Pular para o conteúdo", home="Juan Paroli, início", lang="Idioma", menu="Menu", sections="Seções",
                to_dark="Mudar para o tema escuro", to_light="Mudar para o tema claro",
                nav=["Projetos", "Experiência", "Habilidades", "Sobre", "Contato"],
-               footer="HTML e CSS feitos à mão · Hospedado no GitHub Pages", touch="Entre em contato",
+               footer="Montevideo, Uruguay", touch="Contato",
                job="Analista de Dados"),
 }
 ANCHORS = ["work", "experience", "skills", "about", "contact"]
@@ -187,13 +187,13 @@ def url_of(prefix, page_path):
 
 # ---------- buscadores y redes: textos que no se ven en la página, JSON-LD, sitemap y robots ----------
 SEO = {
-    "en": dict(og_alt="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three "
+    "en": dict(og_alt="Juan Sebastián Paroli, Data Analyst: portfolio card with his photo and his three "
                       "machine-learning projects"),
-    "es": dict(og_alt="Juan Sebastián Paroli, Analista de Datos · ML: tarjeta del portfolio con su foto y sus tres "
+    "es": dict(og_alt="Juan Sebastián Paroli, Analista de Datos: tarjeta del portfolio con su foto y sus tres "
                       "proyectos de machine learning"),
-    "fr": dict(og_alt="Juan Sebastián Paroli, analyste de données · ML : carte du portfolio avec sa photo et ses "
+    "fr": dict(og_alt="Juan Sebastián Paroli, analyste de données : carte du portfolio avec sa photo et ses "
                       "trois projets de machine learning"),
-    "pt": dict(og_alt="Juan Sebastián Paroli, Analista de Dados · ML: cartão do portfólio com sua foto e seus três "
+    "pt": dict(og_alt="Juan Sebastián Paroli, Analista de Dados: cartão do portfólio com sua foto e seus três "
                       "projetos de machine learning"),
 }
 PERSON_ID = BASE + "#person"

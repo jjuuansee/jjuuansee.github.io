@@ -1,21 +1,21 @@
 <!--
-title: Chest X-ray pneumonia detection with deep learning — Juan Paroli
+title: Chest X-ray pneumonia detection with deep learning | Juan Paroli
 description: Case study: pediatric chest X-ray pneumonia classifier with a patient-grouped split, EfficientNet-B2 ensemble and Grad-CAM. F1 0.992 internal, 0.869 external.
-og_title: Chest X-ray pneumonia detection — case study
-og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, and an honest look at distribution shift.
+og_title: Chest X-ray pneumonia detection
+og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM and an analysis of distribution shift.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← All projects</a>
-      <p class="eyebrow">Project 03 · Computer vision · Medical imaging</p>
+      <p class="eyebrow">Computer vision and medical imaging</p>
       <h1>Chest X-ray pneumonia detection</h1>
-      <p class="lede">A pediatric chest X-ray classifier (normal vs. pneumonia) built around a <b>leakage-free evaluation</b>, plus the most useful part of the project: understanding why a near-perfect internal score did not carry over to an external test set.</p>
+      <p class="lede">A pediatric chest X-ray classifier (normal vs. pneumonia), evaluated without leakage between patients. The page also looks at why a near-perfect internal score dropped on an external test set.</p>
       <dl class="meta-grid">
         <div><dt>Context</dt><dd>Final challenge of the Deep Learning course, UCU (Kaggle-style competition)</dd></div>
         <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
         <div><dt>Timeline</dt><dd>Jun 2026</dd></div>
-        <div><dt>Stack</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+        <div><dt>Stack</dt><dd>PyTorch, timm, Albumentations, scikit-learn, MLflow, Grad-CAM</dd></div>
       </dl>
       <div class="glance">
         <div class="metric"><b>0.992</b><span>F1 on the held-out internal test (same distribution)</span></div>
@@ -113,16 +113,16 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
           <li><strong>Precision fell to ≈ 0.78</strong>: about 100 normal X-rays were flagged as pneumonia.</li>
         </ul>
         <p>The cause was a <strong>prior shift</strong>. Training data is 74% pneumonia; the external test is 62.5%. The model learned to expect more positives, and the threshold, chosen on a validation set with the same 74% prior, could not reveal the problem. The internal split, while leakage-free, came from the same distribution as training, so it measured something easier than the real target.</p>
-        <div class="callout"><p>The lesson I took from it: <strong>a held-out set only tells you about the distribution it was drawn from.</strong> A clean split prevents leakage, but it does not anticipate a shift in the data the model will face.</p></div>
+        <div class="callout"><p>An internal test set drawn from the same distribution as training cannot show how the model will do on data from another distribution. The clean split prevented leakage, but it could not detect this shift.</p></div>
 
         <h2 id="learned">What I'd do differently</h2>
         <ol>
-          <li><strong>Calibrate before cutting</strong> (temperature or Platt scaling) and set the threshold for the expected positive rate, not the training prior.</li>
+          <li><strong>Calibrate the probabilities</strong> (temperature or Platt scaling) and set the threshold for the expected positive rate, not the training prior.</li>
           <li><strong>Diversify the ensemble across architectures</strong> (e.g. EfficientNet + DenseNet + ConvNeXt). Five models of the same network make correlated errors; the +0.006 they added in-distribution did not transfer.</li>
-          <li><strong>Spend effort where there is headroom.</strong> Once every configuration scores 0.97–0.99 internally, further tuning there is noise. Calibration, diversity and native resolution (260 px for B2) were the levers left.</li>
-          <li><strong>Treat a near-perfect score as a question</strong>, and estimate the realistic ceiling on data that looks like the target before trusting it.</li>
+          <li><strong>Stop tuning once the scores saturate.</strong> When every configuration scores 0.97-0.99 internally, more tuning is noise. Calibration, different architectures and native resolution (260 px for B2) were what was left to try.</li>
+          <li><strong>Distrust a near-perfect score</strong> and check it on data that looks like the target before relying on it.</li>
         </ol>
-        <p>Also worth stating plainly: this is a course project on a single public dataset, not a medical device, and it was never validated on clinical data.</p>
+        <p>This is a course project on a single public dataset. It is not a medical device and was never validated on clinical data.</p>
       </article>
     </div>
 

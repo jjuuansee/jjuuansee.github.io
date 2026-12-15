@@ -1,4 +1,4 @@
-/* Juan Sebastián Paroli Costa — portfolio */
+/* Juan Sebastián Paroli Costa, portfolio */
 @font-face { font-family: "Inter"; src: url("../fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("../fonts/jbmono-var.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
@@ -164,7 +164,6 @@ a:hover { text-decoration: underline; }
 /* ---------- secciones ---------- */
 section { padding: 72px 0; }
 .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; border-top: 1px solid var(--line); padding-top: 22px; }
-.sec-head .num { font: 700 13px var(--mono); color: var(--k, var(--accent)); }
 #work { --k: var(--c1); } #experience { --k: var(--c2); } #skills { --k: var(--c3); } #about { --k: var(--c4); }
 .sec-head h2::after { content: ""; display: block; width: 44px; height: 3px; border-radius: 3px; margin-top: 10px; background: linear-gradient(90deg, var(--k, var(--accent)), transparent); }
 .sec-head h2 { margin: 0; font-size: 30px; letter-spacing: -.02em; line-height: 1.2; }
@@ -186,7 +185,6 @@ section { padding: 72px 0; }
 .visual.photo { padding: 22px; }
 .visual.photo img { object-fit: contain; border-radius: 8px; }
 .meta-line { display: flex; flex-wrap: wrap; gap: 8px 14px; font: 500 12.5px/1.4 var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 10px; }
-.meta-line .n { color: var(--accent); }
 .project h3 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
 .project h3 a { color: var(--text); }
 .project p { margin: 0 0 18px; color: var(--muted); }

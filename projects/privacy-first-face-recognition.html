@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy-first face recognition with CKKS encryption — Juan Paroli</title>
+<title>Privacy-first face recognition with CKKS encryption | Juan Paroli</title>
 <meta name="description" content="Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/projects/privacy-first-face-recognition.html">
@@ -14,23 +14,23 @@
 <link rel="alternate" hreflang="x-default" href="https://jjuuansee.github.io/projects/privacy-first-face-recognition.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Privacy-first face recognition — case study">
+<meta property="og:title" content="Privacy-first face recognition">
 <meta property="og:description" content="On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.">
 <meta property="og:url" content="https://jjuuansee.github.io/projects/privacy-first-face-recognition.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Data Analyst: portfolio card with his photo and his three machine-learning projects">
 <meta property="og:site_name" content="Juan Paroli">
 <meta property="og:locale:alternate" content="es_LA">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy-first face recognition — case study">
+<meta name="twitter:title" content="Privacy-first face recognition">
 <meta name="twitter:description" content="On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.">
 <meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og.png">
-<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Data Analyst: portfolio card with his photo and his three machine-learning projects">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -97,17 +97,17 @@
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="../index.html#work">← All projects</a>
-      <p class="eyebrow">Project 01 · Computer vision · Privacy engineering</p>
+      <p class="eyebrow">Computer vision and privacy engineering</p>
       <h1>Privacy-first face recognition</h1>
       <p class="lede">Face recognition that runs entirely on the user's machine and decides <b>“same person or not”</b> against a gallery it cannot read: every stored embedding is encrypted with CKKS homomorphic encryption, and the comparison happens on ciphertexts.</p>
       <dl class="meta-grid">
         <div><dt>Context</dt><dd>3rd-year project, Universidad Católica del Uruguay, with an external client</dd></div>
         <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
-        <div><dt>Timeline</dt><dd>Aug 2026 – present</dd></div>
-        <div><dt>Stack</dt><dd><span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#3776ab;--brand-dark:#397bb3" aria-hidden="true" focusable="false"><use href="#logo-python"/></svg>Python</span> · <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#0058e3;--brand-dark:#4f93ff" aria-hidden="true" focusable="false"><use href="#logo-onnx"/></svg>ONNX</span> Runtime · InsightFace · <span class="logo-i"><svg class="logo g" width="16" height="16" aria-hidden="true" focusable="false"><use href="#logo-lock-keyhole"/></svg>TenSEAL</span> / SEAL · <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#111f68;--brand-dark:#536ae3" aria-hidden="true" focusable="false"><use href="#logo-yolo"/></svg>YOLO11</span> · <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#5c3ee8;--brand-dark:#775eec" aria-hidden="true" focusable="false"><use href="#logo-opencv"/></svg>OpenCV</span></dd></div>
+        <div><dt>Timeline</dt><dd>Since Aug 2026</dd></div>
+        <div><dt>Stack</dt><dd><span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#3776ab;--brand-dark:#397bb3" aria-hidden="true" focusable="false"><use href="#logo-python"/></svg>Python</span>, <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#0058e3;--brand-dark:#4f93ff" aria-hidden="true" focusable="false"><use href="#logo-onnx"/></svg>ONNX</span> Runtime, InsightFace, <span class="logo-i"><svg class="logo g" width="16" height="16" aria-hidden="true" focusable="false"><use href="#logo-lock-keyhole"/></svg>TenSEAL</span> / SEAL, <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#111f68;--brand-dark:#536ae3" aria-hidden="true" focusable="false"><use href="#logo-yolo"/></svg>YOLO11</span>, <span class="logo-i"><svg class="logo" width="16" height="16" style="--brand:#5c3ee8;--brand-dark:#775eec" aria-hidden="true" focusable="false"><use href="#logo-opencv"/></svg>OpenCV</span></dd></div>
       </dl>
       <div class="glance">
-        <div class="metric"><b>~2·10⁻⁶</b><span>max. error of encrypted vs. plaintext similarity</span></div>
+        <div class="metric"><b>~2×10⁻⁶</b><span>max. error of encrypted vs. plaintext similarity</span></div>
         <div class="metric"><b>128-bit</b><span>security of the CKKS parameters</span></div>
         <div class="metric"><b>~20 ms</b><span>per identity, per encrypted query, on CPU</span></div>
         <div class="metric"><b>Local</b><span>by default: frames, embeddings and gallery stay on the machine</span></div>
@@ -118,7 +118,7 @@
   <div class="wrap">
     <figure class="figure-hero reveal">
       <img src="../assets/img/face-pipeline.svg" alt="Pipeline diagram: detect, track, align, quality gate, embed; then encrypt the query, compute encrypted dot products, decrypt the scores, apply threshold and margin, and vote per track." width="1120" height="470">
-      <figcaption>The live loop. Steps 1–5 turn a camera frame into a 512-number face embedding; steps 6–10 compare it with the gallery without ever decrypting what is stored.</figcaption>
+      <figcaption>The live loop. Steps 1 to 5 turn a camera frame into a 512-number face embedding; steps 6 to 10 compare it with the gallery without ever decrypting what is stored.</figcaption>
     </figure>
 
     <div class="case">
@@ -139,7 +139,7 @@
       <article class="prose">
         <h2 id="problem">The problem</h2>
         <p>Most face-recognition systems store a <em>face embedding</em> (a vector of 512 numbers) instead of the photo, as if that were private. It is not: embeddings can be inverted into a recognizable face, so a leaked gallery leaks faces.</p>
-        <p>Our research question was concrete: <strong>does the distance between two faces survive encryption?</strong> If it does, a system can decide “same person” without ever seeing a real embedding.</p>
+        <p>Our research question was whether the distance between two faces survives encryption. If it does, a system can decide “same person” without ever seeing a real embedding.</p>
         <p>In September 2026 the project got a client: a team that wanted a camera on a quadruped robot to recognize people against a whitelist in real time. That added hard constraints: CPU only, no cloud, and a live view that does not stutter.</p>
 
         <h2 id="approach">Approach</h2>
@@ -159,13 +159,13 @@
           <li>The gallery side, which only has the public context and ciphertexts, computes the <strong>encrypted dot product</strong> against every identity.</li>
           <li>The client side, the only one holding the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
         </ol>
-        <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2·10⁻⁶</strong>, far below any decision threshold.</p></div>
+        <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2×10⁻⁶</strong>, far below any decision threshold.</p></div>
 
         <h2 id="realtime">Making it real-time on a CPU</h2>
-        <p>On CPU, SCRFD takes ~470–590 ms per frame and ArcFace ~260 ms per face, which would freeze a naive loop. Instead:</p>
+        <p>On CPU, SCRFD takes ~470-590 ms per frame and ArcFace ~260 ms per face, which would freeze a naive loop. Instead:</p>
         <ul>
           <li>The camera is read on its own thread at 30 fps; detection and embedding run asynchronously on another.</li>
-          <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5–8 ms per frame), so the window stays at 30 fps while the detector delivers 2–3 results per second.</li>
+          <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5-8 ms per frame), so the window stays at 30 fps while the detector delivers 2-3 results per second.</li>
           <li>Each result arrives late, so it is carried forward from the frame it analyzed to the current frame before being drawn. The box never jumps.</li>
           <li>Decisions are made by a <strong>majority vote over the last N readings of each track</strong>, which absorbs single-frame mistakes.</li>
         </ul>
@@ -175,7 +175,7 @@
         <p>With a single enrolled identity there are no impostor pairs, so the threshold <em>cannot</em> be calibrated. The tools say so explicitly instead of returning an invented number.</p>
 
         <h2 id="privacy">Privacy by design</h2>
-        <p>“Privacy-first” is a set of concrete decisions in the code, not a label:</p>
+        <p>Besides the encrypted gallery, the code makes these decisions:</p>
         <ul>
           <li>Nothing is written to disk unless explicitly requested, and recognized names are not logged.</li>
           <li>One command purges every biometric artifact.</li>
@@ -189,13 +189,13 @@
           <caption class="sr-only">Measured results of the face-recognition system</caption>
           <thead><tr><th scope="col">What</th><th scope="col" class="num">Measured</th></tr></thead>
           <tbody>
-            <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2·10⁻⁶ error</td></tr>
+            <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2×10⁻⁶ error</td></tr>
             <tr><td>Security level of the CKKS parameters</td><td class="num">128-bit</td></tr>
             <tr><td>Cost of an encrypted query</td><td class="num">~20 ms per identity (CPU)</td></tr>
-            <tr><td>Live view while detector runs at 2–3 results/s</td><td class="num">30 fps</td></tr>
+            <tr><td>Live view while detector runs at 2-3 results/s</td><td class="num">30 fps</td></tr>
           </tbody>
         </table>
-        <p>On the client's own videos, with a single reference photo, the system identified the registered person in one video and did not confuse anyone else with them. In the other video it missed the person, who appears far from the camera: a resolution problem, not a matching one.</p>
+        <p>On the client's own videos, with a single reference photo, the system identified the registered person in one video and did not confuse anyone else with them. In the other video it missed the person, who appears far from the camera and too small for a reliable embedding.</p>
 
         <h2 id="next">Limitations &amp; next steps</h2>
         <ul>
@@ -217,7 +217,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Juan Sebastián Paroli Costa</span>
-    <span><a href="../index.html#contact">Get in touch</a></span>
+    <span><a href="../index.html#contact">Contact</a></span>
   </div>
 </footer>
 <svg xmlns="http://www.w3.org/2000/svg" hidden style="display:none" aria-hidden="true" focusable="false"><symbol id="logo-lock-keyhole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="logo-onnx" viewBox="0 0 24 24"><path d="M23.03 11.3h-.15l-4.02-7.43a.97.97 0 0 0-1.56-1.12l-8-1.6A1 1 0 0 0 8.32.3a1 1 0 0 0-.97.97q0 .24.11.45l-6.24 8.96-.25-.04a.97.97 0 0 0 0 1.94H1l3.36 8.33a.97.97 0 0 0 1.58 1.07l10.12.99a.97.97 0 1 0 1.68-.87l5.12-8.87.16.01a.97.97 0 0 0 0-1.95m-5.8-7.28q.17.23.45.33l-1.53 11.57q-.16.04-.28.1l-8.41-7.3.04-.25-.01-.2zm4.87 8.5-5.17 3.56-.13-.07 1.55-11.67 3.95 7.28a1 1 0 0 0-.2.9M6.38 7.5a1 1 0 0 0-.83.96v.06L2.1 10.57l5.38-7.7zm.36 1.91a1 1 0 0 0 .35-.16l8.35 7.26q-.05.17-.06.35v.05l-9.31 3.85a1 1 0 0 0-.6-.4zm8.9 8.12q.19.22.5.29l.46 4.04q-.3.16-.45.46l-9.82-.96zm1.13.21a.96.96 0 0 0 .5-1.12l4.74-3.25-4.8 8.33zm.26-14.35L7.13 7.7l-.1-.07 1.25-5.4h.04a1 1 0 0 0 .82-.43l7.89 1.57zm-15.1 8.22v-.19l3.9-2.3q.12.12.26.2L4.83 20.24l-3.2-7.9a1 1 0 0 0 .3-.73"/></symbol><symbol id="logo-opencv" viewBox="0 0 24 24"><path d="M11.9.85a5.73 5.73 0 0 0-2.91 10.67l1.64-2.79a.15.15 0 0 0-.05-.2 2.35 2.35 0 1 1 2.64 0 .15.15 0 0 0-.05.2l1.64 2.79A5.73 5.73 0 0 0 11.9.85M5.73 11.7a5.73 5.73 0 1 0 5.73 5.58H8.23a.16.16 0 0 0-.15.16 2.35 2.35 0 1 1-1.4-2.16q.13.04.2-.06l1.65-2.8a6 6 0 0 0-2.8-.72m15.44.76-1.64 2.79a.15.15 0 0 0 .05.2 2.35 2.35 0 1 1-2.63 0 .15.15 0 0 0 .05-.2l-1.65-2.78a5.73 5.73 0 1 0 5.82-.01"/></symbol><symbol id="logo-python" viewBox="0 0 24 24"><path d="M11.86 0q-1.48.01-2.74.23C6.7.66 6.26 1.56 6.26 3.21v2.18h5.73v.73H4.1c-1.66 0-3.12 1-3.58 2.9a10.7 10.7 0 0 0 0 5.82c.41 1.7 1.38 2.9 3.05 2.9h1.97v-2.61a3.64 3.64 0 0 1 3.57-3.56h5.72c1.6 0 2.86-1.3 2.86-2.9V3.2c0-1.55-1.3-2.72-2.86-2.98A18 18 0 0 0 11.86 0m-3.1 1.76a1.09 1.09 0 0 1 0 2.18A1.1 1.1 0 0 1 7.7 2.85c0-.6.48-1.1 1.07-1.1m9.66 4.37v2.54a3.67 3.67 0 0 1-3.58 3.63H9.12a2.9 2.9 0 0 0-2.86 2.91v5.45c0 1.55 1.35 2.47 2.86 2.91a9.6 9.6 0 0 0 5.72 0c1.44-.41 2.86-1.25 2.86-2.9v-2.19H12v-.73h8.58c1.66 0 2.28-1.16 2.86-2.9.6-1.8.57-3.52 0-5.82-.41-1.66-1.2-2.9-2.86-2.9zm-3.22 13.8a1.1 1.1 0 0 1 1.08 1.1c0 .6-.48 1.09-1.08 1.09-.59 0-1.07-.5-1.07-1.1s.48-1.08 1.07-1.08"/></symbol><symbol id="logo-yolo" viewBox="0 0 24 24"><path d="M18.25 0a5.5 5.5 0 0 0-5.52 5.52 6.98 6.98 0 0 1-11 5.71c1.1 1.98 2.76 3.6 4.76 4.67v2.51A5.57 5.57 0 0 0 11.95 24a5.55 5.55 0 0 0 5.58-5.52V15.9a11.8 11.8 0 0 0 6.23-10.2v-.17A5.53 5.53 0 0 0 18.25 0M5.75 0a5.53 5.53 0 1 0 .02 11.05A5.53 5.53 0 0 0 5.76 0"/></symbol></svg>

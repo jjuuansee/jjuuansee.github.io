@@ -1,27 +1,27 @@
 <!--
-title: Detección de anomalías de vibración en molinos de viento — Juan Paroli
+title: Detección de anomalías de vibración en molinos de viento | Juan Paroli
 description: Caso de estudio: alerta temprana no supervisada y en línea de degradación mecánica en una flota de 28 molinos de viento, evaluada en turbinas reservadas.
-og_title: Detección de anomalías de vibración en molinos de viento — caso de estudio
+og_title: Detección de anomalías de vibración en molinos de viento
 og_description: Alerta temprana sin etiquetas sobre los sensores de vibración existentes: líneas base por régimen, z-scores con EWMA, persistencia y consenso entre sensores.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← Todos los proyectos</a>
-      <p class="eyebrow">Proyecto 02 · Series temporales · Aprendizaje no supervisado</p>
+      <p class="eyebrow">Series temporales y aprendizaje no supervisado</p>
       <h1>Detección de anomalías de vibración en molinos de viento</h1>
-      <p class="lede">Una capa de alerta temprana de degradación mecánica que corre sobre los sensores de vibración que un parque eólico <b>ya tiene</b>. Sin hardware nuevo, sin etiquetas de falla y sin tocar el sistema de alarmas existente: corre en paralelo y busca avisar antes.</p>
+      <p class="lede">Un detector de alerta temprana de desgaste mecánico que usa los sensores de vibración que un parque eólico ya tiene. No necesita etiquetas de falla y corre en paralelo al sistema de alarmas existente, buscando avisar antes.</p>
       <dl class="meta-grid">
         <div><dt>Contexto</dt><dd>Desafío con la industria en la UCU, junto a una empresa de monitoreo de energía eólica</dd></div>
         <div><dt>Rol</dt><dd>Codesarrollador (equipo de 2)</dd></div>
-        <div><dt>Período</dt><dd>jul. – ago. 2026</dd></div>
-        <div><dt>Stack</dt><dd>Python · pandas · NumPy · Parquet · Streamlit · Grafana · Docker</dd></div>
+        <div><dt>Período</dt><dd>jul. a ago. 2026</dd></div>
+        <div><dt>Stack</dt><dd>Python, pandas, NumPy, Parquet, Streamlit, Grafana, Docker</dd></div>
       </dl>
       <div class="glance">
         <div class="metric"><b>9 / 19</b><span>alarmas anticipadas en turbinas reservadas para evaluar</span></div>
         <div class="metric"><b>7 / 19</b><span>además señalaron el componente correcto</span></div>
         <div class="metric"><b>0,34</b><span>falsas alarmas al año por molino sano</span></div>
-        <div class="metric"><b>28</b><span>turbinas · 83 canales de vibración</span></div>
+        <div class="metric"><b>28</b><span>turbinas, 83 canales de vibración</span></div>
       </div>
     </div>
   </section>
@@ -42,7 +42,7 @@ og_description: Alerta temprana sin etiquetas sobre los sensores de vibración e
           <li><a href="#approach">Cómo funciona el detector</a></li>
           <li><a href="#evaluation">Protocolo de evaluación</a></li>
           <li><a href="#results">Resultados</a></li>
-          <li><a href="#delivery">Qué se entregó</a></li>
+          <li><a href="#delivery">Qué construimos</a></li>
           <li><a href="#next">Limitaciones y próximos pasos</a></li>
         </ol>
       </nav>
@@ -50,7 +50,7 @@ og_description: Alerta temprana sin etiquetas sobre los sensores de vibración e
       <article class="prose">
         <h2 id="problem">El problema</h2>
         <p>El sistema de monitoreo de condición (CMS) de la flota levanta alarmas cuando algo ya anda mal. El objetivo era notar la <strong>deriva antes de la alarma</strong>, con tiempo para planificar el mantenimiento, usando solo los sensores ya instalados.</p>
-        <p>Dos cosas lo hacen difícil. Primero, las fallas etiquetadas son raras, así que un modelo supervisado casi no tiene de qué aprender. Segundo, la vibración depende mucho del viento: en un eje perfectamente sano varía <strong>casi 5 desvíos estándar</strong> entre los regímenes de 3–5 m/s y de 11–13 m/s. Un umbral ingenuo se dispararía solo por el viento.</p>
+        <p>Dos cosas lo hacen difícil. Primero, las fallas etiquetadas son raras, así que un modelo supervisado casi no tiene de qué aprender. Segundo, la vibración depende mucho del viento: en un eje perfectamente sano varía <strong>casi 5 desvíos estándar</strong> entre los regímenes de 3-5 m/s y de 11-13 m/s. Un umbral ingenuo se dispararía solo por el viento.</p>
 
         <h2 id="data">Datos</h2>
         <ul>
@@ -62,7 +62,7 @@ og_description: Alerta temprana sin etiquetas sobre los sensores de vibración e
         <div class="callout"><p>Los datos son confidenciales, así que esta página no muestra mediciones reales. El gráfico de la portada es una ilustración con datos sintéticos.</p></div>
 
         <h2 id="iterations">De los primeros modelos al diseño final</h2>
-        <p>Las primeras iteraciones probaron <strong>Isolation Forest</strong> y clasificadores supervisados (Random Forest y gradient boosting) entrenados con el registro de alarmas, comparados por precisión, recall y ROC-AUC. Después, un experimento controlado por rangos de viento mostró cuánto de la aparente “anomalía” era simplemente el régimen de viento. Ese resultado llevó a pasar a un detector <strong>en línea, por régimen y sin etiquetas</strong>, que no necesita historial de fallas y puede correr en cualquier turbina.</p>
+        <p>Las primeras iteraciones probaron <strong>Isolation Forest</strong> y clasificadores supervisados (Random Forest y gradient boosting) entrenados con el registro de alarmas, comparados por precisión, recall y ROC-AUC. Después, un experimento controlado por rangos de viento mostró cuánto de la aparente “anomalía” era simplemente el régimen de viento. Por eso pasamos a un detector <strong>en línea, por régimen y sin etiquetas</strong>, que no necesita historial de fallas y puede correr en cualquier turbina.</p>
 
         <h2 id="approach">Cómo funciona el detector</h2>
         <p>Cada canal de vibración se procesa por separado, en orden cronológico:</p>
@@ -71,7 +71,7 @@ og_description: Alerta temprana sin etiquetas sobre los sensores de vibración e
           <li><strong>Lo normal, por celda.</strong> Una media y un desvío estándar acumulados (algoritmo de Welford) para cada par (canal, rango de viento).</li>
           <li><strong>Puntaje.</strong> Un z-score contra el estado <em>anterior</em> a sumar la muestra (si no, la muestra achica su propio puntaje), suavizado con una EWMA de span 30 (≈ 1 hora).</li>
           <li><strong>Persistencia.</strong> Una alerta de canal se abre cuando z &gt; 5 en 15 de las últimas 30 muestras y se cierra cuando z &lt; 2,5 durante 6 horas. Mientras la alerta está abierta, la línea base de ese canal queda <strong>congelada</strong>; si no, la degradación se absorbería como la nueva normalidad y la alerta se cancelaría sola.</li>
-          <li><strong>Consenso por zona.</strong> Las alertas de canal se agrupan por ubicación física (eje rápido de la multiplicadora, lado de accionamiento del generador, rodamiento principal…). Una zona se abre solo cuando coinciden al menos máx(3, 30% de sus canales activos). El desgaste mecánico real suele notarse en varios sensores del mismo punto; un solo sensor que deriva no debería generar un aviso.</li>
+          <li><strong>Consenso por zona.</strong> Las alertas de canal se agrupan por ubicación física (por ejemplo, el eje rápido de la multiplicadora, el lado de accionamiento del generador o el rodamiento principal). Una zona se abre solo cuando coinciden al menos máx(3, 30% de sus canales activos). El desgaste mecánico real suele notarse en varios sensores del mismo punto; un solo sensor que deriva no debería generar un aviso.</li>
           <li><strong>Consolidación.</strong> Los huecos de menos de 12 h se unen, las alertas de menos de 2 h se descartan, y las zonas se resumen en un único aviso por turbina, que es lo que ve un operador.</li>
         </ol>
         <div class="callout"><p><strong>La línea base se inicializa en una ventana verificada como sana.</strong> Si el detector aprendiera lo normal dentro de la misma ventana donde detecta, trataría como normal a una máquina que se está degradando, porque los meses previos a una alarma son en buena parte la rampa hacia ella. La línea base de cada turbina se aprende en una ventana lejos de cualquier alarma (180 días de margen antes y 30 después) y con sus canales activos.</p></div>
@@ -97,9 +97,9 @@ og_description: Alerta temprana sin etiquetas sobre los sensores de vibración e
             <tr class="hl"><td>Falsas alarmas en turbinas sanas, por turbina-año</td><td class="num">0,34</td><td class="num">0,78</td></tr>
           </tbody>
         </table>
-        <p>La columna de turbinas reservadas es la métrica honesta. La de la flota completa sirve como referencia de escala, ya que sus turbinas sí influyeron en decisiones de diseño.</p>
+        <p>La columna de turbinas reservadas es la que cuenta. La de la flota completa es solo una referencia, porque esas turbinas influyeron en decisiones de diseño.</p>
 
-        <h2 id="delivery">Qué se entregó</h2>
+        <h2 id="delivery">Qué construimos</h2>
         <ul>
           <li>Un repositorio reproducible: el modelo en un solo módulo, las líneas base de cada turbina incluidas y un notebook guiado.</li>
           <li>Una app de monitoreo en Streamlit sobre la salida del detector: qué turbina, qué componente, qué canales y desde cuándo.</li>

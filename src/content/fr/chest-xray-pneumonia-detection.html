@@ -1,21 +1,21 @@
 <!--
-title: Détection de pneumonie sur radiographies thoraciques — Juan Paroli
+title: Détection de pneumonie sur radiographies thoraciques | Juan Paroli
 description: Étude de cas : pneumonie sur radiographies pédiatriques, découpage par patient, ensemble d'EfficientNet-B2 et Grad-CAM. F1 de 0,992 en interne, 0,869 en externe.
-og_title: Détection de pneumonie sur radiographies thoraciques — étude de cas
-og_description: Ensemble d'EfficientNet-B2, évaluation groupée par patient, Grad-CAM et un regard honnête sur le décalage de distribution.
+og_title: Détection de pneumonie sur radiographies thoraciques
+og_description: Ensemble d'EfficientNet-B2, évaluation groupée par patient, Grad-CAM et une analyse du décalage de distribution.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← Tous les projets</a>
-      <p class="eyebrow">Projet 03 · Vision par ordinateur · Imagerie médicale</p>
+      <p class="eyebrow">Vision par ordinateur et imagerie médicale</p>
       <h1>Détection de pneumonie sur radiographies thoraciques</h1>
-      <p class="lede">Un classifieur de radiographies thoraciques pédiatriques (normal vs. pneumonie) construit autour d'une <b>évaluation sans fuite</b>, et la partie la plus utile du projet : comprendre pourquoi un score interne quasi parfait ne s'est pas retrouvé sur un jeu de test externe.</p>
+      <p class="lede">Un classifieur de radiographies thoraciques pédiatriques (normal vs. pneumonie), évalué sans fuite entre patients. La page explique aussi pourquoi un score interne quasi parfait a baissé sur un jeu de test externe.</p>
       <dl class="meta-grid">
         <div><dt>Contexte</dt><dd>Défi final du cours de Deep Learning, UCU (compétition de type Kaggle)</dd></div>
         <div><dt>Rôle</dt><dd>Co-développeur (équipe de 2)</dd></div>
         <div><dt>Période</dt><dd>juin 2026</dd></div>
-        <div><dt>Stack technique</dt><dd>PyTorch · timm · Albumentations · scikit-learn · MLflow · Grad-CAM</dd></div>
+        <div><dt>Stack technique</dt><dd>PyTorch, timm, Albumentations, scikit-learn, MLflow, Grad-CAM</dd></div>
       </dl>
       <div class="glance">
         <div class="metric"><b>0,992</b><span>F1 sur le test interne mis de côté (même distribution)</span></div>
@@ -113,16 +113,16 @@ og_description: Ensemble d'EfficientNet-B2, évaluation groupée par patient, Gr
           <li><strong>La précision est tombée à ≈ 0,78</strong> : une centaine de radiographies normales ont été classées en pneumonie.</li>
         </ul>
         <p>La cause était un <strong>décalage de prior</strong>. Les données d'entraînement comptent 74 % de pneumonies ; le test externe, 62,5 %. Le modèle a appris à attendre plus de positifs, et le seuil, choisi sur une validation avec le même 74 %, ne pouvait pas révéler le problème. Le découpage interne, bien que sans fuite, venait de la même distribution que l'entraînement : il mesurait quelque chose de plus facile que la cible réelle.</p>
-        <div class="callout"><p>La leçon que j'en ai tirée : <strong>un jeu mis de côté ne renseigne que sur la distribution dont il est issu.</strong> Un découpage propre évite les fuites, mais n'anticipe pas un changement dans les données que le modèle rencontrera.</p></div>
+        <div class="callout"><p>Un test interne tiré de la même distribution que l'entraînement ne peut pas montrer comment le modèle se comporte sur des données d'une autre distribution. Le découpage propre a évité les fuites, mais il ne pouvait pas détecter ce décalage.</p></div>
 
         <h2 id="learned">Ce que je ferais autrement</h2>
         <ol>
-          <li><strong>Calibrer avant de couper</strong> (temperature ou Platt scaling) et fixer le seuil selon le taux de positifs attendu, pas selon le prior d'entraînement.</li>
+          <li><strong>Calibrer les probabilités</strong> (temperature ou Platt scaling) et fixer le seuil selon le taux de positifs attendu, pas selon le prior d'entraînement.</li>
           <li><strong>Diversifier l'ensemble entre architectures</strong> (par ex. EfficientNet + DenseNet + ConvNeXt). Cinq modèles du même réseau font des erreurs corrélées ; le +0,006 gagné en distribution ne s'est pas transféré.</li>
-          <li><strong>Mettre l'effort là où il reste de la marge.</strong> Quand toutes les configurations obtiennent 0,97–0,99 en interne, continuer à régler là-dessus, c'est du bruit. Calibration, diversité et résolution native (260 px pour B2) étaient les leviers restants.</li>
-          <li><strong>Traiter un score quasi parfait comme une question</strong>, et estimer le plafond réaliste sur des données proches de la cible avant de s'y fier.</li>
+          <li><strong>Arrêter de régler quand les scores saturent.</strong> Quand toutes les configurations obtiennent 0,97-0,99 en interne, continuer à régler, c'est du bruit. Restaient à essayer la calibration, des architectures variées et la résolution native (260 px pour B2).</li>
+          <li><strong>Se méfier d'un score quasi parfait</strong> et le vérifier sur des données proches de la cible avant de s'y fier.</li>
         </ol>
-        <p>À dire clairement aussi : c'est un projet de cours sur un seul jeu de données public, pas un dispositif médical, et il n'a jamais été validé sur des données cliniques.</p>
+        <p>C'est un projet de cours sur un seul jeu de données public. Ce n'est pas un dispositif médical et il n'a jamais été validé sur des données cliniques.</p>
       </article>
     </div>
 

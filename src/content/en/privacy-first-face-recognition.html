@@ -1,24 +1,24 @@
 <!--
-title: Privacy-first face recognition with CKKS encryption — Juan Paroli
+title: Privacy-first face recognition with CKKS encryption | Juan Paroli
 description: Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.
-og_title: Privacy-first face recognition — case study
+og_title: Privacy-first face recognition
 og_description: On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← All projects</a>
-      <p class="eyebrow">Project 01 · Computer vision · Privacy engineering</p>
+      <p class="eyebrow">Computer vision and privacy engineering</p>
       <h1>Privacy-first face recognition</h1>
       <p class="lede">Face recognition that runs entirely on the user's machine and decides <b>“same person or not”</b> against a gallery it cannot read: every stored embedding is encrypted with CKKS homomorphic encryption, and the comparison happens on ciphertexts.</p>
       <dl class="meta-grid">
         <div><dt>Context</dt><dd>3rd-year project, Universidad Católica del Uruguay, with an external client</dd></div>
         <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
-        <div><dt>Timeline</dt><dd>Aug 2026 – present</dd></div>
-        <div><dt>Stack</dt><dd>Python · ONNX Runtime · InsightFace · TenSEAL / SEAL · YOLO11 · OpenCV</dd></div>
+        <div><dt>Timeline</dt><dd>Since Aug 2026</dd></div>
+        <div><dt>Stack</dt><dd>Python, ONNX Runtime, InsightFace, TenSEAL / SEAL, YOLO11, OpenCV</dd></div>
       </dl>
       <div class="glance">
-        <div class="metric"><b>~2·10⁻⁶</b><span>max. error of encrypted vs. plaintext similarity</span></div>
+        <div class="metric"><b>~2×10⁻⁶</b><span>max. error of encrypted vs. plaintext similarity</span></div>
         <div class="metric"><b>128-bit</b><span>security of the CKKS parameters</span></div>
         <div class="metric"><b>~20 ms</b><span>per identity, per encrypted query, on CPU</span></div>
         <div class="metric"><b>Local</b><span>by default: frames, embeddings and gallery stay on the machine</span></div>
@@ -29,7 +29,7 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
   <div class="wrap">
     <figure class="figure-hero reveal">
       <img src="{{img}}face-pipeline.svg" alt="Pipeline diagram: detect, track, align, quality gate, embed; then encrypt the query, compute encrypted dot products, decrypt the scores, apply threshold and margin, and vote per track." width="1120" height="470">
-      <figcaption>The live loop. Steps 1–5 turn a camera frame into a 512-number face embedding; steps 6–10 compare it with the gallery without ever decrypting what is stored.</figcaption>
+      <figcaption>The live loop. Steps 1 to 5 turn a camera frame into a 512-number face embedding; steps 6 to 10 compare it with the gallery without ever decrypting what is stored.</figcaption>
     </figure>
 
     <div class="case">
@@ -50,7 +50,7 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
       <article class="prose">
         <h2 id="problem">The problem</h2>
         <p>Most face-recognition systems store a <em>face embedding</em> (a vector of 512 numbers) instead of the photo, as if that were private. It is not: embeddings can be inverted into a recognizable face, so a leaked gallery leaks faces.</p>
-        <p>Our research question was concrete: <strong>does the distance between two faces survive encryption?</strong> If it does, a system can decide “same person” without ever seeing a real embedding.</p>
+        <p>Our research question was whether the distance between two faces survives encryption. If it does, a system can decide “same person” without ever seeing a real embedding.</p>
         <p>In September 2026 the project got a client: a team that wanted a camera on a quadruped robot to recognize people against a whitelist in real time. That added hard constraints: CPU only, no cloud, and a live view that does not stutter.</p>
 
         <h2 id="approach">Approach</h2>
@@ -70,13 +70,13 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
           <li>The gallery side, which only has the public context and ciphertexts, computes the <strong>encrypted dot product</strong> against every identity.</li>
           <li>The client side, the only one holding the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
         </ol>
-        <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2·10⁻⁶</strong>, far below any decision threshold.</p></div>
+        <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2×10⁻⁶</strong>, far below any decision threshold.</p></div>
 
         <h2 id="realtime">Making it real-time on a CPU</h2>
-        <p>On CPU, SCRFD takes ~470–590 ms per frame and ArcFace ~260 ms per face, which would freeze a naive loop. Instead:</p>
+        <p>On CPU, SCRFD takes ~470-590 ms per frame and ArcFace ~260 ms per face, which would freeze a naive loop. Instead:</p>
         <ul>
           <li>The camera is read on its own thread at 30 fps; detection and embedding run asynchronously on another.</li>
-          <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5–8 ms per frame), so the window stays at 30 fps while the detector delivers 2–3 results per second.</li>
+          <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5-8 ms per frame), so the window stays at 30 fps while the detector delivers 2-3 results per second.</li>
           <li>Each result arrives late, so it is carried forward from the frame it analyzed to the current frame before being drawn. The box never jumps.</li>
           <li>Decisions are made by a <strong>majority vote over the last N readings of each track</strong>, which absorbs single-frame mistakes.</li>
         </ul>
@@ -86,7 +86,7 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
         <p>With a single enrolled identity there are no impostor pairs, so the threshold <em>cannot</em> be calibrated. The tools say so explicitly instead of returning an invented number.</p>
 
         <h2 id="privacy">Privacy by design</h2>
-        <p>“Privacy-first” is a set of concrete decisions in the code, not a label:</p>
+        <p>Besides the encrypted gallery, the code makes these decisions:</p>
         <ul>
           <li>Nothing is written to disk unless explicitly requested, and recognized names are not logged.</li>
           <li>One command purges every biometric artifact.</li>
@@ -100,13 +100,13 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
           <caption class="sr-only">Measured results of the face-recognition system</caption>
           <thead><tr><th scope="col">What</th><th scope="col" class="num">Measured</th></tr></thead>
           <tbody>
-            <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2·10⁻⁶ error</td></tr>
+            <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2×10⁻⁶ error</td></tr>
             <tr><td>Security level of the CKKS parameters</td><td class="num">128-bit</td></tr>
             <tr><td>Cost of an encrypted query</td><td class="num">~20 ms per identity (CPU)</td></tr>
-            <tr><td>Live view while detector runs at 2–3 results/s</td><td class="num">30 fps</td></tr>
+            <tr><td>Live view while detector runs at 2-3 results/s</td><td class="num">30 fps</td></tr>
           </tbody>
         </table>
-        <p>On the client's own videos, with a single reference photo, the system identified the registered person in one video and did not confuse anyone else with them. In the other video it missed the person, who appears far from the camera: a resolution problem, not a matching one.</p>
+        <p>On the client's own videos, with a single reference photo, the system identified the registered person in one video and did not confuse anyone else with them. In the other video it missed the person, who appears far from the camera and too small for a reliable embedding.</p>
 
         <h2 id="next">Limitations &amp; next steps</h2>
         <ul>

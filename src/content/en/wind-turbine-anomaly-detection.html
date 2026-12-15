@@ -1,27 +1,27 @@
 <!--
-title: Wind-turbine vibration anomaly detection — Juan Paroli
+title: Wind-turbine vibration anomaly detection | Juan Paroli
 description: Case study: an unsupervised, online early-warning detector for mechanical degradation across a 28-turbine wind fleet, evaluated on held-out turbines.
-og_title: Wind-turbine vibration anomaly detection — case study
+og_title: Wind-turbine vibration anomaly detection
 og_description: Label-free early warning on existing vibration sensors: per-regime baselines, EWMA z-scores, persistence and multi-sensor consensus.
 -->
 
   <section class="case-hero">
     <div class="wrap">
       <a class="back" href="{{h}}index.html#work">← All projects</a>
-      <p class="eyebrow">Project 02 · Time series · Unsupervised learning</p>
+      <p class="eyebrow">Time series and unsupervised learning</p>
       <h1>Wind-turbine vibration anomaly detection</h1>
-      <p class="lede">An early-warning layer for mechanical degradation that runs on the vibration sensors a wind fleet <b>already has</b>. No new hardware, no failure labels and no changes to the existing alarm system: it runs alongside it and aims to warn earlier.</p>
+      <p class="lede">An early-warning detector for mechanical wear that uses the vibration sensors a wind fleet already has. It needs no failure labels and runs alongside the existing alarm system, trying to warn earlier.</p>
       <dl class="meta-grid">
         <div><dt>Context</dt><dd>Industry challenge at UCU with a wind-energy monitoring company</dd></div>
         <div><dt>Role</dt><dd>Co-developer (team of 2)</dd></div>
-        <div><dt>Timeline</dt><dd>Jul – Aug 2026</dd></div>
-        <div><dt>Stack</dt><dd>Python · pandas · NumPy · Parquet · Streamlit · Grafana · Docker</dd></div>
+        <div><dt>Timeline</dt><dd>Jul to Aug 2026</dd></div>
+        <div><dt>Stack</dt><dd>Python, pandas, NumPy, Parquet, Streamlit, Grafana, Docker</dd></div>
       </dl>
       <div class="glance">
         <div class="metric"><b>9 / 19</b><span>alarms anticipated on held-out turbines</span></div>
         <div class="metric"><b>7 / 19</b><span>also pointed at the right component</span></div>
         <div class="metric"><b>0.34</b><span>false alarms per healthy turbine per year</span></div>
-        <div class="metric"><b>28</b><span>turbines · 83 vibration channels</span></div>
+        <div class="metric"><b>28</b><span>turbines, 83 vibration channels</span></div>
       </div>
     </div>
   </section>
@@ -42,7 +42,7 @@ og_description: Label-free early warning on existing vibration sensors: per-regi
           <li><a href="#approach">How the detector works</a></li>
           <li><a href="#evaluation">Evaluation protocol</a></li>
           <li><a href="#results">Results</a></li>
-          <li><a href="#delivery">What was delivered</a></li>
+          <li><a href="#delivery">What we built</a></li>
           <li><a href="#next">Limitations &amp; next steps</a></li>
         </ol>
       </nav>
@@ -50,7 +50,7 @@ og_description: Label-free early warning on existing vibration sensors: per-regi
       <article class="prose">
         <h2 id="problem">The problem</h2>
         <p>The fleet's condition-monitoring system (CMS) raises alarms when something is already wrong. The goal was to notice the <strong>drift before the alarm</strong>, early enough to plan maintenance, using only the sensors already installed.</p>
-        <p>Two things make this hard. First, labeled failures are rare, so a supervised model has almost nothing to learn from. Second, vibration depends heavily on the wind: on a perfectly healthy shaft it shifts by <strong>almost 5 standard deviations</strong> between the 3–5 m/s and 11–13 m/s regimes. A naive threshold would fire on wind alone.</p>
+        <p>Two things make this hard. First, labeled failures are rare, so a supervised model has almost nothing to learn from. Second, vibration depends heavily on the wind: on a perfectly healthy shaft it shifts by <strong>almost 5 standard deviations</strong> between the 3-5 m/s and 11-13 m/s regimes. A naive threshold would fire on wind alone.</p>
 
         <h2 id="data">Data</h2>
         <ul>
@@ -62,7 +62,7 @@ og_description: Label-free early warning on existing vibration sensors: per-regi
         <div class="callout"><p>The data is confidential, so this page shows no real measurements. The chart on the home page is an illustration with synthetic data.</p></div>
 
         <h2 id="iterations">From first models to the final design</h2>
-        <p>The first iterations tried <strong>Isolation Forest</strong> and supervised classifiers (Random Forest and gradient boosting) trained on the alarm log, compared by precision, recall and ROC-AUC. A controlled experiment on wind bins then showed how much of the apparent “anomaly” was simply the wind regime. That result drove the switch to an <strong>online, per-regime, label-free</strong> detector that needs no failure history and can run on every turbine.</p>
+        <p>The first iterations tried <strong>Isolation Forest</strong> and supervised classifiers (Random Forest and gradient boosting) trained on the alarm log, compared by precision, recall and ROC-AUC. A controlled experiment on wind bins then showed how much of the apparent “anomaly” was simply the wind regime. So we switched to an <strong>online, per-regime, label-free</strong> detector that needs no failure history and can run on every turbine.</p>
 
         <h2 id="approach">How the detector works</h2>
         <p>Every vibration channel is processed independently, in chronological order:</p>
@@ -71,7 +71,7 @@ og_description: Label-free early warning on existing vibration sensors: per-regi
           <li><strong>Normal, per cell.</strong> A running mean and standard deviation (Welford's algorithm) for every (channel, wind bin) pair.</li>
           <li><strong>Score.</strong> A z-score against the state <em>before</em> adding the sample (otherwise the sample shrinks its own score), smoothed with an EWMA of span 30 (≈ 1 hour).</li>
           <li><strong>Persistence.</strong> A channel alert opens when z &gt; 5 in 15 of the last 30 samples and closes when z &lt; 2.5 for 6 hours. While an alert is open, that channel's baseline is <strong>frozen</strong>; otherwise the degradation would be absorbed as the new normal and the alert would cancel itself.</li>
-          <li><strong>Consensus by location.</strong> Channel alerts are grouped by physical location (gearbox high-speed shaft, generator drive end, main bearing…). A location opens only when at least max(3, 30% of its live channels) agree. Real mechanical wear tends to show up on several sensors at the same spot; one drifting sensor on its own should not raise a notice.</li>
+          <li><strong>Consensus by location.</strong> Channel alerts are grouped by physical location (for example the gearbox high-speed shaft, the generator drive end or the main bearing). A location opens only when at least max(3, 30% of its live channels) agree. Real mechanical wear tends to show up on several sensors at the same spot; one drifting sensor on its own should not raise a notice.</li>
           <li><strong>Consolidation.</strong> Gaps under 12 h are merged, alerts under 2 h are dropped, and locations roll up into a single notice per turbine, which is what an operator sees.</li>
         </ol>
         <div class="callout"><p><strong>The baseline is seeded on a verified-healthy window.</strong> If the detector learned its normal inside the window where it detects, it would treat a degrading machine as normal, because the months before an alarm are mostly the ramp-up to it. Each turbine's baseline is learned on a window far from any alarm (180 days of guard before, 30 after) with its channels alive.</p></div>
@@ -97,9 +97,9 @@ og_description: Label-free early warning on existing vibration sensors: per-regi
             <tr class="hl"><td>False alarms on healthy turbines, per turbine-year</td><td class="num">0.34</td><td class="num">0.78</td></tr>
           </tbody>
         </table>
-        <p>The held-out column is the honest metric. The full-fleet column is a reference for scale, since its turbines did influence design choices.</p>
+        <p>The held-out column is the one that counts. The full-fleet column is only a reference, because those turbines influenced design choices.</p>
 
-        <h2 id="delivery">What was delivered</h2>
+        <h2 id="delivery">What we built</h2>
         <ul>
           <li>A reproducible repository: the model in a single module, per-turbine baselines included, and a guided notebook.</li>
           <li>A Streamlit monitoring app on top of the detector's output: which turbine, which component and which channels, and since when.</li>
