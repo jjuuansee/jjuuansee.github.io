@@ -1,0 +1,21 @@
+# Chequeos estáticos del sitio: build al día, enlaces, SEO, accesibilidad, paridad entre idiomas, CSS y JS.
+# El chequeo en el navegador (tools/check_browser.mjs) se corre solo en local: necesita Chromium y playwright-core.
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # ubuntu-latest ya trae python3 (para check.py y build.py) y node (para node --check del JS)
+      - name: python3 tools/check.py
+        run: python3 tools/check.py --color always
