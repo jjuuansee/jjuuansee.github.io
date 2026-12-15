@@ -26,6 +26,7 @@
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -123,6 +124,11 @@
           <li>Cada corrida quedó registrada en <strong>MLflow</strong> (parámetros, métricas por época, matriz de confusión y checkpoint).</li>
         </ul>
 
+        <figure class="live">
+          <div class="stage" data-fx="convolution"></div>
+          <figcaption>Lo que calcula una capa convolucional: un filtro de 3×3 recorre la imagen y arma el mapa de salida casilla por casilla. Los botones cambian el filtro.</figcaption>
+        </figure>
+
         <h2 id="sweep">Qué mostró el barrido</h2>
         <p>La grilla completa (4 aumentaciones × 3 losses × sampler sí/no = <strong>24 corridas</strong>) se entrenó con un presupuesto corto para comparar barato. Tres hallazgos:</p>
         <ul>
@@ -130,6 +136,11 @@
           <li><strong>Los trucos para el desbalance no ayudaron.</strong> El mejor modelo individual usó cross-entropy plana y sin sampler. La focal loss fue la peor en promedio, y el sampler subió el piso pero no el techo.</li>
           <li><strong>La arquitectura no era el cuello de botella.</strong> Las 24 corridas quedaron entre 0,966 y 0,986 de F1, así que la ganancia restante se buscó con un ensemble: las cinco mejores configuraciones se combinaron promediando sus probabilidades (soft voting).</li>
         </ul>
+
+        <figure class="live">
+          <div class="stage" data-fx="terminal"></div>
+          <figcaption>Las corridas, resumidas. Los comandos son ilustrativos; las cifras son los resultados reales del proyecto.</figcaption>
+        </figure>
 
         <h2 id="results">Resultados internos</h2>
         <p>El umbral de decisión se eligió en validación y se aplicó <strong>una sola vez</strong> al test interno (508 imágenes):</p>
@@ -188,5 +199,6 @@
   </div>
 </footer>
 <script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/effects.js" defer></script>
 </body>
 </html>

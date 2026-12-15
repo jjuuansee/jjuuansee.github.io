@@ -26,6 +26,7 @@
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -70,10 +71,11 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="fx-bg" data-fx="constellation" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <p class="eyebrow"><span class="pulse"></span> Montevideo, Uruguay · Open to opportunities</p>
-        <h1>Juan Sebastián Paroli<br><span class="soft">Data analyst building ML that holds up.</span></h1>
+        <h1>Juan Sebastián Paroli<br><span class="soft" data-fx="scramble">Data analyst building ML that holds up.</span></h1>
         <p class="lede">I build end-to-end machine-learning systems, from raw sensor streams and medical images to models that are <b>evaluated honestly</b> and <b>explained clearly</b>. Data Analyst (UCU, 2026), AI &amp; Data Science Engineering student, and Teaching Assistant in Machine Learning.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See projects
@@ -125,7 +127,7 @@
         </article>
 
         <article class="project reveal">
-          <a class="visual" href="projects/wind-turbine-anomaly-detection.html" tabindex="-1" aria-hidden="true">
+          <a class="visual" href="projects/wind-turbine-anomaly-detection.html" tabindex="-1" aria-hidden="true" data-fx="detector">
             <img src="assets/img/wind-thumb.svg" alt="" loading="lazy" width="800" height="500">
           </a>
           <div>
@@ -217,6 +219,16 @@
         <div class="skill reveal"><h3>Data</h3><ul><li>ETL pipelines</li><li>API integration</li><li>Data warehousing</li><li>Dimensional modeling</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Parquet</li></ul></div>
         <div class="skill reveal"><h3>Visualization</h3><ul><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>ggplot2</li><li>Streamlit</li><li>Grafana</li></ul></div>
       </div>
+      <div class="live-row">
+        <figure class="live">
+          <div class="stage" data-fx="network"></div>
+          <figcaption>A forward pass through a small network: activations travel from input to output. Hover a neuron to see its weights, or click to draw new ones.</figcaption>
+        </figure>
+        <figure class="live">
+          <div class="stage" data-fx="descent"></div>
+          <figcaption>Gradient descent, momentum and Adam heading down the same valley toward its minimum. Click the chart to choose where they start.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -240,6 +252,7 @@
   </section>
 
   <section class="contact" id="contact">
+    <div class="fx-bg" data-fx="life" aria-hidden="true"></div>
     <div class="wrap reveal">
       <h2>Let's talk.</h2>
       <p>I'm open to roles in data analysis and machine learning. Email is the fastest way to reach me.</p>
@@ -260,5 +273,6 @@
   </div>
 </footer>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/effects.js" defer></script>
 </body>
 </html>

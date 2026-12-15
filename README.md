@@ -14,6 +14,22 @@ Live at **https://jjuuansee.github.io/** in four languages: [English](https://jj
 
 Plain HTML, CSS and a little JavaScript, with no trackers and nothing to install on the server. Fonts (Inter, JetBrains Mono) are self-hosted. Diagrams are hand-made SVG. The wind-turbine chart uses synthetic data because the real data is confidential.
 
+## Animations
+
+All of them live in `assets/js/effects.js` (canvas, no libraries) and are placed with `data-fx` attributes in the content:
+
+| Effect | Where |
+|---|---|
+| Node constellation that follows the pointer | home hero background |
+| Headings that decode as they appear | home hero and section titles |
+| Numbers that count up | key figures and project metrics |
+| Live wind-turbine detector (EWMA z-score, alert, location consensus) | wind project card on the home page |
+| Forward pass through a small network, and gradient descent vs. momentum vs. Adam | end of the Skills section |
+| Step-by-step 3×3 convolution, and a terminal replaying the runs | chest X-ray case study |
+| Conway's Game of Life | contact section and the 404 page |
+
+Each effect only runs while it is on screen. With *reduce motion* turned on in the system, the backgrounds are not drawn, text and numbers appear as they are, and the figures stay still on a representative frame.
+
 ## Editing
 
 The published pages are generated, so edit the sources and rebuild:
@@ -24,5 +40,7 @@ The published pages are generated, so edit the sources and rebuild:
 | Navigation, footer, language menu, `<head>` | `tools/build.py` | `python3 tools/build.py` |
 | Diagrams and their translations | `tools/make_figures.py` | `python3 tools/make_figures.py assets/img` |
 | Social preview images | `tools/make_og.py` | `python3 tools/make_og.py` (needs Chromium) |
+| Animations and their labels in each language | `assets/js/effects.js` | none |
+| Not-found page (one for every language) | `src/404.html` | `python3 tools/build.py` |
 
 English lives at the root and the other languages under `/es/`, `/fr/` and `/pt/`. Every page links its translations with `hreflang`, and a language picked from the menu is remembered on the next visit to the English pages.

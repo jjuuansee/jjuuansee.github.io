@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Juan Sebastián Paroli Costa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  (function () {
+    // GitHub Pages sirve esta página para cualquier dirección que no existe, en cualquier idioma:
+    // el idioma sale de la dirección, de la elección guardada o del navegador.
+    var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.dataset.theme = t;
+    var m = location.pathname.match(/^\/(es|fr|pt)(\/|$)/);
+    var nav = (navigator.language || "en").slice(0, 2);
+    l = m ? m[1] : (l || nav);
+    d.lang = { es: "es", fr: "fr", pt: "pt-BR" }[l] || "en";
+  })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" id="home-brand"><span class="dot">JP</span> Juan Paroli</a>
+  </div>
+</header>
+<main id="main">
+  <section class="notfound">
+    <div class="fx-bg" data-fx="life" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1 data-t="title">Page not found</h1>
+      <p data-t="text">This address doesn't exist or has moved.</p>
+      <a class="btn primary" href="/" data-t="back">Back to the portfolio</a>
+      <p class="hint" data-t="hint">Behind this text, Conway's Game of Life keeps running. Move the pointer to add cells.</p>
+    </div>
+  </section>
+</main>
+<script>
+  (function () {
+    var S = {
+      es: { home: "/es/", title: "Página no encontrada", text: "Esta dirección no existe o cambió de lugar.", back: "Volver al portfolio",
+            hint: "Detrás de este texto corre el juego de la vida de Conway. Al mover el cursor se agregan células.", doc: "Página no encontrada" },
+      fr: { home: "/fr/", title: "Page introuvable", text: "Cette adresse n'existe pas ou a été déplacée.", back: "Retour au portfolio",
+            hint: "Derrière ce texte, le jeu de la vie de Conway continue de tourner. Déplacez le pointeur pour ajouter des cellules.", doc: "Page introuvable" },
+      pt: { home: "/pt/", title: "Página não encontrada", text: "Este endereço não existe ou mudou de lugar.", back: "Voltar ao portfólio",
+            hint: "Atrás deste texto, o Jogo da Vida de Conway continua rodando. Mova o cursor para adicionar células.", doc: "Página não encontrada" }
+    };
+    var s = S[document.documentElement.lang.slice(0, 2)];
+    if (!s) return;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = s[el.dataset.t]; });
+    document.querySelector(".btn.primary").href = s.home;
+    document.getElementById("home-brand").href = s.home;
+    document.title = s.doc + " — Juan Sebastián Paroli Costa";
+  })();
+</script>
+<script src="/assets/js/effects.js" defer></script>
+</body>
+</html>

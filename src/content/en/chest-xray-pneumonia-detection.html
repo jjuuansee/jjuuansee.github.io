@@ -64,6 +64,11 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
           <li>Every run was logged to <strong>MLflow</strong> (parameters, per-epoch metrics, confusion matrix and checkpoint).</li>
         </ul>
 
+        <figure class="live">
+          <div class="stage" data-fx="convolution"></div>
+          <figcaption>What a convolutional layer computes: a 3×3 filter slides over the image and builds the output map one cell at a time. The buttons switch filters.</figcaption>
+        </figure>
+
         <h2 id="sweep">What the sweep showed</h2>
         <p>The full grid (4 augmentations × 3 losses × sampler on/off = <strong>24 runs</strong>) was trained on a short budget to compare cheaply. Three findings:</p>
         <ul>
@@ -71,6 +76,11 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
           <li><strong>The imbalance tricks did not help.</strong> The best single model used plain cross-entropy with no sampler. Focal loss was the worst on average, and the sampler raised the floor but not the ceiling.</li>
           <li><strong>The architecture was not the bottleneck.</strong> All 24 runs landed between 0.966 and 0.986 F1, so the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
         </ul>
+
+        <figure class="live">
+          <div class="stage" data-fx="terminal"></div>
+          <figcaption>The runs, condensed. The commands are illustrative; the numbers are the project's real results.</figcaption>
+        </figure>
 
         <h2 id="results">Internal results</h2>
         <p>The decision threshold was chosen on validation and applied <strong>once</strong> to the internal test set (508 images):</p>

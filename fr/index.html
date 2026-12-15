@@ -26,6 +26,7 @@
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -70,10 +71,11 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <div class="fx-bg" data-fx="constellation" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <p class="eyebrow"><span class="pulse"></span> Montevideo, Uruguay · Ouvert aux opportunités</p>
-        <h1>Juan Sebastián Paroli<br><span class="soft">Analyste de données, je construis du ML fiable.</span></h1>
+        <h1>Juan Sebastián Paroli<br><span class="soft" data-fx="scramble">Analyste de données, je construis du ML fiable.</span></h1>
         <p class="lede">Je construis des systèmes de machine learning de bout en bout, des flux de capteurs bruts et des images médicales jusqu'à des modèles <b>évalués honnêtement</b> et <b>expliqués clairement</b>. Analyste de données (UCU, 2026), étudiant ingénieur en intelligence artificielle et science des données, et assistant d'enseignement en Machine Learning.</p>
         <div class="cta">
           <a class="btn primary" href="#work">Voir les projets
@@ -125,7 +127,7 @@
         </article>
 
         <article class="project reveal">
-          <a class="visual" href="projects/wind-turbine-anomaly-detection.html" tabindex="-1" aria-hidden="true">
+          <a class="visual" href="projects/wind-turbine-anomaly-detection.html" tabindex="-1" aria-hidden="true" data-fx="detector">
             <img src="../assets/img/fr/wind-thumb.svg" alt="" loading="lazy" width="800" height="500">
           </a>
           <div>
@@ -217,6 +219,16 @@
         <div class="skill reveal"><h3>Données</h3><ul><li>Pipelines ETL</li><li>Intégration d'API</li><li>Entrepôts de données</li><li>Modélisation dimensionnelle</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Parquet</li></ul></div>
         <div class="skill reveal"><h3>Visualisation</h3><ul><li>Power BI</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>ggplot2</li><li>Streamlit</li><li>Grafana</li></ul></div>
       </div>
+      <div class="live-row">
+        <figure class="live">
+          <div class="stage" data-fx="network"></div>
+          <figcaption>Une propagation avant dans un petit réseau : les activations vont de l'entrée à la sortie. Survolez un neurone pour voir ses poids, ou cliquez pour en tirer de nouveaux.</figcaption>
+        </figure>
+        <figure class="live">
+          <div class="stage" data-fx="descent"></div>
+          <figcaption>Descente de gradient, momentum et Adam descendent la même vallée vers son minimum. Cliquez sur le graphique pour choisir leur point de départ.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -240,6 +252,7 @@
   </section>
 
   <section class="contact" id="contact">
+    <div class="fx-bg" data-fx="life" aria-hidden="true"></div>
     <div class="wrap reveal">
       <h2>Parlons-en.</h2>
       <p>Je suis ouvert à des postes en analyse de données et en machine learning. L'e-mail est le moyen le plus rapide de me joindre.</p>
@@ -260,5 +273,6 @@
   </div>
 </footer>
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/effects.js" defer></script>
 </body>
 </html>

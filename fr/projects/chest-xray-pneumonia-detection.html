@@ -26,6 +26,7 @@
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -123,6 +124,11 @@
           <li>Chaque exécution a été enregistrée dans <strong>MLflow</strong> (paramètres, métriques par époque, matrice de confusion et checkpoint).</li>
         </ul>
 
+        <figure class="live">
+          <div class="stage" data-fx="convolution"></div>
+          <figcaption>Ce que calcule une couche convolutive : un filtre 3×3 parcourt l'image et construit la carte de sortie case par case. Les boutons changent de filtre.</figcaption>
+        </figure>
+
         <h2 id="sweep">Ce que le balayage a montré</h2>
         <p>La grille complète (4 augmentations × 3 losses × sampler oui/non = <strong>24 exécutions</strong>) a été entraînée avec un budget court pour comparer à moindre coût. Trois constats :</p>
         <ul>
@@ -130,6 +136,11 @@
           <li><strong>Les astuces contre le déséquilibre n'ont pas aidé.</strong> Le meilleur modèle seul utilisait une cross-entropy simple, sans sampler. La focal loss a été la pire en moyenne, et le sampler a relevé le plancher mais pas le plafond.</li>
           <li><strong>L'architecture n'était pas le goulot d'étranglement.</strong> Les 24 exécutions se situaient entre 0,966 et 0,986 de F1 ; le gain restant a donc été cherché par ensemble : les cinq meilleures configurations ont été combinées en moyennant leurs probabilités (vote souple).</li>
         </ul>
+
+        <figure class="live">
+          <div class="stage" data-fx="terminal"></div>
+          <figcaption>Les exécutions, en résumé. Les commandes sont illustratives ; les chiffres sont les vrais résultats du projet.</figcaption>
+        </figure>
 
         <h2 id="results">Résultats internes</h2>
         <p>Le seuil de décision a été choisi sur la validation et appliqué <strong>une seule fois</strong> au test interne (508 images) :</p>
@@ -188,5 +199,6 @@
   </div>
 </footer>
 <script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/effects.js" defer></script>
 </body>
 </html>

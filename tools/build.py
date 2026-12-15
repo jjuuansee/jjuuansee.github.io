@@ -2,6 +2,7 @@
 
 Fuente: src/content/<idioma>/<página>.html (el contenido de <main>, con un encabezado de metadatos).
 Salida: index.html y projects/*.html (inglés, en la raíz) y es/, fr/, pt/ con la misma estructura.
+La página 404 se copia tal cual desde src/404.html.
 
     python3 tools/build.py
 """
@@ -63,6 +64,7 @@ ICON_SUN = ('<svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke
 
 HEAD_SCRIPT = """(function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -128,6 +130,7 @@ LAYOUT = """<!DOCTYPE html>
   </div>
 </footer>
 <script src="{{a}}assets/js/main.js" defer></script>
+<script src="{{a}}assets/js/effects.js" defer></script>
 </body>
 </html>
 """
@@ -221,6 +224,9 @@ def render(code, prefix, name, html_lang, og_locale, slug, page_path):
 
 def main():
     written = [render(*lang, slug, path) for lang in LANGS for slug, path in PAGES]
+    # la página 404 es una sola para todos los idiomas (usa rutas absolutas y elige el texto en el navegador)
+    (ROOT / "404.html").write_text((SRC.parent / "404.html").read_text(encoding="utf-8"), encoding="utf-8")
+    written.append("404.html")
     print(f"{len(written)} páginas:", ", ".join(written))
 
 

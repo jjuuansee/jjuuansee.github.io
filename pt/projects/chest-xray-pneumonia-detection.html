@@ -26,6 +26,7 @@
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
+    d.classList.add("js");
     try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
     if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     d.dataset.theme = t;
@@ -123,6 +124,11 @@
           <li>Cada execução foi registrada no <strong>MLflow</strong> (parâmetros, métricas por época, matriz de confusão e checkpoint).</li>
         </ul>
 
+        <figure class="live">
+          <div class="stage" data-fx="convolution"></div>
+          <figcaption>O que uma camada convolucional calcula: um filtro 3×3 percorre a imagem e monta o mapa de saída célula por célula. Os botões trocam o filtro.</figcaption>
+        </figure>
+
         <h2 id="sweep">O que a varredura mostrou</h2>
         <p>A grade completa (4 aumentos × 3 losses × sampler sim/não = <strong>24 execuções</strong>) foi treinada com um orçamento curto para comparar sem gastar muito. Três achados:</p>
         <ul>
@@ -130,6 +136,11 @@
           <li><strong>Os truques para o desbalanceamento não ajudaram.</strong> O melhor modelo individual usou cross-entropy simples e sem sampler. A focal loss foi a pior em média, e o sampler elevou o piso, mas não o teto.</li>
           <li><strong>A arquitetura não era o gargalo.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
         </ul>
+
+        <figure class="live">
+          <div class="stage" data-fx="terminal"></div>
+          <figcaption>As execuções, resumidas. Os comandos são ilustrativos; os números são os resultados reais do projeto.</figcaption>
+        </figure>
 
         <h2 id="results">Resultados internos</h2>
         <p>O limiar de decisão foi escolhido na validação e aplicado <strong>uma única vez</strong> ao teste interno (508 imagens):</p>
@@ -188,5 +199,6 @@
   </div>
 </footer>
 <script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/effects.js" defer></script>
 </body>
 </html>
