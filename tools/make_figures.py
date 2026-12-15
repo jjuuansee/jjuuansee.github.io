@@ -113,7 +113,7 @@ TR = {
     "Threshold on val": ("Umbral en validación", "Seuil sur validation", "Limiar na validação"),
     "then a single\nevaluation on test": ("y una sola\nevaluación en test", "puis une seule\névaluation sur test", "e uma única\navaliação no teste"),
     "Imbalance: plain, weighted and focal losses, with and without a weighted sampler · tracked in MLflow": (
-        "Desbalance: CE plana, ponderada y focal, con y sin sampler ponderado · todo registrado en MLflow",
+        "Desbalance: CE estándar, ponderada y focal, con y sin sampler ponderado · todo registrado en MLflow",
         "Déséquilibre : CE simple, pondérée et focale, avec et sans échantillonneur pondéré · suivi dans MLflow",
         "Desbalanceamento: CE simples, ponderada e focal, com e sem sampler ponderado · registrado no MLflow"),
     "Protocol: patient-grouped split, augmentation recipes, EfficientNet-B2, top-5 soft-voting ensemble, threshold chosen on validation": (
@@ -140,16 +140,17 @@ def after(title, size=15):
     """x donde empieza el subtítulo que va al lado de un título en negrita que arranca en x=32."""
     return round(32 + len(t(title)) * size * 0.58 + 18)
 
-BG = "#0e1726"
-PANEL = "#152238"
-LINE = "#2c3d58"
-TEXT = "#e6edf7"
-MUTED = "#8fa3bf"
-BLUE = "#6aa8ff"
-CYAN = "#4fd1c5"
-AMBER = "#f6ad55"
-RED = "#fc8181"
-GREEN = "#68d391"
+# misma familia que el tema oscuro de assets/css/theme.css (y que la paleta P del detector en effects.js)
+BG = "#0b1020"
+PANEL = "#141b36"
+LINE = "#2a3560"
+TEXT = "#eceffa"
+MUTED = "#9aa3c4"
+BLUE = "#5f8dff"
+CYAN = "#2fd4f0"
+AMBER = "#ffc233"
+RED = "#ff6b8b"
+GREEN = "#3ddc9b"
 FONT = "Inter, 'Segoe UI', system-ui, sans-serif"
 MONO = "'JetBrains Mono', ui-monospace, monospace"
 

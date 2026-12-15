@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detección de anomalías de vibración en aerogeneradores — Juan Sebastián Paroli Costa</title>
-<meta name="description" content="Caso de estudio: un detector de alerta temprana, no supervisado y en línea, de degradación mecánica en una flota de 28 aerogeneradores, evaluado en turbinas reservadas.">
+<title>Detección de anomalías de vibración en aerogeneradores — Juan Paroli</title>
+<meta name="description" content="Caso de estudio: alerta temprana no supervisada y en línea de degradación mecánica en una flota de 28 aerogeneradores, evaluada en turbinas reservadas.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/wind-turbine-anomaly-detection.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="Alerta temprana sin etiquetas sobre los sensores de vibración existentes: líneas base por régimen, z-scores con EWMA, persistencia y consenso entre sensores.">
 <meta property="og:url" content="https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Analista de Datos · ML: tarjeta del portfolio con su foto y sus tres proyectos de machine learning">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detección de anomalías de vibración en aerogeneradores — caso de estudio">
+<meta name="twitter:description" content="Alerta temprana sin etiquetas sobre los sensores de vibración existentes: líneas base por régimen, z-scores con EWMA, persistencia y consenso entre sensores.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og-es.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Analista de Datos · ML: tarjeta del portfolio con su foto y sus tres proyectos de machine learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,24 +48,39 @@
     if (l && l !== "es" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html#article", "headline": "Detección de anomalías de vibración en aerogeneradores", "description": "Caso de estudio: alerta temprana no supervisada y en línea de degradación mecánica en una flota de 28 aerogeneradores, evaluada en turbinas reservadas.", "url": "https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html", "mainEntityOfPage": "https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html", "inLanguage": "es", "image": "https://jjuuansee.github.io/assets/img/og-es.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/es/"}, {"@type": "ListItem", "position": 2, "name": "Detección de anomalías de vibración en aerogeneradores", "item": "https://jjuuansee.github.io/es/projects/wind-turbine-anomaly-detection.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, inicio"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, inicio"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Secciones">
     <ul class="nav-links">
       <li><a href="../index.html#work">Proyectos</a></li>
       <li><a href="../index.html#experience">Experiencia</a></li>
       <li><a href="../index.html#contact">Contacto</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menú" title="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Secciones">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Proyectos</a></li>
+          <li><a href="../index.html#experience">Experiencia</a></li>
+          <li><a href="../index.html#contact">Contacto</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Idioma" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Idioma: Español"><span class="sr-only">Idioma: Español, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
           <li><a href="../../projects/wind-turbine-anomaly-detection.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
-          <li><a href="../../es/projects/wind-turbine-anomaly-detection.html" hreflang="es" lang="es" data-lang="es" aria-current="true"><span class="code">ES</span>Español</a></li>
+          <li><a href="../../es/projects/wind-turbine-anomaly-detection.html" hreflang="es" lang="es" data-lang="es" aria-current="page"><span class="code">ES</span>Español</a></li>
           <li><a href="../../fr/projects/wind-turbine-anomaly-detection.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
           <li><a href="../../pt/projects/wind-turbine-anomaly-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
         </ul>
@@ -70,7 +99,7 @@
       <a class="back" href="../index.html#work">← Todos los proyectos</a>
       <p class="eyebrow">Proyecto 02 · Series temporales · Aprendizaje no supervisado</p>
       <h1>Detección de anomalías de vibración en aerogeneradores</h1>
-      <p class="lede">Una capa de alerta temprana de degradación mecánica que corre sobre los sensores de vibración que un parque eólico <b>ya tiene</b>. Sin hardware nuevo, sin etiquetas de falla y sin tocar el sistema de alarmas existente: se ubica antes que él.</p>
+      <p class="lede">Una capa de alerta temprana de degradación mecánica que corre sobre los sensores de vibración que un parque eólico <b>ya tiene</b>. Sin hardware nuevo, sin etiquetas de falla y sin tocar el sistema de alarmas existente: corre en paralelo y busca avisar antes.</p>
       <dl class="meta-grid">
         <div><dt>Contexto</dt><dd>Desafío con la industria en la UCU, junto a una empresa de monitoreo de energía eólica</dd></div>
         <div><dt>Rol</dt><dd>Codesarrollador (equipo de 2)</dd></div>
@@ -78,7 +107,7 @@
         <div><dt>Stack</dt><dd>Python · pandas · NumPy · Parquet · Streamlit · Grafana · Docker</dd></div>
       </dl>
       <div class="glance">
-        <div class="metric"><b>9 / 19</b><span>alarmas anticipadas en turbinas reservadas para validar</span></div>
+        <div class="metric"><b>9 / 19</b><span>alarmas anticipadas en turbinas reservadas para evaluar</span></div>
         <div class="metric"><b>7 / 19</b><span>además señalaron el componente correcto</span></div>
         <div class="metric"><b>0,34</b><span>falsas alarmas por turbina-año sana</span></div>
         <div class="metric"><b>28</b><span>turbinas · 83 canales de vibración</span></div>
@@ -110,19 +139,19 @@
       <article class="prose">
         <h2 id="problem">El problema</h2>
         <p>El sistema de monitoreo de condición (CMS) de la flota levanta alarmas cuando algo ya anda mal. El objetivo era notar la <strong>deriva antes de la alarma</strong>, con tiempo para planificar el mantenimiento, usando solo los sensores ya instalados.</p>
-        <p>Dos cosas lo hacen difícil. Primero, las fallas etiquetadas son raras, así que un modelo supervisado casi no tiene de qué aprender. Segundo, la vibración depende mucho del viento: un eje perfectamente sano se mueve <strong>casi 5 desvíos estándar</strong> entre los regímenes de 3–5 m/s y de 11–13 m/s. Un umbral ingenuo se dispararía solo por el viento.</p>
+        <p>Dos cosas lo hacen difícil. Primero, las fallas etiquetadas son raras, así que un modelo supervisado casi no tiene de qué aprender. Segundo, la vibración depende mucho del viento: en un eje perfectamente sano varía <strong>casi 5 desvíos estándar</strong> entre los regímenes de 3–5 m/s y de 11–13 m/s. Un umbral ingenuo se dispararía solo por el viento.</p>
 
         <h2 id="data">Datos</h2>
         <ul>
           <li>Descargados de la API de monitoreo del operador con un cliente reanudable que respeta la cuota de pedidos: 28 turbinas, una muestra cada ~113 s, unos 13 GB de series temporales.</li>
           <li>Limpieza de zonas horarias (UTC), duplicados, valores físicamente imposibles y checksums; después, guardados en Parquet.</li>
           <li><strong>83 canales de vibración</strong> seleccionados, más 3 señales operativas como la velocidad del viento y la potencia activa.</li>
-          <li>El registro de alarmas del CMS se usó solo para elegir qué señales vigilar y para <strong>evaluar</strong>, nunca para entrenar.</li>
+          <li>En el detector final, el registro de alarmas del CMS solo se usa para elegir qué señales vigilar y para <strong>evaluar</strong>, nunca para entrenar.</li>
         </ul>
         <div class="callout"><p>Los datos son confidenciales, así que esta página no muestra mediciones reales. El gráfico de la portada es una ilustración con datos sintéticos.</p></div>
 
         <h2 id="iterations">De los primeros modelos al diseño final</h2>
-        <p>Las primeras iteraciones probaron <strong>Isolation Forest</strong> y clasificadores supervisados (Random Forest y gradient boosting) sobre el registro de alarmas, comparados con precision, recall y ROC-AUC. Después, un experimento controlado por rangos de viento mostró cuánto de la aparente “anomalía” era simplemente el régimen de viento. Ese resultado llevó a pasar a un detector <strong>en línea, por régimen y sin etiquetas</strong>, que puede correr en cualquier turbina desde el primer día.</p>
+        <p>Las primeras iteraciones probaron <strong>Isolation Forest</strong> y clasificadores supervisados (Random Forest y gradient boosting) entrenados con el registro de alarmas, comparados por precisión, recall y ROC-AUC. Después, un experimento controlado por rangos de viento mostró cuánto de la aparente “anomalía” era simplemente el régimen de viento. Ese resultado llevó a pasar a un detector <strong>en línea, por régimen y sin etiquetas</strong>, que no necesita historial de fallas y puede correr en cualquier turbina.</p>
 
         <h2 id="approach">Cómo funciona el detector</h2>
         <p>Cada canal de vibración se procesa por separado, en orden cronológico:</p>
@@ -131,7 +160,7 @@
           <li><strong>Lo normal, por celda.</strong> Una media y un desvío estándar acumulados (algoritmo de Welford) para cada par (canal, rango de viento).</li>
           <li><strong>Puntaje.</strong> Un z-score contra el estado <em>anterior</em> a sumar la muestra (si no, la muestra achica su propio puntaje), suavizado con una EWMA de span 30 (≈ 1 hora).</li>
           <li><strong>Persistencia.</strong> Una alerta de canal se abre cuando z &gt; 5 en 15 de las últimas 30 muestras y se cierra cuando z &lt; 2,5 durante 6 horas. Mientras la alerta está abierta, la línea base de ese canal queda <strong>congelada</strong>; si no, la degradación se absorbería como la nueva normalidad y la alerta se cancelaría sola.</li>
-          <li><strong>Consenso por zona.</strong> Las alertas de canal se agrupan por ubicación física (eje rápido de la multiplicadora, lado de accionamiento del generador, rodamiento principal…). Una zona se abre solo cuando coinciden al menos máx(3, 30% de sus canales activos). El desgaste mecánico real hace ruido en varios sensores del mismo punto; un sensor que deriva solo, no.</li>
+          <li><strong>Consenso por zona.</strong> Las alertas de canal se agrupan por ubicación física (eje rápido de la multiplicadora, lado de accionamiento del generador, rodamiento principal…). Una zona se abre solo cuando coinciden al menos máx(3, 30% de sus canales activos). El desgaste mecánico real suele notarse en varios sensores del mismo punto; un solo sensor que deriva no debería generar un aviso.</li>
           <li><strong>Consolidación.</strong> Los huecos de menos de 12 h se unen, las alertas de menos de 2 h se descartan, y las zonas se resumen en un único aviso por turbina, que es lo que ve un operador.</li>
         </ol>
         <div class="callout"><p><strong>La línea base se inicializa en una ventana verificada como sana.</strong> Si el detector aprendiera lo normal dentro de la misma ventana donde detecta, trataría como normal a una máquina que se está degradando, porque los meses previos a una alarma son en buena parte la rampa hacia ella. La línea base de cada turbina se aprende en una ventana lejos de cualquier alarma (180 días de margen antes y 30 después) y con sus canales activos.</p></div>
@@ -146,7 +175,8 @@
 
         <h2 id="results">Resultados</h2>
         <table>
-          <thead><tr><th></th><th class="num">Reservadas (12 turbinas)</th><th class="num">Flota completa (28)</th></tr></thead>
+          <caption class="sr-only">Resultados del detector en las 12 turbinas reservadas y en la flota completa de 28</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Métrica</span></th><th scope="col" class="num">Reservadas (12 turbinas)</th><th scope="col" class="num">Flota completa (28)</th></tr></thead>
           <tbody>
             <tr><td>Turbinas-año observadas</td><td class="num">15,2</td><td class="num">33,8</td></tr>
             <tr><td>Alarmas del CMS evaluables</td><td class="num">19</td><td class="num">49</td></tr>

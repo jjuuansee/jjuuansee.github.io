@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detección de neumonía en radiografías de tórax — Juan Sebastián Paroli Costa</title>
-<meta name="description" content="Caso de estudio: clasificación de radiografías de tórax pediátricas con una división agrupada por paciente, un ensemble de EfficientNet-B2 por soft voting, Grad-CAM y un análisis de por qué un F1 de 0,992 en la misma distribución pasó a 0,869 en el test externo.">
+<title>Detección de neumonía en radiografías de tórax — Juan Paroli</title>
+<meta name="description" content="Caso de estudio: neumonía en radiografías de tórax pediátricas, división por paciente, ensemble de EfficientNet-B2 y Grad-CAM. F1 de 0,992 interno y 0,869 externo.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="Ensemble de EfficientNet-B2, evaluación agrupada por paciente, Grad-CAM y una mirada honesta al cambio de distribución.">
 <meta property="og:url" content="https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-es.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Analista de Datos · ML: tarjeta del portfolio con su foto y sus tres proyectos de machine learning">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detección de neumonía en radiografías de tórax — caso de estudio">
+<meta name="twitter:description" content="Ensemble de EfficientNet-B2, evaluación agrupada por paciente, Grad-CAM y una mirada honesta al cambio de distribución.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og-es.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Analista de Datos · ML: tarjeta del portfolio con su foto y sus tres proyectos de machine learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,24 +48,39 @@
     if (l && l !== "es" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html#article", "headline": "Detección de neumonía en radiografías de tórax", "description": "Caso de estudio: neumonía en radiografías de tórax pediátricas, división por paciente, ensemble de EfficientNet-B2 y Grad-CAM. F1 de 0,992 interno y 0,869 externo.", "url": "https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html", "mainEntityOfPage": "https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html", "inLanguage": "es", "image": "https://jjuuansee.github.io/assets/img/og-es.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/es/"}, {"@type": "ListItem", "position": 2, "name": "Detección de neumonía en radiografías de tórax", "item": "https://jjuuansee.github.io/es/projects/chest-xray-pneumonia-detection.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, inicio"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, inicio"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Secciones">
     <ul class="nav-links">
       <li><a href="../index.html#work">Proyectos</a></li>
       <li><a href="../index.html#experience">Experiencia</a></li>
       <li><a href="../index.html#contact">Contacto</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menú" title="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Secciones">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Proyectos</a></li>
+          <li><a href="../index.html#experience">Experiencia</a></li>
+          <li><a href="../index.html#contact">Contacto</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Idioma" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Idioma: Español"><span class="sr-only">Idioma: Español, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
           <li><a href="../../projects/chest-xray-pneumonia-detection.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
-          <li><a href="../../es/projects/chest-xray-pneumonia-detection.html" hreflang="es" lang="es" data-lang="es" aria-current="true"><span class="code">ES</span>Español</a></li>
+          <li><a href="../../es/projects/chest-xray-pneumonia-detection.html" hreflang="es" lang="es" data-lang="es" aria-current="page"><span class="code">ES</span>Español</a></li>
           <li><a href="../../fr/projects/chest-xray-pneumonia-detection.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
           <li><a href="../../pt/projects/chest-xray-pneumonia-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
         </ul>
@@ -109,10 +138,10 @@
 
       <article class="prose">
         <h2 id="problem">El problema</h2>
-        <p>Clasificar radiografías de tórax pediátricas como <strong>normales</strong> o con <strong>neumonía</strong>, con F1 como métrica y la neumonía como clase positiva. El conjunto etiquetado tiene 5.232 imágenes (1.349 normales, 3.883 con neumonía), así que la accuracy engaña: responder siempre “neumonía” ya da 74%.</p>
+        <p>Clasificar radiografías de tórax pediátricas como <strong>normales</strong> o con <strong>neumonía</strong>, con F1 como métrica y la neumonía como clase positiva. El conjunto etiquetado tiene 5.232 imágenes (1.349 normales, 3.883 con neumonía), así que la exactitud (accuracy) engaña: responder siempre “neumonía” ya da 74%.</p>
 
         <h2 id="split">Una división sin fugas</h2>
-        <p>El dataset tiene <strong>varias imágenes por paciente</strong>: unas 2,4 por paciente del lado de neumonía, y hasta 30 para una misma persona. Una división aleatoria por imagen pone al mismo niño en entrenamiento y en test, y el modelo es premiado por reconocer personas en lugar de la enfermedad.</p>
+        <p>El dataset tiene <strong>varias imágenes por paciente</strong>: unas 2,4 por paciente del lado de neumonía, y hasta 30 para una misma persona. Una división aleatoria por imagen pone al mismo niño en entrenamiento y en test, y se premia al modelo por reconocer personas en lugar de la enfermedad.</p>
         <p>Por eso los datos se dividieron con <code>StratifiedGroupKFold</code>, estratificando por clase y <strong>agrupando por paciente</strong>, en 70 / 20 / 10 (entrenamiento / validación / test interno), y la división se guardó en disco para que todos los experimentos usaran la misma. La aumentación se aplica solo a las imágenes de entrenamiento.</p>
 
         <h2 id="model">Modelo y entrenamiento</h2>
@@ -120,7 +149,7 @@
           <li><strong>EfficientNet-B2</strong> preentrenada en ImageNet (~7,7 M de parámetros): capacidad suficiente para ~5 mil imágenes, y entra en una GPU T4 gratuita con batch 32.</li>
           <li><strong>Fine-tuning en dos etapas</strong>: primero solo la nueva cabeza de clasificación con el backbone congelado, después toda la red con un learning rate 10 veces menor. AdamW, weight decay 1e-4, cosine annealing.</li>
           <li><strong>Cuatro recetas de aumentación</strong>, de mínima (A: flips y rotaciones leves) a agresiva (D), incluida una específica de radiología (C: CLAHE, distorsión elástica y de grilla).</li>
-          <li><strong>Tres formas de manejar el desbalance</strong>: cross-entropy plana, cross-entropy ponderada por clase y focal loss, cada una con y sin un weighted random sampler.</li>
+          <li><strong>Tres formas de manejar el desbalance</strong>: cross-entropy estándar, cross-entropy ponderada por clase y focal loss, cada una con y sin un weighted random sampler.</li>
           <li>Cada corrida quedó registrada en <strong>MLflow</strong> (parámetros, métricas por época, matriz de confusión y checkpoint).</li>
         </ul>
 
@@ -130,11 +159,11 @@
         </figure>
 
         <h2 id="sweep">Qué mostró el barrido</h2>
-        <p>La grilla completa (4 aumentaciones × 3 losses × sampler sí/no = <strong>24 corridas</strong>) se entrenó con un presupuesto corto para comparar barato. Tres hallazgos:</p>
+        <p>La grilla completa (4 aumentaciones × 3 losses × sampler sí/no = <strong>24 corridas</strong>) se entrenó con un presupuesto corto para comparar a bajo costo. Tres hallazgos:</p>
         <ul>
           <li><strong>Gana la aumentación moderada.</strong> B y C lideraron en promedio; la receta agresiva D borró señal diagnóstica y la mínima regularizó poco.</li>
-          <li><strong>Los trucos para el desbalance no ayudaron.</strong> El mejor modelo individual usó cross-entropy plana y sin sampler. La focal loss fue la peor en promedio, y el sampler subió el piso pero no el techo.</li>
-          <li><strong>La arquitectura no era el cuello de botella.</strong> Las 24 corridas quedaron entre 0,966 y 0,986 de F1, así que la ganancia restante se buscó con un ensemble: las cinco mejores configuraciones se combinaron promediando sus probabilidades (soft voting).</li>
+          <li><strong>Los trucos para el desbalance no ayudaron.</strong> El mejor modelo individual usó cross-entropy estándar y sin sampler. La focal loss fue la peor en promedio, y el sampler subió el piso pero no el techo.</li>
+          <li><strong>Las diferencias fueron pequeñas.</strong> Las 24 corridas quedaron entre 0,966 y 0,986 de F1, así que en lugar de seguir ajustando, la ganancia restante se buscó con un ensemble: las cinco mejores configuraciones se combinaron promediando sus probabilidades (soft voting).</li>
         </ul>
 
         <figure class="live">
@@ -145,18 +174,19 @@
         <h2 id="results">Resultados internos</h2>
         <p>El umbral de decisión se eligió en validación y se aplicó <strong>una sola vez</strong> al test interno (508 imágenes):</p>
         <table>
-          <thead><tr><th>Modelo</th><th class="num">F1 (test interno)</th></tr></thead>
+          <caption class="sr-only">F1 en el test interno: mejor modelo individual y ensemble</caption>
+          <thead><tr><th scope="col">Modelo</th><th scope="col" class="num">F1 (test interno)</th></tr></thead>
           <tbody>
-            <tr><td>Mejor modelo individual (aug B, CE plana)</td><td class="num">0,986</td></tr>
+            <tr><td>Mejor modelo individual (aug B, CE estándar)</td><td class="num">0,986</td></tr>
             <tr class="hl"><td>Ensemble top-5 por soft voting</td><td class="num">0,992</td></tr>
           </tbody>
         </table>
-        <div class="cm" role="table" aria-label="Matriz de confusión del ensemble en el test interno">
+        <div class="cm" role="img" aria-label="Matriz de confusión del ensemble en el test interno. Radiografías normales: 120 predichas como normales (verdaderos negativos) y 2 como neumonía (falsos positivos). Con neumonía: 4 predichas como normales (falsos negativos) y 382 como neumonía (verdaderos positivos).">
           <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. neumonía</div>
           <div class="h">Normal</div><div class="ok"><b>120</b>verdaderos neg.</div><div class="bad"><b>2</b>falsos pos.</div>
           <div class="h">Neumonía</div><div class="bad"><b>4</b>falsos neg.</div><div class="ok"><b>382</b>verdaderos pos.</div>
         </div>
-        <p>Precision 0,995, recall 0,990, especificidad 0,984. La aumentación en inferencia (TTA) bajó un poco el F1, así que se dejó afuera.</p>
+        <p>Precisión 0,995, recall 0,990, especificidad 0,984. La aumentación en inferencia (TTA) bajó un poco el F1, así que se dejó afuera.</p>
 
         <h2 id="gradcam">Dónde mira el modelo</h2>
         <figure>
@@ -169,7 +199,7 @@
         <p>La competencia puntuaba con un test oficial aparte, de 624 imágenes. Ahí, el ensemble de producción (la misma receta reentrenada con ~95% de los datos etiquetados) sacó <strong>F1 = 0,869</strong>. Reconstruyendo a partir del envío:</p>
         <ul>
           <li><strong>El recall siguió alto</strong> (≈ 0,98): casi todas las neumonías se seguían detectando.</li>
-          <li><strong>La precision cayó a ≈ 0,78</strong>: unas 100 radiografías normales se marcaron como neumonía.</li>
+          <li><strong>La precisión cayó a ≈ 0,78</strong>: unas 100 radiografías normales se marcaron como neumonía.</li>
         </ul>
         <p>La causa fue un <strong>cambio de prior</strong>. Los datos de entrenamiento son 74% neumonía; el test externo, 62,5%. El modelo aprendió a esperar más positivos, y el umbral, elegido en una validación con el mismo 74%, no podía revelar el problema. La división interna, aunque sin fugas, venía de la misma distribución que el entrenamiento, así que medía algo más fácil que el objetivo real.</p>
         <div class="callout"><p>La lección que me llevé: <strong>un conjunto reservado solo informa sobre la distribución de la que salió.</strong> Una división limpia evita fugas, pero no anticipa un cambio en los datos que el modelo va a enfrentar.</p></div>

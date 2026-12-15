@@ -1,6 +1,6 @@
 <!--
-title: Reconocimiento facial con privacidad por diseño — Juan Sebastián Paroli Costa
-description: Caso de estudio: reconocimiento facial en tiempo real, en el propio equipo, que compara personas contra una galería cifrada con CKKS sin descifrar los embeddings guardados.
+title: Reconocimiento facial con privacidad por diseño — Juan Paroli
+description: Caso de estudio: reconocimiento facial en tiempo real y local que compara personas contra una galería cifrada con CKKS, sin descifrar los embeddings guardados.
 og_title: Reconocimiento facial con privacidad por diseño — caso de estudio
 og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFace + cifrado homomórfico CKKS.
 -->
@@ -61,14 +61,14 @@ og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFac
           <li><strong>Filtro de calidad</strong>: descartar recortes desenfocados, muy oscuros, muy chicos o muy girados antes de que produzcan una mala comparación. El registro usa umbrales más estrictos que el reconocimiento en vivo, porque al registrar alcanza con sacar otra foto.</li>
           <li><strong>Extraer el embedding</strong> con ArcFace (w600k_r50): un vector de 512 dimensiones y norma 1, así la similitud coseno es un producto punto.</li>
         </ol>
-        <p>Un detector de personas YOLO11 mantiene el nombre pegado al <em>cuerpo</em>: una vez reconocida la cara, la identidad sigue a esa persona aunque se dé vuelta, y vuelve sin parpadear a “desconocido” cuando la cara se ve de nuevo. Un mismo nombre nunca puede estar en dos personas a la vez.</p>
+        <p>Un detector de personas YOLO11 mantiene el nombre pegado al <em>cuerpo</em>: una vez reconocida la cara, el nombre sigue a esa persona aunque se dé vuelta, y no parpadea a “desconocido” cuando la cara vuelve a verse. Un mismo nombre nunca aparece en dos personas a la vez.</p>
 
         <h2 id="encrypted">Comparación cifrada</h2>
         <p>La galería guarda el embedding de cada persona cifrado con <strong>CKKS</strong> (TenSEAL sobre Microsoft SEAL) y cada nombre cifrado con AES-256-GCM. Una consulta funciona en tres pasos:</p>
         <ol>
-          <li>El cliente normaliza el embedding en vivo y lo cifra con CKKS.</li>
+          <li>El lado cliente normaliza el embedding en vivo y lo cifra con CKKS.</li>
           <li>El lado de la galería, que solo tiene el contexto público y los datos cifrados, calcula el <strong>producto punto cifrado</strong> contra cada identidad.</li>
-          <li>El cliente, el único con la clave secreta, descifra las similitudes, aplica umbral y margen, y descifra el nombre del ganador.</li>
+          <li>El lado cliente, el único que tiene la clave secreta, descifra las similitudes, aplica umbral y margen, y descifra el nombre del ganador.</li>
         </ol>
         <div class="callout"><p>Parámetros: grado del polinomio 8192, módulos de coeficientes [60, 40, 40, 60] y escala 2⁴⁰, lo que da <strong>128 bits de seguridad</strong>. Medido contra el mismo cálculo en claro, el error ronda <strong>2·10⁻⁶</strong>, muy por debajo de cualquier umbral de decisión.</p></div>
 
@@ -82,7 +82,7 @@ og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFac
         </ul>
 
         <h2 id="threshold">Cómo elegir el umbral</h2>
-        <p>En control de acceso los dos errores no cuestan lo mismo: dejar pasar a un desconocido es peor que pedirle al dueño que lo intente de nuevo. Por eso el umbral no se ajusta por accuracy. El criterio por defecto fija un <strong>FAR</strong> máximo tolerable (tasa de falsa aceptación, 0,001 por defecto) y elige el umbral más permisivo que lo respeta. La herramienta de evaluación reporta FAR, FRR, EER, TAR@FAR, ROC/AUC y los pares de identidades con más riesgo de confundirse.</p>
+        <p>En control de acceso los dos errores no cuestan lo mismo: dejar pasar a un desconocido es peor que pedirle al dueño que lo intente de nuevo. Por eso el umbral no se ajusta para maximizar la exactitud. El criterio por defecto fija un <strong>FAR</strong> máximo tolerable (tasa de falsa aceptación, 0,001 por defecto) y elige el umbral más permisivo que lo respeta. La herramienta de evaluación reporta FAR, FRR, EER, TAR@FAR, ROC/AUC y los pares de identidades con más riesgo de confundirse.</p>
         <p>Con una sola identidad registrada no hay pares de impostores, así que el umbral <em>no se puede</em> calibrar. Las herramientas lo dicen explícitamente en lugar de devolver un número inventado.</p>
 
         <h2 id="privacy">Privacidad por diseño</h2>
@@ -97,7 +97,8 @@ og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFac
 
         <h2 id="results">Resultados</h2>
         <table>
-          <thead><tr><th>Qué</th><th class="num">Medido</th></tr></thead>
+          <caption class="sr-only">Resultados medidos del sistema de reconocimiento facial</caption>
+          <thead><tr><th scope="col">Qué</th><th scope="col" class="num">Medido</th></tr></thead>
           <tbody>
             <tr><td>Similitud coseno cifrada vs. en claro</td><td class="num">≈ 2·10⁻⁶ de error</td></tr>
             <tr><td>Nivel de seguridad de los parámetros CKKS</td><td class="num">128 bits</td></tr>
@@ -110,7 +111,7 @@ og_description: Reconocimiento facial local con galería cifrada: SCRFD + ArcFac
         <h2 id="next">Limitaciones y próximos pasos</h2>
         <ul>
           <li><strong>Costo lineal.</strong> ~20 ms por identidad está bien para una lista de decenas de personas, no de miles. Empaquetar varias identidades en los slots de un mismo texto cifrado CKKS bajaría ese costo.</li>
-          <li><strong>Un solo proceso.</strong> Cliente y galería ya se comunican solo mediante bytes serializados, pero todavía corren en el mismo proceso. Separarlos en la red es el próximo paso hacia un despliegue real.</li>
+          <li><strong>Un solo proceso.</strong> El lado cliente y el de la galería ya se comunican solo mediante bytes serializados, pero todavía corren en el mismo proceso. Separarlos en la red es el próximo paso hacia un despliegue real.</li>
           <li><strong>Las fotos de registro</strong> todavía se guardan en claro, como fuente para reconstruir la galería.</li>
           <li><strong>Las caras lejanas</strong> quedan por debajo de la resolución útil. Recortes de mayor resolución para caras chicas ayudarían en el robot.</li>
         </ul>

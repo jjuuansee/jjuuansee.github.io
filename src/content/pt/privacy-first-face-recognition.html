@@ -1,6 +1,6 @@
 <!--
-title: Reconhecimento facial com privacidade desde a concepção — Juan Sebastián Paroli Costa
-description: Estudo de caso: reconhecimento facial em tempo real, no próprio dispositivo, que compara pessoas com uma galeria cifrada com CKKS sem decifrar os embeddings armazenados.
+title: Reconhecimento facial com privacidade desde a concepção — Juan Paroli
+description: Estudo de caso: reconhecimento facial em tempo real e local que compara pessoas com uma galeria cifrada com CKKS, sem decifrar os embeddings armazenados.
 og_title: Reconhecimento facial com privacidade desde a concepção — estudo de caso
 og_description: Reconhecimento facial local com galeria cifrada: SCRFD + ArcFace + criptografia homomórfica CKKS.
 -->
@@ -61,14 +61,14 @@ og_description: Reconhecimento facial local com galeria cifrada: SCRFD + ArcFace
           <li><strong>Filtro de qualidade</strong>: descartar recortes fora de foco, escuros demais, pequenos demais ou girados demais antes que gerem uma comparação ruim. O cadastro usa limiares mais rígidos que o reconhecimento ao vivo, porque no cadastro basta tirar outra foto.</li>
           <li><strong>Extrair o embedding</strong> com ArcFace (w600k_r50): um vetor de 512 dimensões com norma 1, de modo que a similaridade de cosseno é um produto escalar.</li>
         </ol>
-        <p>Um detector de pessoas YOLO11 mantém o nome preso ao <em>corpo</em>: depois que o rosto é reconhecido, a identidade continua com aquela pessoa quando ela se vira, e volta sem piscar para “desconhecido” quando o rosto aparece de novo. Um mesmo nome nunca pode estar em duas pessoas ao mesmo tempo.</p>
+        <p>Um detector de pessoas YOLO11 mantém o nome preso ao <em>corpo</em>: depois que o rosto é reconhecido, o nome continua com aquela pessoa quando ela se vira, e não pisca para “desconhecido” quando o rosto volta a aparecer. Um mesmo nome nunca aparece em duas pessoas ao mesmo tempo.</p>
 
         <h2 id="encrypted">Comparação cifrada</h2>
         <p>A galeria armazena o embedding de cada pessoa cifrado com <strong>CKKS</strong> (TenSEAL sobre Microsoft SEAL) e cada nome cifrado com AES-256-GCM. Uma consulta funciona em três passos:</p>
         <ol>
-          <li>O cliente normaliza o embedding ao vivo e o cifra com CKKS.</li>
+          <li>O lado cliente normaliza o embedding ao vivo e o cifra com CKKS.</li>
           <li>O lado da galeria, que só tem o contexto público e os dados cifrados, calcula o <strong>produto escalar cifrado</strong> com cada identidade.</li>
-          <li>O cliente, o único com a chave secreta, decifra as similaridades, aplica limiar e margem e decifra o nome do vencedor.</li>
+          <li>O lado cliente, o único que tem a chave secreta, decifra as similaridades, aplica limiar e margem e decifra o nome do vencedor.</li>
         </ol>
         <div class="callout"><p>Parâmetros: grau do polinômio 8192, módulos dos coeficientes [60, 40, 40, 60] e escala 2⁴⁰, o que dá <strong>128 bits de segurança</strong>. Medido contra o mesmo cálculo em claro, o erro fica em torno de <strong>2·10⁻⁶</strong>, muito abaixo de qualquer limiar de decisão.</p></div>
 
@@ -97,7 +97,8 @@ og_description: Reconhecimento facial local com galeria cifrada: SCRFD + ArcFace
 
         <h2 id="results">Resultados</h2>
         <table>
-          <thead><tr><th>O quê</th><th class="num">Medido</th></tr></thead>
+          <caption class="sr-only">Resultados medidos do sistema de reconhecimento facial</caption>
+          <thead><tr><th scope="col">O quê</th><th scope="col" class="num">Medido</th></tr></thead>
           <tbody>
             <tr><td>Similaridade de cosseno cifrada vs. em claro</td><td class="num">≈ 2·10⁻⁶ de erro</td></tr>
             <tr><td>Nível de segurança dos parâmetros CKKS</td><td class="num">128 bits</td></tr>
@@ -110,7 +111,7 @@ og_description: Reconhecimento facial local com galeria cifrada: SCRFD + ArcFace
         <h2 id="next">Limitações e próximos passos</h2>
         <ul>
           <li><strong>Custo linear.</strong> ~20 ms por identidade servem para uma lista de dezenas de pessoas, não de milhares. Empacotar várias identidades nos slots de um mesmo texto cifrado CKKS reduziria esse custo.</li>
-          <li><strong>Um único processo.</strong> Cliente e galeria já se comunicam só por bytes serializados, mas ainda rodam no mesmo processo. Separá-los pela rede é o próximo passo rumo a uma implantação real.</li>
+          <li><strong>Um único processo.</strong> Os lados cliente e galeria já se comunicam só por bytes serializados, mas ainda rodam no mesmo processo. Separá-los pela rede é o próximo passo rumo a uma implantação real.</li>
           <li><strong>As fotos de cadastro</strong> ainda ficam armazenadas em claro, como fonte para reconstruir a galeria.</li>
           <li><strong>Rostos distantes</strong> ficam abaixo da resolução útil. Recortes em resolução maior para rostos pequenos ajudariam no robô.</li>
         </ul>

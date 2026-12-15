@@ -1,5 +1,5 @@
 <!--
-title: Reconnaissance faciale respectueuse de la vie privée — Juan Sebastián Paroli Costa
+title: Reconnaissance faciale respectueuse de la vie privée — Juan Paroli
 description: Étude de cas : reconnaissance faciale en temps réel, en local, qui compare les personnes à une galerie chiffrée avec CKKS sans déchiffrer les embeddings stockés.
 og_title: Reconnaissance faciale respectueuse de la vie privée — étude de cas
 og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD + ArcFace + chiffrement homomorphe CKKS.
@@ -61,14 +61,14 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
           <li><strong>Contrôle qualité</strong> : rejeter les recadrages flous, trop sombres, trop petits ou trop tournés avant qu'ils ne produisent une mauvaise correspondance. L'enrôlement utilise des seuils plus stricts que la reconnaissance en direct, car à l'enrôlement il suffit de reprendre une photo.</li>
           <li><strong>Extraire l'embedding</strong> avec ArcFace (w600k_r50) : un vecteur de 512 dimensions de norme 1, si bien que la similarité cosinus est un produit scalaire.</li>
         </ol>
-        <p>Un détecteur de personnes YOLO11 garde le nom attaché au <em>corps</em> : une fois le visage reconnu, l'identité reste sur cette personne quand elle se retourne, et revient sans clignoter vers « inconnu » quand le visage réapparaît. Un même nom ne peut jamais être sur deux personnes à la fois.</p>
+        <p>Un détecteur de personnes YOLO11 garde le nom attaché au <em>corps</em> : une fois le visage reconnu, le nom reste sur cette personne quand elle se retourne, et ne repasse pas à « inconnu » quand son visage réapparaît. Un même nom n'apparaît jamais sur deux personnes à la fois.</p>
 
         <h2 id="encrypted">Comparaison chiffrée</h2>
         <p>La galerie stocke l'embedding de chaque personne chiffré avec <strong>CKKS</strong> (TenSEAL sur Microsoft SEAL) et chaque nom chiffré avec AES-256-GCM. Une requête se déroule en trois étapes :</p>
         <ol>
-          <li>Le client normalise l'embedding en direct et le chiffre avec CKKS.</li>
+          <li>Le côté client normalise l'embedding en direct et le chiffre avec CKKS.</li>
           <li>Le côté galerie, qui ne dispose que du contexte public et des chiffrés, calcule le <strong>produit scalaire chiffré</strong> avec chaque identité.</li>
-          <li>Le client, seul détenteur de la clé secrète, déchiffre les similarités, applique le seuil et la marge, puis déchiffre le nom du gagnant.</li>
+          <li>Le côté client, seul détenteur de la clé secrète, déchiffre les similarités, applique le seuil et la marge, puis déchiffre le nom du gagnant.</li>
         </ol>
         <div class="callout"><p>Paramètres : degré du polynôme 8192, modules des coefficients [60, 40, 40, 60] et échelle 2⁴⁰, soit <strong>128 bits de sécurité</strong>. Comparé au même calcul en clair, l'écart est d'environ <strong>2·10⁻⁶</strong>, bien en dessous de tout seuil de décision.</p></div>
 
@@ -97,7 +97,8 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
 
         <h2 id="results">Résultats</h2>
         <table>
-          <thead><tr><th>Quoi</th><th class="num">Mesuré</th></tr></thead>
+          <caption class="sr-only">Résultats mesurés du système de reconnaissance faciale</caption>
+          <thead><tr><th scope="col">Quoi</th><th scope="col" class="num">Mesuré</th></tr></thead>
           <tbody>
             <tr><td>Similarité cosinus chiffrée vs. en clair</td><td class="num">≈ 2·10⁻⁶ d'écart</td></tr>
             <tr><td>Niveau de sécurité des paramètres CKKS</td><td class="num">128 bits</td></tr>
@@ -110,7 +111,7 @@ og_description: Reconnaissance faciale en local avec galerie chiffrée : SCRFD 
         <h2 id="next">Limites et prochaines étapes</h2>
         <ul>
           <li><strong>Coût linéaire.</strong> ~20 ms par identité conviennent à une liste de quelques dizaines de personnes, pas de milliers. Regrouper plusieurs identités dans les slots d'un même chiffré CKKS réduirait ce coût.</li>
-          <li><strong>Un seul processus.</strong> Client et galerie ne communiquent déjà que par octets sérialisés, mais tournent encore dans le même processus. Les séparer sur le réseau est la prochaine étape vers un vrai déploiement.</li>
+          <li><strong>Un seul processus.</strong> Les côtés client et galerie ne communiquent déjà que par octets sérialisés, mais tournent encore dans le même processus. Les séparer sur le réseau est la prochaine étape vers un vrai déploiement.</li>
           <li><strong>Les photos d'enrôlement</strong> sont encore stockées en clair, comme source pour reconstruire la galerie.</li>
           <li><strong>Les visages lointains</strong> passent sous la résolution utile. Des recadrages en plus haute résolution pour les petits visages aideraient sur le robot.</li>
         </ul>

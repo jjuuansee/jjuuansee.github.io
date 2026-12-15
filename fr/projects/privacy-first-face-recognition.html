@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reconnaissance faciale respectueuse de la vie privée — Juan Sebastián Paroli Costa</title>
+<title>Reconnaissance faciale respectueuse de la vie privée — Juan Paroli</title>
 <meta name="description" content="Étude de cas : reconnaissance faciale en temps réel, en local, qui compare les personnes à une galerie chiffrée avec CKKS sans déchiffrer les embeddings stockés.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="Reconnaissance faciale en local avec galerie chiffrée : SCRFD + ArcFace + chiffrement homomorphe CKKS.">
 <meta property="og:url" content="https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-fr.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, analyste de données · ML : carte du portfolio avec sa photo et ses trois projets de machine learning">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reconnaissance faciale respectueuse de la vie privée — étude de cas">
+<meta name="twitter:description" content="Reconnaissance faciale en local avec galerie chiffrée : SCRFD + ArcFace + chiffrement homomorphe CKKS.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og-fr.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, analyste de données · ML : carte du portfolio avec sa photo et ses trois projets de machine learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,25 +48,40 @@
     if (l && l !== "fr" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html#article", "headline": "Reconnaissance faciale respectueuse de la vie privée", "description": "Étude de cas : reconnaissance faciale en temps réel, en local, qui compare les personnes à une galerie chiffrée avec CKKS sans déchiffrer les embeddings stockés.", "url": "https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html", "mainEntityOfPage": "https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html", "inLanguage": "fr", "image": "https://jjuuansee.github.io/assets/img/og-fr.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/fr/"}, {"@type": "ListItem", "position": 2, "name": "Reconnaissance faciale respectueuse de la vie privée", "item": "https://jjuuansee.github.io/fr/projects/privacy-first-face-recognition.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, accueil"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, accueil"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Sections">
     <ul class="nav-links">
       <li><a href="../index.html#work">Projets</a></li>
       <li><a href="../index.html#experience">Parcours</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Sections">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Projets</a></li>
+          <li><a href="../index.html#experience">Parcours</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Langue" aria-label="Langue: Français"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Langue : Français"><span class="sr-only">Langue : Français, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
           <li><a href="../../projects/privacy-first-face-recognition.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
           <li><a href="../../es/projects/privacy-first-face-recognition.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
-          <li><a href="../../fr/projects/privacy-first-face-recognition.html" hreflang="fr" lang="fr" data-lang="fr" aria-current="true"><span class="code">FR</span>Français</a></li>
+          <li><a href="../../fr/projects/privacy-first-face-recognition.html" hreflang="fr" lang="fr" data-lang="fr" aria-current="page"><span class="code">FR</span>Français</a></li>
           <li><a href="../../pt/projects/privacy-first-face-recognition.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
         </ul>
       </details>
@@ -121,14 +150,14 @@
           <li><strong>Contrôle qualité</strong> : rejeter les recadrages flous, trop sombres, trop petits ou trop tournés avant qu'ils ne produisent une mauvaise correspondance. L'enrôlement utilise des seuils plus stricts que la reconnaissance en direct, car à l'enrôlement il suffit de reprendre une photo.</li>
           <li><strong>Extraire l'embedding</strong> avec ArcFace (w600k_r50) : un vecteur de 512 dimensions de norme 1, si bien que la similarité cosinus est un produit scalaire.</li>
         </ol>
-        <p>Un détecteur de personnes YOLO11 garde le nom attaché au <em>corps</em> : une fois le visage reconnu, l'identité reste sur cette personne quand elle se retourne, et revient sans clignoter vers « inconnu » quand le visage réapparaît. Un même nom ne peut jamais être sur deux personnes à la fois.</p>
+        <p>Un détecteur de personnes YOLO11 garde le nom attaché au <em>corps</em> : une fois le visage reconnu, le nom reste sur cette personne quand elle se retourne, et ne repasse pas à « inconnu » quand son visage réapparaît. Un même nom n'apparaît jamais sur deux personnes à la fois.</p>
 
         <h2 id="encrypted">Comparaison chiffrée</h2>
         <p>La galerie stocke l'embedding de chaque personne chiffré avec <strong>CKKS</strong> (TenSEAL sur Microsoft SEAL) et chaque nom chiffré avec AES-256-GCM. Une requête se déroule en trois étapes :</p>
         <ol>
-          <li>Le client normalise l'embedding en direct et le chiffre avec CKKS.</li>
+          <li>Le côté client normalise l'embedding en direct et le chiffre avec CKKS.</li>
           <li>Le côté galerie, qui ne dispose que du contexte public et des chiffrés, calcule le <strong>produit scalaire chiffré</strong> avec chaque identité.</li>
-          <li>Le client, seul détenteur de la clé secrète, déchiffre les similarités, applique le seuil et la marge, puis déchiffre le nom du gagnant.</li>
+          <li>Le côté client, seul détenteur de la clé secrète, déchiffre les similarités, applique le seuil et la marge, puis déchiffre le nom du gagnant.</li>
         </ol>
         <div class="callout"><p>Paramètres : degré du polynôme 8192, modules des coefficients [60, 40, 40, 60] et échelle 2⁴⁰, soit <strong>128 bits de sécurité</strong>. Comparé au même calcul en clair, l'écart est d'environ <strong>2·10⁻⁶</strong>, bien en dessous de tout seuil de décision.</p></div>
 
@@ -157,7 +186,8 @@
 
         <h2 id="results">Résultats</h2>
         <table>
-          <thead><tr><th>Quoi</th><th class="num">Mesuré</th></tr></thead>
+          <caption class="sr-only">Résultats mesurés du système de reconnaissance faciale</caption>
+          <thead><tr><th scope="col">Quoi</th><th scope="col" class="num">Mesuré</th></tr></thead>
           <tbody>
             <tr><td>Similarité cosinus chiffrée vs. en clair</td><td class="num">≈ 2·10⁻⁶ d'écart</td></tr>
             <tr><td>Niveau de sécurité des paramètres CKKS</td><td class="num">128 bits</td></tr>
@@ -170,7 +200,7 @@
         <h2 id="next">Limites et prochaines étapes</h2>
         <ul>
           <li><strong>Coût linéaire.</strong> ~20 ms par identité conviennent à une liste de quelques dizaines de personnes, pas de milliers. Regrouper plusieurs identités dans les slots d'un même chiffré CKKS réduirait ce coût.</li>
-          <li><strong>Un seul processus.</strong> Client et galerie ne communiquent déjà que par octets sérialisés, mais tournent encore dans le même processus. Les séparer sur le réseau est la prochaine étape vers un vrai déploiement.</li>
+          <li><strong>Un seul processus.</strong> Les côtés client et galerie ne communiquent déjà que par octets sérialisés, mais tournent encore dans le même processus. Les séparer sur le réseau est la prochaine étape vers un vrai déploiement.</li>
           <li><strong>Les photos d'enrôlement</strong> sont encore stockées en clair, comme source pour reconstruire la galerie.</li>
           <li><strong>Les visages lointains</strong> passent sous la résolution utile. Des recadrages en plus haute résolution pour les petits visages aideraient sur le robot.</li>
         </ul>

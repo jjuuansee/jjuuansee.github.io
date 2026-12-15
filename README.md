@@ -27,7 +27,7 @@ All of them live in `assets/js/effects.js` (canvas, no libraries) and are placed
 | Step-by-step 3×3 convolution, and a terminal replaying the runs | chest X-ray case study |
 | Conway's Game of Life | contact section and the 404 page |
 
-Each effect only runs while it is on screen. With *reduce motion* turned on in the system, the backgrounds are not drawn, text and numbers appear as they are, and the figures stay still on a representative frame.
+Performance: the constellation is drawn in a Web Worker (`assets/js/constellation-worker.js`, OffscreenCanvas), so the page itself stays free for scrolling and input. The decorative canvases render at density 1 and at 24–30 frames per second, and the constellation lowers its own detail if the device can't keep up. Each effect only runs while it is on screen. With *reduce motion* turned on in the system, the backgrounds are not drawn, text and numbers appear as they are, and the figures stay still on a representative frame.
 
 ## Editing
 
@@ -43,3 +43,12 @@ The published pages are generated, so edit the sources and rebuild:
 | Not-found page (one for every language) | `src/404.html` | `python3 tools/build.py` |
 
 English lives at the root and the other languages under `/es/`, `/fr/` and `/pt/`. Every page links its translations with `hreflang`, and a language picked from the menu is remembered on the next visit to the English pages.
+
+## Checks
+
+Run both before committing. Each exits with 1 when it finds errors; warnings never fail.
+
+| Command | What it checks |
+|---|---|
+| `python3 tools/check.py` | Standard library only, about a second, also runs in CI (`.github/workflows/check.yml`). Rebuilds in a temporary copy and fails if the published pages are out of date with `src/`. Also checks internal links and `#anchors`, missing files (including `url()` in CSS and files loaded from JS), duplicate ids, leftover `{{markers}}`, canonical, reciprocal `hreflang` with `x-default`, `<html lang>`, one `<h1>`, `alt` text and accessible names, the same ids, `data-fx`, metrics, figures, tables and links in every language, English left in translations, French non-breaking spaces before `: ; ? !` (warning), and JS syntax and undefined CSS variables. Options: `--no-build`, `--errors-only`, `--strict`. |
+| `node tools/check_browser.mjs` | Headless Chromium through `playwright-core`, about a minute, local only. Opens every page at 360, 768 and 1440 px, in the light and dark themes, with reduced motion and with animations. Reports console errors, failed requests, horizontal scrolling with the element that causes it, content cut off at the edges, text overflowing its box, menus that open off-screen, the 404 page in each language, and text contrast below WCAG AA measured on the rendered background (warning). It serves the site itself on `127.0.0.1:8812`. Options: `--quick`, `--shots <dir>` (full-page screenshots), `--widths`, `--themes`, `--pages`, `--port`, `--base <url>`, `--json <file>`. |

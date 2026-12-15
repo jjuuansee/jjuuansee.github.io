@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Detecção de pneumonia em radiografias de tórax — Juan Sebastián Paroli Costa</title>
-<meta name="description" content="Estudo de caso: classificação de radiografias de tórax pediátricas com divisão agrupada por paciente, um ensemble de EfficientNet-B2 com soft voting, Grad-CAM e uma análise de por que um F1 de 0,992 na mesma distribuição virou 0,869 no teste externo.">
+<title>Detecção de pneumonia em radiografias de tórax — Juan Paroli</title>
+<meta name="description" content="Estudo de caso: pneumonia em radiografias de tórax pediátricas, divisão por paciente, ensemble de EfficientNet-B2 e Grad-CAM. F1 de 0,992 interno e 0,869 externo.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e um olhar honesto sobre a mudança de distribuição.">
 <meta property="og:url" content="https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-pt.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Analista de Dados · ML: cartão do portfólio com sua foto e seus três projetos de machine learning">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detecção de pneumonia em radiografias de tórax — estudo de caso">
+<meta name="twitter:description" content="Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e um olhar honesto sobre a mudança de distribuição.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og-pt.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Analista de Dados · ML: cartão do portfólio com sua foto e seus três projetos de machine learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,26 +48,41 @@
     if (l && l !== "pt" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html#article", "headline": "Detecção de pneumonia em radiografias de tórax", "description": "Estudo de caso: pneumonia em radiografias de tórax pediátricas, divisão por paciente, ensemble de EfficientNet-B2 e Grad-CAM. F1 de 0,992 interno e 0,869 externo.", "url": "https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html", "mainEntityOfPage": "https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html", "inLanguage": "pt-BR", "image": "https://jjuuansee.github.io/assets/img/og-pt.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/pt/"}, {"@type": "ListItem", "position": 2, "name": "Detecção de pneumonia em radiografias de tórax", "item": "https://jjuuansee.github.io/pt/projects/chest-xray-pneumonia-detection.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, início"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, início"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Seções">
     <ul class="nav-links">
       <li><a href="../index.html#work">Projetos</a></li>
       <li><a href="../index.html#experience">Experiência</a></li>
       <li><a href="../index.html#contact">Contato</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Seções">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Projetos</a></li>
+          <li><a href="../index.html#experience">Experiência</a></li>
+          <li><a href="../index.html#contact">Contato</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Idioma" aria-label="Idioma: Português"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Idioma: Português"><span class="sr-only">Idioma: Português, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
           <li><a href="../../projects/chest-xray-pneumonia-detection.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
           <li><a href="../../es/projects/chest-xray-pneumonia-detection.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
           <li><a href="../../fr/projects/chest-xray-pneumonia-detection.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
-          <li><a href="../../pt/projects/chest-xray-pneumonia-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="true"><span class="code">PT</span>Português</a></li>
+          <li><a href="../../pt/projects/chest-xray-pneumonia-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt" aria-current="page"><span class="code">PT</span>Português</a></li>
         </ul>
       </details>
       <button class="icon-btn" type="button" data-theme-toggle data-to-dark="Mudar para o tema escuro" data-to-light="Mudar para o tema claro" aria-label="Mudar para o tema escuro" title="Mudar para o tema escuro">
@@ -134,7 +163,7 @@
         <ul>
           <li><strong>O aumento moderado vence.</strong> B e C lideraram em média; a receita agressiva D apagou sinal diagnóstico e a mínima regularizou pouco.</li>
           <li><strong>Os truques para o desbalanceamento não ajudaram.</strong> O melhor modelo individual usou cross-entropy simples e sem sampler. A focal loss foi a pior em média, e o sampler elevou o piso, mas não o teto.</li>
-          <li><strong>A arquitetura não era o gargalo.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
+          <li><strong>As diferenças foram pequenas.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então, em vez de continuar ajustando, o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
         </ul>
 
         <figure class="live">
@@ -145,13 +174,14 @@
         <h2 id="results">Resultados internos</h2>
         <p>O limiar de decisão foi escolhido na validação e aplicado <strong>uma única vez</strong> ao teste interno (508 imagens):</p>
         <table>
-          <thead><tr><th>Modelo</th><th class="num">F1 (teste interno)</th></tr></thead>
+          <caption class="sr-only">F1 no teste interno: melhor modelo individual e ensemble</caption>
+          <thead><tr><th scope="col">Modelo</th><th scope="col" class="num">F1 (teste interno)</th></tr></thead>
           <tbody>
             <tr><td>Melhor modelo individual (aug B, CE simples)</td><td class="num">0,986</td></tr>
             <tr class="hl"><td>Ensemble top-5 com soft voting</td><td class="num">0,992</td></tr>
           </tbody>
         </table>
-        <div class="cm" role="table" aria-label="Matriz de confusão do ensemble no teste interno">
+        <div class="cm" role="img" aria-label="Matriz de confusão do ensemble no teste interno. Radiografias normais: 120 previstas como normais (verdadeiros negativos) e 2 como pneumonia (falsos positivos). Com pneumonia: 4 previstas como normais (falsos negativos) e 382 como pneumonia (verdadeiros positivos).">
           <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
           <div class="h">Normal</div><div class="ok"><b>120</b>verdadeiros neg.</div><div class="bad"><b>2</b>falsos pos.</div>
           <div class="h">Pneumonia</div><div class="bad"><b>4</b>falsos neg.</div><div class="ok"><b>382</b>verdadeiros pos.</div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Détection d'anomalies vibratoires sur éoliennes — Juan Sebastián Paroli Costa</title>
-<meta name="description" content="Étude de cas : un détecteur d'alerte précoce non supervisé et en ligne de la dégradation mécanique sur un parc de 28 éoliennes, évalué sur des éoliennes mises de côté.">
+<title>Détection d'anomalies vibratoires sur éoliennes — Juan Paroli</title>
+<meta name="description" content="Étude de cas : alerte précoce non supervisée et en ligne de la dégradation mécanique d'un parc de 28 éoliennes, évaluée sur des éoliennes mises de côté.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/wind-turbine-anomaly-detection.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="Alerte précoce sans étiquettes sur les capteurs de vibration existants : références par régime, z-scores lissés par EWMA, persistance et consensus multi-capteurs.">
 <meta property="og:url" content="https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og-fr.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, analyste de données · ML : carte du portfolio avec sa photo et ses trois projets de machine learning">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Détection d'anomalies vibratoires sur éoliennes — étude de cas">
+<meta name="twitter:description" content="Alerte précoce sans étiquettes sur les capteurs de vibration existants : références par régime, z-scores lissés par EWMA, persistance et consensus multi-capteurs.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og-fr.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, analyste de données · ML : carte du portfolio avec sa photo et ses trois projets de machine learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,25 +48,40 @@
     if (l && l !== "fr" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html#article", "headline": "Détection d'anomalies vibratoires sur éoliennes", "description": "Étude de cas : alerte précoce non supervisée et en ligne de la dégradation mécanique d'un parc de 28 éoliennes, évaluée sur des éoliennes mises de côté.", "url": "https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html", "mainEntityOfPage": "https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html", "inLanguage": "fr", "image": "https://jjuuansee.github.io/assets/img/og-fr.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/fr/"}, {"@type": "ListItem", "position": 2, "name": "Détection d'anomalies vibratoires sur éoliennes", "item": "https://jjuuansee.github.io/fr/projects/wind-turbine-anomaly-detection.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, accueil"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, accueil"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Sections">
     <ul class="nav-links">
       <li><a href="../index.html#work">Projets</a></li>
       <li><a href="../index.html#experience">Parcours</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Sections">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Projets</a></li>
+          <li><a href="../index.html#experience">Parcours</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Langue" aria-label="Langue: Français"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Langue : Français"><span class="sr-only">Langue : Français, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>FR</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
           <li><a href="../../projects/wind-turbine-anomaly-detection.html" hreflang="en" lang="en" data-lang="en"><span class="code">EN</span>English</a></li>
           <li><a href="../../es/projects/wind-turbine-anomaly-detection.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
-          <li><a href="../../fr/projects/wind-turbine-anomaly-detection.html" hreflang="fr" lang="fr" data-lang="fr" aria-current="true"><span class="code">FR</span>Français</a></li>
+          <li><a href="../../fr/projects/wind-turbine-anomaly-detection.html" hreflang="fr" lang="fr" data-lang="fr" aria-current="page"><span class="code">FR</span>Français</a></li>
           <li><a href="../../pt/projects/wind-turbine-anomaly-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
         </ul>
       </details>
@@ -70,7 +99,7 @@
       <a class="back" href="../index.html#work">← Tous les projets</a>
       <p class="eyebrow">Projet 02 · Séries temporelles · Apprentissage non supervisé</p>
       <h1>Détection d'anomalies vibratoires sur éoliennes</h1>
-      <p class="lede">Une couche d'alerte précoce de la dégradation mécanique qui fonctionne sur les capteurs de vibration dont un parc éolien <b>dispose déjà</b>. Pas de nouveau matériel, pas d'étiquettes de panne, et le système d'alarme existant n'est pas modifié : elle se place en amont.</p>
+      <p class="lede">Une couche d'alerte précoce de la dégradation mécanique qui fonctionne sur les capteurs de vibration dont un parc éolien <b>dispose déjà</b>. Pas de nouveau matériel, pas d'étiquettes de panne, aucune modification du système d'alarme existant : elle fonctionne à côté et cherche à prévenir plus tôt.</p>
       <dl class="meta-grid">
         <div><dt>Contexte</dt><dd>Défi industriel à l'UCU avec une entreprise de supervision éolienne</dd></div>
         <div><dt>Rôle</dt><dd>Co-développeur (équipe de 2)</dd></div>
@@ -110,19 +139,19 @@
       <article class="prose">
         <h2 id="problem">Le problème</h2>
         <p>Le système de surveillance d'état (CMS) du parc déclenche des alarmes quand quelque chose va déjà mal. L'objectif était de repérer la <strong>dérive avant l'alarme</strong>, assez tôt pour planifier la maintenance, avec les seuls capteurs déjà installés.</p>
-        <p>Deux choses rendent le problème difficile. D'abord, les pannes étiquetées sont rares : un modèle supervisé n'a presque rien pour apprendre. Ensuite, la vibration dépend fortement du vent : un arbre parfaitement sain se déplace de <strong>près de 5 écarts-types</strong> entre les régimes de 3–5 m/s et de 11–13 m/s. Un seuil naïf se déclencherait sur le vent seul.</p>
+        <p>Deux choses rendent le problème difficile. D'abord, les pannes étiquetées sont rares : un modèle supervisé n'a presque rien pour apprendre. Ensuite, la vibration dépend fortement du vent : sur un arbre parfaitement sain, elle varie de <strong>près de 5 écarts-types</strong> entre les régimes de 3–5 m/s et de 11–13 m/s. Un seuil naïf se déclencherait sur le vent seul.</p>
 
         <h2 id="data">Données</h2>
         <ul>
-          <li>Récupérées depuis l'API de supervision de l'opérateur avec un client capable de reprendre qui respecte le quota de requêtes : 28 éoliennes, un point toutes les ~113 s, environ 13 Go de séries temporelles.</li>
+          <li>Récupérées depuis l'API de supervision de l'opérateur avec un client qui reprend là où il s'est arrêté et respecte le quota de requêtes : 28 éoliennes, un point toutes les ~113 s, environ 13 Go de séries temporelles.</li>
           <li>Nettoyées (fuseaux horaires en UTC, doublons, valeurs physiquement impossibles, sommes de contrôle), puis stockées en Parquet.</li>
           <li><strong>83 canaux de vibration</strong> sélectionnés, plus 3 signaux d'exploitation comme la vitesse du vent et la puissance active.</li>
-          <li>Le journal d'alarmes du CMS n'a servi qu'à choisir les signaux à surveiller et à <strong>évaluer</strong>, jamais à entraîner.</li>
+          <li>Dans le détecteur final, le journal d'alarmes du CMS ne sert qu'à choisir les signaux à surveiller et à <strong>évaluer</strong>, jamais à entraîner.</li>
         </ul>
         <div class="callout"><p>Les données sont confidentielles : cette page ne montre aucune mesure réelle. Le graphique de la page d'accueil est une illustration avec des données synthétiques.</p></div>
 
         <h2 id="iterations">Des premiers modèles à la conception finale</h2>
-        <p>Les premières itérations ont testé <strong>Isolation Forest</strong> et des classifieurs supervisés (Random Forest et gradient boosting) sur le journal d'alarmes, comparés en précision, rappel et ROC-AUC. Une expérience contrôlée par plages de vent a ensuite montré quelle part de l'« anomalie » apparente venait simplement du régime de vent. Ce résultat a motivé le passage à un détecteur <strong>en ligne, par régime et sans étiquettes</strong>, utilisable sur chaque éolienne dès le premier jour.</p>
+        <p>Les premières itérations ont testé <strong>Isolation Forest</strong> et des classifieurs supervisés (Random Forest et gradient boosting) entraînés sur le journal d'alarmes, comparés en précision, rappel et ROC-AUC. Une expérience contrôlée par plages de vent a ensuite montré quelle part de l'« anomalie » apparente venait simplement du régime de vent. Ce résultat a motivé le passage à un détecteur <strong>en ligne, par régime et sans étiquettes</strong>, qui n'a besoin d'aucun historique de pannes et peut tourner sur chaque éolienne.</p>
 
         <h2 id="approach">Comment fonctionne le détecteur</h2>
         <p>Chaque canal de vibration est traité indépendamment, dans l'ordre chronologique :</p>
@@ -131,7 +160,7 @@
           <li><strong>La normalité, par cellule.</strong> Une moyenne et un écart-type cumulés (algorithme de Welford) pour chaque couple (canal, plage de vent).</li>
           <li><strong>Score.</strong> Un z-score calculé par rapport à l'état <em>avant</em> l'ajout du point (sinon le point réduit son propre score), lissé par une EWMA de span 30 (≈ 1 heure).</li>
           <li><strong>Persistance.</strong> Une alerte par canal s'ouvre quand z &gt; 5 pour 15 des 30 derniers points et se ferme quand z &lt; 2,5 pendant 6 heures. Tant qu'une alerte est ouverte, la référence du canal est <strong>gelée</strong> ; sinon la dégradation serait absorbée comme nouvelle normalité et l'alerte s'annulerait d'elle-même.</li>
-          <li><strong>Consensus par zone.</strong> Les alertes par canal sont regroupées par emplacement physique (arbre rapide du multiplicateur, côté entraînement de la génératrice, roulement principal…). Une zone ne s'ouvre que si au moins max(3, 30 % de ses canaux actifs) concordent. Une vraie usure mécanique se voit sur plusieurs capteurs au même endroit ; un capteur isolé qui dérive, non.</li>
+          <li><strong>Consensus par zone.</strong> Les alertes par canal sont regroupées par emplacement physique (arbre rapide du multiplicateur, côté entraînement de la génératrice, roulement principal…). Une zone ne s'ouvre que si au moins max(3, 30 % de ses canaux actifs) concordent. Une vraie usure mécanique se voit en général sur plusieurs capteurs au même endroit ; un capteur isolé qui dérive ne doit pas déclencher d'avis.</li>
           <li><strong>Consolidation.</strong> Les trous de moins de 12 h sont fusionnés, les alertes de moins de 2 h sont écartées, et les zones se résument en un seul avis par éolienne, celui que voit l'opérateur.</li>
         </ol>
         <div class="callout"><p><strong>La référence est initialisée sur une fenêtre vérifiée saine.</strong> Si le détecteur apprenait sa normalité dans la fenêtre même où il détecte, il considérerait comme normale une machine qui se dégrade, car les mois qui précèdent une alarme en sont surtout la montée. La référence de chaque éolienne est apprise sur une fenêtre éloignée de toute alarme (180 jours de marge avant, 30 après), avec ses canaux actifs.</p></div>
@@ -146,7 +175,8 @@
 
         <h2 id="results">Résultats</h2>
         <table>
-          <thead><tr><th></th><th class="num">Mises de côté (12 éoliennes)</th><th class="num">Parc complet (28)</th></tr></thead>
+          <caption class="sr-only">Résultats du détecteur sur les 12 éoliennes mises de côté et sur le parc complet de 28</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Indicateur</span></th><th scope="col" class="num">Mises de côté (12 éoliennes)</th><th scope="col" class="num">Parc complet (28)</th></tr></thead>
           <tbody>
             <tr><td>Éoliennes-années observées</td><td class="num">15,2</td><td class="num">33,8</td></tr>
             <tr><td>Alarmes CMS évaluables</td><td class="num">19</td><td class="num">49</td></tr>

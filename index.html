@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juan Sebastián Paroli Costa — Data Analyst & Machine Learning</title>
-<meta name="description" content="Portfolio of Juan Sebastián Paroli Costa: Data Analyst and AI & Data Science Engineering student in Montevideo. End-to-end ML projects in privacy-preserving face recognition, wind-turbine anomaly detection and medical imaging.">
+<title>Juan Sebastián Paroli — Data Analyst, AI &amp; Data Science</title>
+<meta name="description" content="Data Analyst and AI &amp; Data Science Engineering student in Montevideo, Uruguay. ML case studies: encrypted face recognition, wind turbines and chest X-rays.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/">
@@ -14,15 +14,29 @@
 <link rel="alternate" hreflang="x-default" href="https://jjuuansee.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Juan Sebastián Paroli Costa — Data Analyst & Machine Learning">
+<meta property="og:title" content="Juan Sebastián Paroli Costa — Data Analyst, AI &amp; Data Science">
 <meta property="og:description" content="End-to-end ML projects: encrypted face recognition, wind-turbine early warning, chest X-ray classification.">
 <meta property="og:url" content="https://jjuuansee.github.io/">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Juan Sebastián Paroli Costa — Data Analyst, AI &amp; Data Science">
+<meta name="twitter:description" content="End-to-end ML projects: encrypted face recognition, wind-turbine early warning, chest X-ray classification.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -35,7 +49,7 @@
   })();
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Person", "name": "Juan Sebastián Paroli Costa", "jobTitle": "Data Analyst", "url": "https://jjuuansee.github.io/", "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"}, "alumniOf": "Universidad Católica del Uruguay", "sameAs": ["https://www.linkedin.com/in/juan-sebastian-paroli-costa", "https://github.com/jjuuansee"]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "alternateName": "Juan Paroli", "jobTitle": "Data Analyst", "url": "https://jjuuansee.github.io/", "image": "https://jjuuansee.github.io/assets/img/juan-paroli.webp", "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Católica del Uruguay"}, "knowsAbout": ["Data analysis", "Machine learning", "Deep learning", "Computer vision", "Anomaly detection", "Homomorphic encryption", "Python", "SQL", "Power BI"], "knowsLanguage": ["es", "en"], "sameAs": ["https://www.linkedin.com/in/juan-sebastian-paroli-costa", "https://github.com/jjuuansee"]}, {"@type": "ProfilePage", "@id": "https://jjuuansee.github.io/#webpage", "url": "https://jjuuansee.github.io/", "name": "Juan Sebastián Paroli — Data Analyst, AI & Data Science", "description": "Data Analyst and AI & Data Science Engineering student in Montevideo, Uruguay. ML case studies: encrypted face recognition, wind turbines and chest X-rays.", "inLanguage": "en", "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}, "mainEntity": {"@id": "https://jjuuansee.github.io/#person"}}]}
 </script>
 </head>
 <body>
@@ -43,7 +57,8 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Juan Paroli, home"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="#top" aria-label="Juan Paroli, home"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Sections">
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -51,11 +66,24 @@
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Sections">
+        <ul class="menu-list">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Language: English"><span class="sr-only">Language: English, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
-          <li><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="code">EN</span>English</a></li>
+          <li><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="page"><span class="code">EN</span>English</a></li>
           <li><a href="es/index.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
           <li><a href="fr/index.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
           <li><a href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
@@ -76,25 +104,25 @@
       <div>
         <p class="eyebrow"><span class="pulse"></span> Montevideo, Uruguay · Open to opportunities</p>
         <h1>Juan Sebastián Paroli<br><span class="soft" data-fx="scramble">Data analyst building ML that holds up.</span></h1>
-        <p class="lede">I build end-to-end machine-learning systems, from raw sensor streams and medical images to models that are <b>evaluated honestly</b> and <b>explained clearly</b>. Data Analyst (UCU, 2026), AI &amp; Data Science Engineering student, and Teaching Assistant in Machine Learning.</p>
+        <p class="lede">I build machine-learning systems end to end: from raw sensor data, live camera video and medical images to models that are <b>evaluated honestly</b> and <b>explained clearly</b>. Data Analyst (UCU, 2026), AI &amp; Data Science Engineering student, and Teaching Assistant in Machine Learning.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See projects
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
           <a class="btn" href="https://www.linkedin.com/in/juan-sebastian-paroli-costa" rel="me noopener" target="_blank">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
           <a class="btn" href="https://github.com/jjuuansee" rel="me noopener" target="_blank">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
           <a class="btn" data-email href="#contact">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
         </div>
       </div>
       <img class="portrait" src="assets/img/juan-paroli.webp" width="220" height="220" alt="Portrait of Juan Sebastián Paroli Costa">
     </div>
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><b>3</b><span>end-to-end ML projects, documented</span></div>
-        <div class="stat"><b>28</b><span>wind turbines monitored, no labels</span></div>
-        <div class="stat"><b>128-bit</b><span>encrypted face matching</span></div>
+        <div class="stat"><b>3</b><span>end-to-end ML projects with case studies</span></div>
+        <div class="stat"><b>28</b><span>wind turbines monitored without failure labels</span></div>
+        <div class="stat"><b>128-bit</b><span>security for encrypted face matching</span></div>
         <div class="stat"><b>2</b><span>ML courses as Teaching Assistant</span></div>
       </div>
     </div>
@@ -102,7 +130,7 @@
 
   <section id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="num">01</span><h2>Selected work</h2><p>Three end-to-end projects. Each case study covers the problem, the data, what I tried and how it was measured.</p></div>
+      <div class="sec-head"><span class="num">01</span><h2>Selected work</h2><p>Three end-to-end projects, each built in a team of two. Every case study covers the problem, the data, what we tried and how the result was measured.</p></div>
 
       <div class="projects">
         <article class="project reveal">
@@ -112,7 +140,7 @@
           <div>
             <div class="meta-line"><span class="n">01</span><span>2026 – present</span><span>UCU · client project</span></div>
             <h3><a href="projects/privacy-first-face-recognition.html">Privacy-first face recognition</a></h3>
-            <p>Real-time face recognition that runs entirely on-device and matches people against an <strong>encrypted gallery</strong>: embeddings are compared with homomorphic encryption and are never stored in readable form.</p>
+            <p>Face embeddings can be inverted back into faces, so this system never stores them in readable form. It recognizes people in real time, entirely on-device, and matches them against an <strong>encrypted gallery</strong> using homomorphic encryption.</p>
             <div class="metrics">
               <div class="metric"><b>~2·10⁻⁶</b><span>error vs. plaintext matching</span></div>
               <div class="metric"><b>128-bit</b><span>CKKS security level</span></div>
@@ -120,8 +148,8 @@
             </div>
             <ul class="tags"><li>Python</li><li>ONNX Runtime</li><li>SCRFD</li><li>ArcFace</li><li>CKKS · TenSEAL</li><li>YOLO11</li><li>OpenCV</li></ul>
             <div class="links">
-              <a class="read" href="projects/privacy-first-face-recognition.html">Read case study</a>
-              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (client work) · walkthrough on request</span>
+              <a class="read" href="projects/privacy-first-face-recognition.html" aria-label="Read case study: Privacy-first face recognition">Read case study</a>
+              <span class="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (client work) · walkthrough on request</span>
             </div>
           </div>
         </article>
@@ -133,7 +161,7 @@
           <div>
             <div class="meta-line"><span class="n">02</span><span>2026</span><span>Industry challenge</span></div>
             <h3><a href="projects/wind-turbine-anomaly-detection.html">Wind-turbine vibration anomaly detection</a></h3>
-            <p>An unsupervised early-warning layer over the vibration sensors a 28-turbine fleet already has. It learns each machine's own normal for every wind regime and raises a notice only when several sensors at the same spot agree.</p>
+            <p>Unsupervised early warning of mechanical degradation for a 28-turbine fleet, using only the vibration sensors it already has. It learns each machine's own normal for every wind regime and raises a notice only when several sensors at the same spot agree.</p>
             <div class="metrics">
               <div class="metric"><b>9 / 19</b><span>alarms anticipated on held-out turbines</span></div>
               <div class="metric"><b>0.34</b><span>false alarms per healthy turbine-year</span></div>
@@ -141,8 +169,8 @@
             </div>
             <ul class="tags"><li>Python</li><li>pandas</li><li>NumPy</li><li>Parquet</li><li>Streamlit</li><li>Grafana</li><li>Docker</li></ul>
             <div class="links">
-              <a class="read" href="projects/wind-turbine-anomaly-detection.html">Read case study</a>
-              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (confidential data)</span>
+              <a class="read" href="projects/wind-turbine-anomaly-detection.html" aria-label="Read case study: Wind-turbine vibration anomaly detection">Read case study</a>
+              <span class="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (confidential data)</span>
             </div>
           </div>
         </article>
@@ -154,7 +182,7 @@
           <div>
             <div class="meta-line"><span class="n">03</span><span>2026</span><span>Deep Learning · UCU</span></div>
             <h3><a href="projects/chest-xray-pneumonia-detection.html">Chest X-ray pneumonia detection</a></h3>
-            <p>A pediatric chest X-ray classifier with a patient-grouped, leakage-free evaluation, an EfficientNet-B2 soft-voting ensemble and Grad-CAM. The case study includes a post-mortem on why the internal score did not transfer to an external test set.</p>
+            <p>A pediatric chest X-ray classifier (EfficientNet-B2 soft-voting ensemble, Grad-CAM) evaluated on a patient-grouped split, so no child is in both training and test. The case study includes a post-mortem on why the internal score did not hold on the external test set.</p>
             <div class="metrics">
               <div class="metric"><b>0.992</b><span>F1, held-out internal test</span></div>
               <div class="metric"><b>0.869</b><span>F1, external test (prior shift)</span></div>
@@ -162,8 +190,8 @@
             </div>
             <ul class="tags"><li>PyTorch</li><li>timm</li><li>EfficientNet-B2</li><li>Albumentations</li><li>MLflow</li><li>Grad-CAM</li></ul>
             <div class="links">
-              <a class="read" href="projects/chest-xray-pneumonia-detection.html">Read case study</a>
-              <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (course work) · available on request</span>
+              <a class="read" href="projects/chest-xray-pneumonia-detection.html" aria-label="Read case study: Chest X-ray pneumonia detection">Read case study</a>
+              <span class="note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repo (course work) · available on request</span>
             </div>
           </div>
         </article>
@@ -196,7 +224,7 @@
           <div>
             <h3>B.Sc. Engineering in Artificial Intelligence &amp; Data Science</h3>
             <span class="org">Universidad Católica del Uruguay</span>
-            <p>Machine Learning, Deep Learning, Mathematics for ML, Symbolic AI, Algorithms &amp; Data Structures, Data Engineering, Databases, Business Intelligence, Probability &amp; Statistics, Inferential Statistics, Secure Software Development.</p>
+            <p>First three years completed. Coursework: Machine Learning, Deep Learning, Mathematics for ML, Symbolic AI, Algorithms &amp; Data Structures, Data Engineering, Databases, Business Intelligence, Linear Algebra, Probability &amp; Statistics, Inferential Statistics, Data Networks, Secure Software Development.</p>
           </div>
         </li>
         <li class="reveal">
@@ -248,7 +276,7 @@
       <p>I'm open to roles in data analysis and machine learning. Email is the fastest way to reach me.</p>
       <div class="cta">
         <a class="btn primary" data-email href="#contact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send me an email</a>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send me an email</a>
         <a class="btn" href="https://www.linkedin.com/in/juan-sebastian-paroli-costa" rel="me noopener" target="_blank">LinkedIn</a>
         <a class="btn" href="https://github.com/jjuuansee" rel="me noopener" target="_blank">GitHub</a>
       </div>

@@ -1,5 +1,5 @@
 <!--
-title: Privacy-first face recognition — Juan Sebastián Paroli Costa
+title: Privacy-first face recognition with CKKS encryption — Juan Paroli
 description: Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.
 og_title: Privacy-first face recognition — case study
 og_description: On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.
@@ -61,14 +61,14 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
           <li><strong>Quality gate</strong>: reject crops that are out of focus, too dark, too small or too rotated before they can produce a bad match. Enrollment uses stricter thresholds than live recognition, because at enrollment you can simply take another photo.</li>
           <li><strong>Embed</strong> with ArcFace (w600k_r50) into a unit-length 512-d vector, so cosine similarity is a dot product.</li>
         </ol>
-        <p>A YOLO11 person detector keeps the name attached to the <em>body</em>: once a face is recognized, the identity stays with that person when they turn around, and comes back without flickering to “unknown” when the face is visible again. One name can never be on two people at once.</p>
+        <p>A YOLO11 person detector keeps the name attached to the <em>body</em>: once a face is recognized, the name stays with that person while they turn away, and does not flicker to “unknown” when their face comes back into view. The same name is never shown on two people at once.</p>
 
         <h2 id="encrypted">Encrypted matching</h2>
         <p>The gallery stores each person's embedding encrypted with <strong>CKKS</strong> (TenSEAL on Microsoft SEAL) and each name encrypted with AES-256-GCM. A query works in three steps:</p>
         <ol>
-          <li>The client normalizes the live embedding and encrypts it with CKKS.</li>
+          <li>The client side normalizes the live embedding and encrypts it with CKKS.</li>
           <li>The gallery side, which only has the public context and ciphertexts, computes the <strong>encrypted dot product</strong> against every identity.</li>
-          <li>The client, the only party with the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
+          <li>The client side, the only one holding the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
         </ol>
         <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2·10⁻⁶</strong>, far below any decision threshold.</p></div>
 
@@ -77,7 +77,7 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
         <ul>
           <li>The camera is read on its own thread at 30 fps; detection and embedding run asynchronously on another.</li>
           <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5–8 ms per frame), so the window stays at 30 fps while the detector delivers 2–3 results per second.</li>
-          <li>Each result arrives late, so it is propagated from the frame it analyzed to the current one before being drawn, so the box never jumps.</li>
+          <li>Each result arrives late, so it is carried forward from the frame it analyzed to the current frame before being drawn. The box never jumps.</li>
           <li>Decisions are made by a <strong>majority vote over the last N readings of each track</strong>, which absorbs single-frame mistakes.</li>
         </ul>
 
@@ -97,7 +97,8 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
 
         <h2 id="results">Results</h2>
         <table>
-          <thead><tr><th>What</th><th class="num">Measured</th></tr></thead>
+          <caption class="sr-only">Measured results of the face-recognition system</caption>
+          <thead><tr><th scope="col">What</th><th scope="col" class="num">Measured</th></tr></thead>
           <tbody>
             <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2·10⁻⁶ error</td></tr>
             <tr><td>Security level of the CKKS parameters</td><td class="num">128-bit</td></tr>
@@ -110,7 +111,7 @@ og_description: On-device face recognition with an encrypted gallery: SCRFD + Ar
         <h2 id="next">Limitations &amp; next steps</h2>
         <ul>
           <li><strong>Linear cost.</strong> ~20 ms per identity is fine for a whitelist of dozens of people, not thousands. Packing several identities into the slots of one CKKS ciphertext would cut that cost.</li>
-          <li><strong>One process.</strong> Client and gallery already talk only through serialized bytes, but still run in the same process. Splitting them over the network is the next step towards a real deployment.</li>
+          <li><strong>One process.</strong> The client and gallery sides already talk only through serialized bytes, but still run in the same process. Splitting them over the network is the next step towards a real deployment.</li>
           <li><strong>Enrollment photos</strong> are still stored in plaintext as the source for rebuilding the gallery.</li>
           <li><strong>Distant faces</strong> fall below the useful resolution. Higher-resolution crops for small faces would help on the robot.</li>
         </ul>

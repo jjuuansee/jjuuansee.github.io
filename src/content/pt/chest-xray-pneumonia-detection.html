@@ -1,6 +1,6 @@
 <!--
-title: Detecção de pneumonia em radiografias de tórax — Juan Sebastián Paroli Costa
-description: Estudo de caso: classificação de radiografias de tórax pediátricas com divisão agrupada por paciente, um ensemble de EfficientNet-B2 com soft voting, Grad-CAM e uma análise de por que um F1 de 0,992 na mesma distribuição virou 0,869 no teste externo.
+title: Detecção de pneumonia em radiografias de tórax — Juan Paroli
+description: Estudo de caso: pneumonia em radiografias de tórax pediátricas, divisão por paciente, ensemble de EfficientNet-B2 e Grad-CAM. F1 de 0,992 interno e 0,869 externo.
 og_title: Detecção de pneumonia em radiografias de tórax — estudo de caso
 og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, Grad-CAM e um olhar honesto sobre a mudança de distribuição.
 -->
@@ -74,7 +74,7 @@ og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, 
         <ul>
           <li><strong>O aumento moderado vence.</strong> B e C lideraram em média; a receita agressiva D apagou sinal diagnóstico e a mínima regularizou pouco.</li>
           <li><strong>Os truques para o desbalanceamento não ajudaram.</strong> O melhor modelo individual usou cross-entropy simples e sem sampler. A focal loss foi a pior em média, e o sampler elevou o piso, mas não o teto.</li>
-          <li><strong>A arquitetura não era o gargalo.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
+          <li><strong>As diferenças foram pequenas.</strong> As 24 execuções ficaram entre 0,966 e 0,986 de F1, então, em vez de continuar ajustando, o ganho restante foi buscado com ensemble: as cinco melhores configurações foram combinadas pela média de suas probabilidades (soft voting).</li>
         </ul>
 
         <figure class="live">
@@ -85,13 +85,14 @@ og_description: Ensemble de EfficientNet-B2, avaliação agrupada por paciente, 
         <h2 id="results">Resultados internos</h2>
         <p>O limiar de decisão foi escolhido na validação e aplicado <strong>uma única vez</strong> ao teste interno (508 imagens):</p>
         <table>
-          <thead><tr><th>Modelo</th><th class="num">F1 (teste interno)</th></tr></thead>
+          <caption class="sr-only">F1 no teste interno: melhor modelo individual e ensemble</caption>
+          <thead><tr><th scope="col">Modelo</th><th scope="col" class="num">F1 (teste interno)</th></tr></thead>
           <tbody>
             <tr><td>Melhor modelo individual (aug B, CE simples)</td><td class="num">0,986</td></tr>
             <tr class="hl"><td>Ensemble top-5 com soft voting</td><td class="num">0,992</td></tr>
           </tbody>
         </table>
-        <div class="cm" role="table" aria-label="Matriz de confusão do ensemble no teste interno">
+        <div class="cm" role="img" aria-label="Matriz de confusão do ensemble no teste interno. Radiografias normais: 120 previstas como normais (verdadeiros negativos) e 2 como pneumonia (falsos positivos). Com pneumonia: 4 previstas como normais (falsos negativos) e 382 como pneumonia (verdadeiros positivos).">
           <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
           <div class="h">Normal</div><div class="ok"><b>120</b>verdadeiros neg.</div><div class="bad"><b>2</b>falsos pos.</div>
           <div class="h">Pneumonia</div><div class="bad"><b>4</b>falsos neg.</div><div class="ok"><b>382</b>verdadeiros pos.</div>

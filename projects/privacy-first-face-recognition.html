@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy-first face recognition — Juan Sebastián Paroli Costa</title>
+<title>Privacy-first face recognition with CKKS encryption — Juan Paroli</title>
 <meta name="description" content="Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/projects/privacy-first-face-recognition.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.">
 <meta property="og:url" content="https://jjuuansee.github.io/projects/privacy-first-face-recognition.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy-first face recognition — case study">
+<meta name="twitter:description" content="On-device face recognition with an encrypted gallery: SCRFD + ArcFace + CKKS homomorphic encryption.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,23 +48,38 @@
     if (l && l !== "en" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/projects/privacy-first-face-recognition.html#article", "headline": "Privacy-first face recognition", "description": "Case study: real-time, on-device face recognition that matches people against a CKKS-encrypted gallery without decrypting stored embeddings.", "url": "https://jjuuansee.github.io/projects/privacy-first-face-recognition.html", "mainEntityOfPage": "https://jjuuansee.github.io/projects/privacy-first-face-recognition.html", "inLanguage": "en", "image": "https://jjuuansee.github.io/assets/img/og.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Privacy-first face recognition", "item": "https://jjuuansee.github.io/projects/privacy-first-face-recognition.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, home"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, home"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Sections">
     <ul class="nav-links">
       <li><a href="../index.html#work">Work</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Sections">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Language: English"><span class="sr-only">Language: English, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
-          <li><a href="../projects/privacy-first-face-recognition.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="code">EN</span>English</a></li>
+          <li><a href="../projects/privacy-first-face-recognition.html" hreflang="en" lang="en" data-lang="en" aria-current="page"><span class="code">EN</span>English</a></li>
           <li><a href="../es/projects/privacy-first-face-recognition.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
           <li><a href="../fr/projects/privacy-first-face-recognition.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
           <li><a href="../pt/projects/privacy-first-face-recognition.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
@@ -121,14 +150,14 @@
           <li><strong>Quality gate</strong>: reject crops that are out of focus, too dark, too small or too rotated before they can produce a bad match. Enrollment uses stricter thresholds than live recognition, because at enrollment you can simply take another photo.</li>
           <li><strong>Embed</strong> with ArcFace (w600k_r50) into a unit-length 512-d vector, so cosine similarity is a dot product.</li>
         </ol>
-        <p>A YOLO11 person detector keeps the name attached to the <em>body</em>: once a face is recognized, the identity stays with that person when they turn around, and comes back without flickering to “unknown” when the face is visible again. One name can never be on two people at once.</p>
+        <p>A YOLO11 person detector keeps the name attached to the <em>body</em>: once a face is recognized, the name stays with that person while they turn away, and does not flicker to “unknown” when their face comes back into view. The same name is never shown on two people at once.</p>
 
         <h2 id="encrypted">Encrypted matching</h2>
         <p>The gallery stores each person's embedding encrypted with <strong>CKKS</strong> (TenSEAL on Microsoft SEAL) and each name encrypted with AES-256-GCM. A query works in three steps:</p>
         <ol>
-          <li>The client normalizes the live embedding and encrypts it with CKKS.</li>
+          <li>The client side normalizes the live embedding and encrypts it with CKKS.</li>
           <li>The gallery side, which only has the public context and ciphertexts, computes the <strong>encrypted dot product</strong> against every identity.</li>
-          <li>The client, the only party with the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
+          <li>The client side, the only one holding the secret key, decrypts the similarities, applies threshold and margin, and decrypts the winner's name.</li>
         </ol>
         <div class="callout"><p>Parameters: polynomial degree 8192, coefficient moduli [60, 40, 40, 60] and scale 2⁴⁰, which gives <strong>128-bit security</strong>. Measured against the same computation in plaintext, the error is about <strong>2·10⁻⁶</strong>, far below any decision threshold.</p></div>
 
@@ -137,7 +166,7 @@
         <ul>
           <li>The camera is read on its own thread at 30 fps; detection and embedding run asynchronously on another.</li>
           <li>Boxes follow every face and person on <strong>every</strong> frame with optical flow (~5–8 ms per frame), so the window stays at 30 fps while the detector delivers 2–3 results per second.</li>
-          <li>Each result arrives late, so it is propagated from the frame it analyzed to the current one before being drawn, so the box never jumps.</li>
+          <li>Each result arrives late, so it is carried forward from the frame it analyzed to the current frame before being drawn. The box never jumps.</li>
           <li>Decisions are made by a <strong>majority vote over the last N readings of each track</strong>, which absorbs single-frame mistakes.</li>
         </ul>
 
@@ -157,7 +186,8 @@
 
         <h2 id="results">Results</h2>
         <table>
-          <thead><tr><th>What</th><th class="num">Measured</th></tr></thead>
+          <caption class="sr-only">Measured results of the face-recognition system</caption>
+          <thead><tr><th scope="col">What</th><th scope="col" class="num">Measured</th></tr></thead>
           <tbody>
             <tr><td>Encrypted vs. plaintext cosine similarity</td><td class="num">≈ 2·10⁻⁶ error</td></tr>
             <tr><td>Security level of the CKKS parameters</td><td class="num">128-bit</td></tr>
@@ -170,7 +200,7 @@
         <h2 id="next">Limitations &amp; next steps</h2>
         <ul>
           <li><strong>Linear cost.</strong> ~20 ms per identity is fine for a whitelist of dozens of people, not thousands. Packing several identities into the slots of one CKKS ciphertext would cut that cost.</li>
-          <li><strong>One process.</strong> Client and gallery already talk only through serialized bytes, but still run in the same process. Splitting them over the network is the next step towards a real deployment.</li>
+          <li><strong>One process.</strong> The client and gallery sides already talk only through serialized bytes, but still run in the same process. Splitting them over the network is the next step towards a real deployment.</li>
           <li><strong>Enrollment photos</strong> are still stored in plaintext as the source for rebuilding the gallery.</li>
           <li><strong>Distant faces</strong> fall below the useful resolution. Higher-resolution crops for small faces would help on the robot.</li>
         </ul>

@@ -18,8 +18,18 @@
     });
   });
 
-  // Idioma: el menú se cierra al hacer clic afuera o con Escape, y la elección se recuerda
+  // Menú de secciones (celular y tablet) e idioma: se cierran al hacer clic afuera, al elegir o con Escape
+  const navMenu = document.querySelector("details.menu");
+  if (navMenu) {
+    document.addEventListener("click", (e) => { if (navMenu.open && !navMenu.contains(e.target)) navMenu.open = false; });
+    navMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { navMenu.open = false; }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navMenu.open) { navMenu.open = false; navMenu.querySelector("summary").focus(); }
+    });
+    navMenu.addEventListener("toggle", () => { if (navMenu.open && langMenu) langMenu.open = false; });
+  }
   const langMenu = document.querySelector("details.lang");
+  if (langMenu && navMenu) langMenu.addEventListener("toggle", () => { if (langMenu.open) navMenu.open = false; });
   if (langMenu) {
     document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
     document.addEventListener("keydown", (e) => {
@@ -64,9 +74,9 @@
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        links.forEach((a) => a.classList.remove("active"));
+        links.forEach((a) => { a.classList.remove("active"); a.removeAttribute("aria-current"); });
         const a = byId.get(e.target.id);
-        if (a) a.classList.add("active");
+        if (a) { a.classList.add("active"); a.setAttribute("aria-current", "location"); }
       });
     }, { rootMargin: "-20% 0px -70% 0px" });
     byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });

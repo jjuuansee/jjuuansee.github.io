@@ -1,0 +1,208 @@
+/* Capa visual: paleta, degradados, bordes y estados. Se carga después de style.css.
+   Solo color y terminación: el layout y el responsive viven en style.css.
+   Reglas de rendimiento: sin backdrop-filter, sin blur y sin animar box-shadow ni filter.
+   Los efectos de canvas (effects.js) leen --c1..--c6, --accent, --card, --text, --muted,
+   --faint, --line, --bg-2, --good y --warm en vivo, así que siguen esta paleta solos. */
+
+:root {
+  --bg: #f6f7fb;
+  --bg-2: #eceff7;
+  --card: #ffffff;
+  --text: #0f1222;
+  --muted: #535a70;
+  --faint: #6a7087;
+  --line: #e2e5f0;
+  --accent: #2350f0;
+  --accent-2: #5b7cff;
+  --accent-soft: #e2e9ff;
+  --c1: #2350f0; /* azul eléctrico */
+  --c2: #7a35ea; /* violeta */
+  --c3: #0b7a99; /* cian */
+  --c4: #d01f6d; /* magenta */
+  --c5: #c2410c; /* naranja */
+  --c6: #04805a; /* verde */
+  --good: #0f7a4c;
+  --warm: #c4471d;
+  --shadow: 0 1px 2px rgba(20, 24, 60, .05), 0 12px 32px -10px rgba(30, 40, 110, .14);
+  /* degradados de marca */
+  --grad: linear-gradient(100deg, var(--c1), var(--c2) 45%, var(--c4) 80%, var(--c5));
+  --grad-btn: linear-gradient(135deg, #2f54eb, #7c3aed);
+  /* intensidad de la aurora del fondo */
+  --aur-1: 16%;
+  --aur-2: 12%;
+  --aur-3: 10%;
+  --glow: 50%;
+}
+:root[data-theme="dark"] {
+  --bg: #080a14;
+  --bg-2: #0e1222;
+  --card: #0f1325;
+  --text: #eceffa;
+  --muted: #a4abc4;
+  --faint: #7f88a6;
+  --line: #1f2640;
+  --accent: #6f95ff;
+  --accent-2: #9db6ff;
+  --accent-soft: #18245a;
+  --c1: #5f8dff;
+  --c2: #b08cff;
+  --c3: #2fd4f0;
+  --c4: #ff6bb0;
+  --c5: #ffc233;
+  --c6: #3ddc9b;
+  --good: #4fdc9c;
+  --warm: #ff9466;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 36px -12px rgba(0, 0, 0, .55);
+  --aur-1: 20%;
+  --aur-2: 14%;
+  --aur-3: 13%;
+  --glow: 38%;
+}
+
+/* ---------- base ---------- */
+/* Aurora estática arriba de la página. Va en body (no en html): la constelación es un canvas
+   fijo con z-index -1 y necesita que el fondo lo pinte body. Abajo queda --bg liso, así el
+   degradado de Contacto y el pie empalman sin costura. */
+body {
+  background:
+    radial-gradient(900px 560px at 6% -160px, color-mix(in srgb, var(--c1) var(--aur-1), transparent), transparent 70%),
+    radial-gradient(780px 500px at 96% -80px, color-mix(in srgb, var(--c4) var(--aur-2), transparent), transparent 70%),
+    radial-gradient(720px 440px at 52% 300px, color-mix(in srgb, var(--c2) var(--aur-3), transparent), transparent 72%),
+    var(--bg);
+}
+html { scrollbar-color: color-mix(in srgb, var(--c2) 40%, var(--line)) transparent; }
+::selection { background: color-mix(in srgb, var(--c2) 28%, transparent); }
+:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.skip:focus { color: var(--accent); border: 1px solid var(--line); border-radius: 10px; }
+
+/* ---------- barra ---------- */
+/* transparente sobre la aurora; toma color al empezar a bajar (main.js pone .scrolled) */
+.nav { transition: border-color .2s, background-color .2s; }
+.nav:not(.scrolled) { background: transparent; }
+.brand .dot { background: var(--grad-btn); color: #fff; box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--c2) 70%, transparent); }
+.nav-links a:hover { color: var(--accent); }
+.lang summary:hover, .lang[open] summary,
+.icon-btn:hover { border-color: color-mix(in srgb, var(--c2) 45%, var(--line)); }
+.icon-btn:hover { color: var(--accent); }
+.menu-list a:hover, .lang-menu a:hover { background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
+.menu-list, .lang-menu { border-color: color-mix(in srgb, var(--c2) 18%, var(--line)); }
+
+/* ---------- portada ---------- */
+.eyebrow { color: var(--c1); }
+.hero h1 .soft { background-image: var(--grad); }
+.portrait {
+  border: 4px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(135deg, var(--c1), var(--c2) 50%, var(--c4)) border-box;
+  box-shadow: 0 24px 50px -22px color-mix(in srgb, var(--c2) 70%, transparent);
+}
+.btn { transition: transform .15s, border-color .15s, background-color .15s; }
+.btn:hover { border-color: color-mix(in srgb, var(--c2) 50%, var(--line)); background-color: color-mix(in srgb, var(--c2) 6%, var(--card)); }
+.btn.primary, .btn.primary:hover {
+  background: var(--grad-btn); border-color: transparent; color: #fff;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--c2) 85%, transparent);
+}
+.stats { border-color: color-mix(in srgb, var(--c2) 14%, var(--line)); background: color-mix(in srgb, var(--c2) 14%, var(--line)); box-shadow: var(--shadow); }
+.stat { background: color-mix(in srgb, var(--k) 5%, var(--card)); box-shadow: inset 0 3px 0 var(--k); }
+
+/* ---------- títulos de sección ---------- */
+.sec-head { border-image: linear-gradient(90deg, var(--k, var(--accent)), color-mix(in srgb, var(--k, var(--accent)) 25%, var(--line)) 35%, var(--line) 70%) 1; }
+.sec-head .num {
+  padding: 3px 8px; border-radius: 999px; line-height: 1.3;
+  background: color-mix(in srgb, var(--k, var(--accent)) 13%, transparent);
+  color: color-mix(in srgb, var(--k, var(--accent)) 80%, var(--text));
+}
+.sec-head h2::after { width: 52px; height: 4px; background: linear-gradient(90deg, var(--k, var(--accent)), transparent); }
+
+/* ---------- tarjetas con borde degradado ---------- */
+/* el color de cada tarjeta viene de --k (lo pone style.css por posición) */
+.project, .project:hover {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(155deg, var(--k), color-mix(in srgb, var(--k) 30%, var(--line)) 35%, var(--line) 75%) border-box;
+  box-shadow: var(--shadow), 0 34px 60px -40px color-mix(in srgb, var(--k) var(--glow), transparent);
+}
+.project:hover {
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(155deg, var(--k), color-mix(in srgb, var(--k) 55%, var(--line)) 45%, color-mix(in srgb, var(--k) 25%, var(--line))) border-box;
+}
+/* fondo de las miniaturas = BG de tools/make_figures.py; el filo las separa de la tarjeta en tema oscuro */
+.visual { background: #0b1020; outline: 1px solid color-mix(in srgb, var(--k, var(--accent)) 28%, transparent); outline-offset: -1px; }
+.visual:focus-visible { outline: 2px solid var(--c2); outline-offset: 3px; }
+.meta-line .n { color: var(--k, var(--accent)); }
+.project h3 a:hover { color: var(--k); text-decoration: none; }
+.project .metric { background: color-mix(in srgb, var(--k) 6%, var(--card)); border-color: color-mix(in srgb, var(--k) 22%, var(--line)); }
+.project .metric b { color: var(--k); }
+.tags li {
+  background: color-mix(in srgb, var(--k, var(--accent)) 11%, var(--card));
+  color: color-mix(in srgb, var(--k, var(--accent)) 76%, var(--text));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k, var(--accent)) 24%, transparent);
+}
+.links .read { color: var(--k, var(--accent)); }
+
+/* ---------- experiencia ---------- */
+.timeline li:nth-child(4n+1) { --k: var(--c2); }
+.timeline li:nth-child(4n+2) { --k: var(--c1); }
+.timeline li:nth-child(4n+3) { --k: var(--c3); }
+.timeline li:nth-child(4n+4) { --k: var(--c4); }
+.timeline .org { color: var(--k); }
+.badge { color: color-mix(in srgb, var(--good) 75%, var(--text)); }
+.timeline li { border-bottom-color: color-mix(in srgb, var(--c2) 10%, var(--line)); }
+
+/* ---------- habilidades ---------- */
+.skill {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(165deg, var(--k), color-mix(in srgb, var(--k) 28%, var(--line)) 32%, var(--line) 70%) border-box;
+  box-shadow: 0 24px 44px -36px color-mix(in srgb, var(--k) var(--glow), transparent);
+}
+.skill li { background: color-mix(in srgb, var(--k) 11%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 18%, transparent); }
+
+/* ---------- sobre mí y contacto ---------- */
+.facts {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(160deg, var(--c4), color-mix(in srgb, var(--c4) 25%, var(--line)) 35%, var(--line) 75%) border-box;
+  box-shadow: var(--shadow);
+}
+.contact h2 {
+  width: fit-content; margin-inline: auto;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+footer { border-top: 1px solid; border-image: linear-gradient(90deg, transparent, var(--c1) 20%, var(--c2) 50%, var(--c4) 80%, transparent) 1; }
+
+/* ---------- casos de estudio ---------- */
+.back:hover { color: var(--accent); text-decoration: none; }
+.meta-grid { border-color: color-mix(in srgb, var(--c2) 14%, var(--line)); background: color-mix(in srgb, var(--c2) 14%, var(--line)); }
+.meta-grid dt { color: color-mix(in srgb, var(--c2) 55%, var(--faint)); }
+.glance .metric { background: color-mix(in srgb, var(--k) 6%, var(--card)); border-color: color-mix(in srgb, var(--k) 24%, var(--line)); box-shadow: inset 0 3px 0 var(--k); }
+.toc a.active { color: var(--c2); border-left-color: var(--c2); }
+.prose a { text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.prose a:hover { text-decoration-color: var(--accent); }
+.prose code { background: color-mix(in srgb, var(--c2) 10%, var(--bg-2)); color: color-mix(in srgb, var(--c2) 45%, var(--text)); }
+.callout {
+  background: color-mix(in srgb, var(--c2) 6%, var(--card));
+  border-color: color-mix(in srgb, var(--c2) 20%, var(--line)); border-left-color: var(--c2);
+}
+th { color: color-mix(in srgb, var(--c2) 50%, var(--faint)); }
+tr.hl td { background: color-mix(in srgb, var(--c1) 12%, var(--card)); }
+tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--c1); }
+.next a:hover { border-color: color-mix(in srgb, var(--c2) 50%, var(--line)); background: color-mix(in srgb, var(--c2) 5%, var(--card)); }
+.next small { color: var(--c2); }
+
+/* ---------- efectos ---------- */
+.fx-ctl button:hover { border-color: color-mix(in srgb, var(--c2) 50%, var(--line)); }
+.fx-ctl button[aria-pressed="true"] { background: var(--grad-btn); border-color: transparent; color: #fff; }
+.live .stage { border-color: color-mix(in srgb, var(--c2) 16%, var(--line)); }
+.notfound .code { color: var(--c2); }
+/* terminal: el color de cada tipo de línea, un poco hacia --text para pasar AA sobre --bg-2 */
+.term b { color: color-mix(in srgb, var(--c2) 85%, var(--text)); }
+.term .bar { color: color-mix(in srgb, var(--c3) 85%, var(--text)); }
+.term .ok { color: color-mix(in srgb, var(--c6) 85%, var(--text)); }
+.term .wr { color: color-mix(in srgb, var(--c5) 85%, var(--text)); }
+
+@media print {
+  body { background: #fff; }
+  .contact h2 { color: #000; -webkit-text-fill-color: #000; background: none; }
+}

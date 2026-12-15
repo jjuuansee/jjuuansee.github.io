@@ -1,6 +1,6 @@
 <!--
-title: Chest X-ray pneumonia detection — Juan Sebastián Paroli Costa
-description: Case study: pediatric chest X-ray classification with a patient-grouped split, an EfficientNet-B2 soft-voting ensemble, Grad-CAM, and a post-mortem on why an in-distribution F1 of 0.992 became 0.869 on the external test.
+title: Chest X-ray pneumonia detection with deep learning — Juan Paroli
+description: Case study: pediatric chest X-ray pneumonia classifier with a patient-grouped split, EfficientNet-B2 ensemble and Grad-CAM. F1 0.992 internal, 0.869 external.
 og_title: Chest X-ray pneumonia detection — case study
 og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, and an honest look at distribution shift.
 -->
@@ -74,7 +74,7 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
         <ul>
           <li><strong>Moderate augmentation wins.</strong> B and C led on average; the aggressive recipe D erased diagnostic signal and the minimal one under-regularized.</li>
           <li><strong>The imbalance tricks did not help.</strong> The best single model used plain cross-entropy with no sampler. Focal loss was the worst on average, and the sampler raised the floor but not the ceiling.</li>
-          <li><strong>The architecture was not the bottleneck.</strong> All 24 runs landed between 0.966 and 0.986 F1, so the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
+          <li><strong>The differences were small.</strong> All 24 runs landed between 0.966 and 0.986 F1, so instead of tuning further, the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
         </ul>
 
         <figure class="live">
@@ -85,13 +85,14 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
         <h2 id="results">Internal results</h2>
         <p>The decision threshold was chosen on validation and applied <strong>once</strong> to the internal test set (508 images):</p>
         <table>
-          <thead><tr><th>Model</th><th class="num">F1 (internal test)</th></tr></thead>
+          <caption class="sr-only">F1 on the internal test set: best single model and ensemble</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col" class="num">F1 (internal test)</th></tr></thead>
           <tbody>
             <tr><td>Best single model (aug B, plain CE)</td><td class="num">0.986</td></tr>
             <tr class="hl"><td>Top-5 soft-voting ensemble</td><td class="num">0.992</td></tr>
           </tbody>
         </table>
-        <div class="cm" role="table" aria-label="Confusion matrix of the ensemble on the internal test set">
+        <div class="cm" role="img" aria-label="Confusion matrix of the ensemble on the internal test set. Normal X-rays: 120 predicted normal (true negatives) and 2 predicted pneumonia (false positives). Pneumonia X-rays: 4 predicted normal (false negatives) and 382 predicted pneumonia (true positives).">
           <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
           <div class="h">Normal</div><div class="ok"><b>120</b>true neg.</div><div class="bad"><b>2</b>false pos.</div>
           <div class="h">Pneumonia</div><div class="bad"><b>4</b>false neg.</div><div class="ok"><b>382</b>true pos.</div>
@@ -103,7 +104,7 @@ og_description: EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, 
           <img src="{{a}}assets/img/xray-gradcam.webp" alt="Four panels: a normal chest X-ray and its Grad-CAM heatmap, then a pneumonia X-ray and its Grad-CAM heatmap concentrated on the lung field." width="974" height="234" loading="lazy">
           <figcaption>Grad-CAM examples: a normal case (left pair) and a pneumonia case (right pair). Brighter regions contributed more to the prediction.</figcaption>
         </figure>
-        <p>Grad-CAM was used to check that predictions come from the lungs rather than from text markers or borders. Error analysis showed that <strong>three of the four missed pneumonias were viral</strong>, which tends to look more diffuse than bacterial pneumonia.</p>
+        <p>Grad-CAM was used to check that predictions come from the lungs rather than from text markers or borders. Error analysis showed that <strong>three of the four missed pneumonias were viral</strong>, a type that tends to look more diffuse on X-rays than bacterial pneumonia.</p>
 
         <h2 id="shift">The external test: 0.992 became 0.869</h2>
         <p>The competition scored a separate, official test set of 624 images. There, the production ensemble (the same recipe retrained on ~95% of the labeled data) scored <strong>F1 = 0.869</strong>. Working backwards from the submission:</p>

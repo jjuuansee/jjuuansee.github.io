@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chest X-ray pneumonia detection — Juan Sebastián Paroli Costa</title>
-<meta name="description" content="Case study: pediatric chest X-ray classification with a patient-grouped split, an EfficientNet-B2 soft-voting ensemble, Grad-CAM, and a post-mortem on why an in-distribution F1 of 0.992 became 0.869 on the external test.">
+<title>Chest X-ray pneumonia detection with deep learning — Juan Paroli</title>
+<meta name="description" content="Case study: pediatric chest X-ray pneumonia classifier with a patient-grouped split, EfficientNet-B2 ensemble and Grad-CAM. F1 0.992 internal, 0.869 external.">
 <meta name="author" content="Juan Sebastián Paroli Costa">
 <link rel="canonical" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
 <link rel="alternate" hreflang="en" href="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
@@ -18,11 +18,25 @@
 <meta property="og:description" content="EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, and an honest look at distribution shift.">
 <meta property="og:url" content="https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html">
 <meta property="og:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta property="og:site_name" content="Juan Paroli">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chest X-ray pneumonia detection — case study">
+<meta name="twitter:description" content="EfficientNet-B2 ensemble, patient-grouped evaluation, Grad-CAM, and an honest look at distribution shift.">
+<meta name="twitter:image" content="https://jjuuansee.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Juan Sebastián Paroli, Data Analyst · ML: portfolio card with his photo and his three machine-learning projects">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
 <script>
   (function () {
     var d = document.documentElement, t = null, l = null;
@@ -34,23 +48,38 @@
     if (l && l !== "en" && alt[l]) location.replace(alt[l] + location.hash);
   })();
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://jjuuansee.github.io/#website", "url": "https://jjuuansee.github.io/", "name": "Juan Paroli", "alternateName": "Juan Sebastián Paroli Costa", "inLanguage": ["en", "es", "fr", "pt-BR"], "publisher": {"@id": "https://jjuuansee.github.io/#person"}}, {"@type": "Article", "@id": "https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html#article", "headline": "Chest X-ray pneumonia detection", "description": "Case study: pediatric chest X-ray pneumonia classifier with a patient-grouped split, EfficientNet-B2 ensemble and Grad-CAM. F1 0.992 internal, 0.869 external.", "url": "https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html", "mainEntityOfPage": "https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html", "inLanguage": "en", "image": "https://jjuuansee.github.io/assets/img/og.png", "author": {"@type": "Person", "@id": "https://jjuuansee.github.io/#person", "name": "Juan Sebastián Paroli Costa", "url": "https://jjuuansee.github.io/"}, "isPartOf": {"@id": "https://jjuuansee.github.io/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Juan Paroli", "item": "https://jjuuansee.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Chest X-ray pneumonia detection", "item": "https://jjuuansee.github.io/projects/chest-xray-pneumonia-detection.html"}]}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../index.html" aria-label="Juan Paroli, home"><span class="dot">JP</span> Juan Paroli</a>
+    <a class="brand" href="../index.html" aria-label="Juan Paroli, home"><span class="dot" aria-hidden="true">JP</span><span class="name">Juan Paroli</span></a>
+    <nav class="nav-main" aria-label="Sections">
     <ul class="nav-links">
       <li><a href="../index.html#work">Work</a></li>
       <li><a href="../index.html#experience">Experience</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
     </ul>
+    </nav>
     <div class="nav-tools">
+      <details class="menu">
+        <summary class="icon-btn" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6 6 18"/></svg></summary>
+        <nav aria-label="Sections">
+        <ul class="menu-list">
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+        </nav>
+      </details>
       <details class="lang">
-        <summary title="Language" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <summary title="Language: English"><span class="sr-only">Language: English, </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <ul class="lang-menu">
-          <li><a href="../projects/chest-xray-pneumonia-detection.html" hreflang="en" lang="en" data-lang="en" aria-current="true"><span class="code">EN</span>English</a></li>
+          <li><a href="../projects/chest-xray-pneumonia-detection.html" hreflang="en" lang="en" data-lang="en" aria-current="page"><span class="code">EN</span>English</a></li>
           <li><a href="../es/projects/chest-xray-pneumonia-detection.html" hreflang="es" lang="es" data-lang="es"><span class="code">ES</span>Español</a></li>
           <li><a href="../fr/projects/chest-xray-pneumonia-detection.html" hreflang="fr" lang="fr" data-lang="fr"><span class="code">FR</span>Français</a></li>
           <li><a href="../pt/projects/chest-xray-pneumonia-detection.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt"><span class="code">PT</span>Português</a></li>
@@ -134,7 +163,7 @@
         <ul>
           <li><strong>Moderate augmentation wins.</strong> B and C led on average; the aggressive recipe D erased diagnostic signal and the minimal one under-regularized.</li>
           <li><strong>The imbalance tricks did not help.</strong> The best single model used plain cross-entropy with no sampler. Focal loss was the worst on average, and the sampler raised the floor but not the ceiling.</li>
-          <li><strong>The architecture was not the bottleneck.</strong> All 24 runs landed between 0.966 and 0.986 F1, so the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
+          <li><strong>The differences were small.</strong> All 24 runs landed between 0.966 and 0.986 F1, so instead of tuning further, the remaining gain was sought by ensembling: the five best configurations were combined by averaging their probabilities (soft voting).</li>
         </ul>
 
         <figure class="live">
@@ -145,13 +174,14 @@
         <h2 id="results">Internal results</h2>
         <p>The decision threshold was chosen on validation and applied <strong>once</strong> to the internal test set (508 images):</p>
         <table>
-          <thead><tr><th>Model</th><th class="num">F1 (internal test)</th></tr></thead>
+          <caption class="sr-only">F1 on the internal test set: best single model and ensemble</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col" class="num">F1 (internal test)</th></tr></thead>
           <tbody>
             <tr><td>Best single model (aug B, plain CE)</td><td class="num">0.986</td></tr>
             <tr class="hl"><td>Top-5 soft-voting ensemble</td><td class="num">0.992</td></tr>
           </tbody>
         </table>
-        <div class="cm" role="table" aria-label="Confusion matrix of the ensemble on the internal test set">
+        <div class="cm" role="img" aria-label="Confusion matrix of the ensemble on the internal test set. Normal X-rays: 120 predicted normal (true negatives) and 2 predicted pneumonia (false positives). Pneumonia X-rays: 4 predicted normal (false negatives) and 382 predicted pneumonia (true positives).">
           <div class="h"></div><div class="h">Pred. normal</div><div class="h">Pred. pneumonia</div>
           <div class="h">Normal</div><div class="ok"><b>120</b>true neg.</div><div class="bad"><b>2</b>false pos.</div>
           <div class="h">Pneumonia</div><div class="bad"><b>4</b>false neg.</div><div class="ok"><b>382</b>true pos.</div>
@@ -163,7 +193,7 @@
           <img src="../assets/img/xray-gradcam.webp" alt="Four panels: a normal chest X-ray and its Grad-CAM heatmap, then a pneumonia X-ray and its Grad-CAM heatmap concentrated on the lung field." width="974" height="234" loading="lazy">
           <figcaption>Grad-CAM examples: a normal case (left pair) and a pneumonia case (right pair). Brighter regions contributed more to the prediction.</figcaption>
         </figure>
-        <p>Grad-CAM was used to check that predictions come from the lungs rather than from text markers or borders. Error analysis showed that <strong>three of the four missed pneumonias were viral</strong>, which tends to look more diffuse than bacterial pneumonia.</p>
+        <p>Grad-CAM was used to check that predictions come from the lungs rather than from text markers or borders. Error analysis showed that <strong>three of the four missed pneumonias were viral</strong>, a type that tends to look more diffuse on X-rays than bacterial pneumonia.</p>
 
         <h2 id="shift">The external test: 0.992 became 0.869</h2>
         <p>The competition scored a separate, official test set of 624 images. There, the production ensemble (the same recipe retrained on ~95% of the labeled data) scored <strong>F1 = 0.869</strong>. Working backwards from the submission:</p>

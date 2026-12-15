@@ -1,6 +1,6 @@
 <!--
-title: Détection d'anomalies vibratoires sur éoliennes — Juan Sebastián Paroli Costa
-description: Étude de cas : un détecteur d'alerte précoce non supervisé et en ligne de la dégradation mécanique sur un parc de 28 éoliennes, évalué sur des éoliennes mises de côté.
+title: Détection d'anomalies vibratoires sur éoliennes — Juan Paroli
+description: Étude de cas : alerte précoce non supervisée et en ligne de la dégradation mécanique d'un parc de 28 éoliennes, évaluée sur des éoliennes mises de côté.
 og_title: Détection d'anomalies vibratoires sur éoliennes — étude de cas
 og_description: Alerte précoce sans étiquettes sur les capteurs de vibration existants : références par régime, z-scores lissés par EWMA, persistance et consensus multi-capteurs.
 -->
@@ -10,7 +10,7 @@ og_description: Alerte précoce sans étiquettes sur les capteurs de vibration e
       <a class="back" href="{{h}}index.html#work">← Tous les projets</a>
       <p class="eyebrow">Projet 02 · Séries temporelles · Apprentissage non supervisé</p>
       <h1>Détection d'anomalies vibratoires sur éoliennes</h1>
-      <p class="lede">Une couche d'alerte précoce de la dégradation mécanique qui fonctionne sur les capteurs de vibration dont un parc éolien <b>dispose déjà</b>. Pas de nouveau matériel, pas d'étiquettes de panne, et le système d'alarme existant n'est pas modifié : elle se place en amont.</p>
+      <p class="lede">Une couche d'alerte précoce de la dégradation mécanique qui fonctionne sur les capteurs de vibration dont un parc éolien <b>dispose déjà</b>. Pas de nouveau matériel, pas d'étiquettes de panne, aucune modification du système d'alarme existant : elle fonctionne à côté et cherche à prévenir plus tôt.</p>
       <dl class="meta-grid">
         <div><dt>Contexte</dt><dd>Défi industriel à l'UCU avec une entreprise de supervision éolienne</dd></div>
         <div><dt>Rôle</dt><dd>Co-développeur (équipe de 2)</dd></div>
@@ -50,19 +50,19 @@ og_description: Alerte précoce sans étiquettes sur les capteurs de vibration e
       <article class="prose">
         <h2 id="problem">Le problème</h2>
         <p>Le système de surveillance d'état (CMS) du parc déclenche des alarmes quand quelque chose va déjà mal. L'objectif était de repérer la <strong>dérive avant l'alarme</strong>, assez tôt pour planifier la maintenance, avec les seuls capteurs déjà installés.</p>
-        <p>Deux choses rendent le problème difficile. D'abord, les pannes étiquetées sont rares : un modèle supervisé n'a presque rien pour apprendre. Ensuite, la vibration dépend fortement du vent : un arbre parfaitement sain se déplace de <strong>près de 5 écarts-types</strong> entre les régimes de 3–5 m/s et de 11–13 m/s. Un seuil naïf se déclencherait sur le vent seul.</p>
+        <p>Deux choses rendent le problème difficile. D'abord, les pannes étiquetées sont rares : un modèle supervisé n'a presque rien pour apprendre. Ensuite, la vibration dépend fortement du vent : sur un arbre parfaitement sain, elle varie de <strong>près de 5 écarts-types</strong> entre les régimes de 3–5 m/s et de 11–13 m/s. Un seuil naïf se déclencherait sur le vent seul.</p>
 
         <h2 id="data">Données</h2>
         <ul>
-          <li>Récupérées depuis l'API de supervision de l'opérateur avec un client capable de reprendre qui respecte le quota de requêtes : 28 éoliennes, un point toutes les ~113 s, environ 13 Go de séries temporelles.</li>
+          <li>Récupérées depuis l'API de supervision de l'opérateur avec un client qui reprend là où il s'est arrêté et respecte le quota de requêtes : 28 éoliennes, un point toutes les ~113 s, environ 13 Go de séries temporelles.</li>
           <li>Nettoyées (fuseaux horaires en UTC, doublons, valeurs physiquement impossibles, sommes de contrôle), puis stockées en Parquet.</li>
           <li><strong>83 canaux de vibration</strong> sélectionnés, plus 3 signaux d'exploitation comme la vitesse du vent et la puissance active.</li>
-          <li>Le journal d'alarmes du CMS n'a servi qu'à choisir les signaux à surveiller et à <strong>évaluer</strong>, jamais à entraîner.</li>
+          <li>Dans le détecteur final, le journal d'alarmes du CMS ne sert qu'à choisir les signaux à surveiller et à <strong>évaluer</strong>, jamais à entraîner.</li>
         </ul>
         <div class="callout"><p>Les données sont confidentielles : cette page ne montre aucune mesure réelle. Le graphique de la page d'accueil est une illustration avec des données synthétiques.</p></div>
 
         <h2 id="iterations">Des premiers modèles à la conception finale</h2>
-        <p>Les premières itérations ont testé <strong>Isolation Forest</strong> et des classifieurs supervisés (Random Forest et gradient boosting) sur le journal d'alarmes, comparés en précision, rappel et ROC-AUC. Une expérience contrôlée par plages de vent a ensuite montré quelle part de l'« anomalie » apparente venait simplement du régime de vent. Ce résultat a motivé le passage à un détecteur <strong>en ligne, par régime et sans étiquettes</strong>, utilisable sur chaque éolienne dès le premier jour.</p>
+        <p>Les premières itérations ont testé <strong>Isolation Forest</strong> et des classifieurs supervisés (Random Forest et gradient boosting) entraînés sur le journal d'alarmes, comparés en précision, rappel et ROC-AUC. Une expérience contrôlée par plages de vent a ensuite montré quelle part de l'« anomalie » apparente venait simplement du régime de vent. Ce résultat a motivé le passage à un détecteur <strong>en ligne, par régime et sans étiquettes</strong>, qui n'a besoin d'aucun historique de pannes et peut tourner sur chaque éolienne.</p>
 
         <h2 id="approach">Comment fonctionne le détecteur</h2>
         <p>Chaque canal de vibration est traité indépendamment, dans l'ordre chronologique :</p>
@@ -71,7 +71,7 @@ og_description: Alerte précoce sans étiquettes sur les capteurs de vibration e
           <li><strong>La normalité, par cellule.</strong> Une moyenne et un écart-type cumulés (algorithme de Welford) pour chaque couple (canal, plage de vent).</li>
           <li><strong>Score.</strong> Un z-score calculé par rapport à l'état <em>avant</em> l'ajout du point (sinon le point réduit son propre score), lissé par une EWMA de span 30 (≈ 1 heure).</li>
           <li><strong>Persistance.</strong> Une alerte par canal s'ouvre quand z &gt; 5 pour 15 des 30 derniers points et se ferme quand z &lt; 2,5 pendant 6 heures. Tant qu'une alerte est ouverte, la référence du canal est <strong>gelée</strong> ; sinon la dégradation serait absorbée comme nouvelle normalité et l'alerte s'annulerait d'elle-même.</li>
-          <li><strong>Consensus par zone.</strong> Les alertes par canal sont regroupées par emplacement physique (arbre rapide du multiplicateur, côté entraînement de la génératrice, roulement principal…). Une zone ne s'ouvre que si au moins max(3, 30 % de ses canaux actifs) concordent. Une vraie usure mécanique se voit sur plusieurs capteurs au même endroit ; un capteur isolé qui dérive, non.</li>
+          <li><strong>Consensus par zone.</strong> Les alertes par canal sont regroupées par emplacement physique (arbre rapide du multiplicateur, côté entraînement de la génératrice, roulement principal…). Une zone ne s'ouvre que si au moins max(3, 30 % de ses canaux actifs) concordent. Une vraie usure mécanique se voit en général sur plusieurs capteurs au même endroit ; un capteur isolé qui dérive ne doit pas déclencher d'avis.</li>
           <li><strong>Consolidation.</strong> Les trous de moins de 12 h sont fusionnés, les alertes de moins de 2 h sont écartées, et les zones se résument en un seul avis par éolienne, celui que voit l'opérateur.</li>
         </ol>
         <div class="callout"><p><strong>La référence est initialisée sur une fenêtre vérifiée saine.</strong> Si le détecteur apprenait sa normalité dans la fenêtre même où il détecte, il considérerait comme normale une machine qui se dégrade, car les mois qui précèdent une alarme en sont surtout la montée. La référence de chaque éolienne est apprise sur une fenêtre éloignée de toute alarme (180 jours de marge avant, 30 après), avec ses canaux actifs.</p></div>
@@ -86,7 +86,8 @@ og_description: Alerte précoce sans étiquettes sur les capteurs de vibration e
 
         <h2 id="results">Résultats</h2>
         <table>
-          <thead><tr><th></th><th class="num">Mises de côté (12 éoliennes)</th><th class="num">Parc complet (28)</th></tr></thead>
+          <caption class="sr-only">Résultats du détecteur sur les 12 éoliennes mises de côté et sur le parc complet de 28</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Indicateur</span></th><th scope="col" class="num">Mises de côté (12 éoliennes)</th><th scope="col" class="num">Parc complet (28)</th></tr></thead>
           <tbody>
             <tr><td>Éoliennes-années observées</td><td class="num">15,2</td><td class="num">33,8</td></tr>
             <tr><td>Alarmes CMS évaluables</td><td class="num">19</td><td class="num">49</td></tr>
