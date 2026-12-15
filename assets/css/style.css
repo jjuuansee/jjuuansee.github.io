@@ -261,10 +261,12 @@ tr.hl td { background: var(--accent-soft); font-weight: 600; }
 .hero > .wrap, .contact > .wrap, .notfound > .wrap { position: relative; z-index: 1; }
 .fx-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .fx-bg canvas, .live .stage canvas, .visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero .fx-bg {
-  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 80% 38%, #000 15%, transparent 72%);
-  mask-image: radial-gradient(ellipse 62% 78% at 80% 38%, #000 15%, transparent 72%);
-}
+/* constelación detrás de toda la portada: fija a la pantalla y por debajo del contenido;
+   las tarjetas la tapan, y en Contacto se desvanece para dejar el juego de la vida */
+.fx-page { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.fx-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.contact { background: linear-gradient(to bottom, transparent, var(--bg) 160px); }
+footer { position: relative; background: var(--bg); }
 .contact .fx-bg, .notfound .fx-bg {
   -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 55%, #000 25%, transparent 80%);
   mask-image: radial-gradient(ellipse 75% 85% at 50% 55%, #000 25%, transparent 80%);
@@ -272,11 +274,9 @@ tr.hl td { background: var(--accent-soft); font-weight: 600; }
 .visual { position: relative; }
 .glyph { color: var(--accent); opacity: .7; }
 .stat b, .metric b { font-variant-numeric: tabular-nums; }
-.live-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
 .live { margin: 0; }
 .prose .live { margin: 28px 0; }
 .live .stage { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; touch-action: pan-y; }
-.live .stage[data-fx="network"], .live .stage[data-fx="descent"] { cursor: pointer; }
 .live .stage[data-fx="convolution"] { aspect-ratio: 2 / 1; }
 .live .stage[data-fx="terminal"] { aspect-ratio: auto; height: 270px; }
 html:not(.js) .live { display: none; }
@@ -315,7 +315,6 @@ html:not(.js) .live { display: none; }
   .skills { grid-template-columns: repeat(2, 1fr); }
   .toc { display: none; }
   .meta-grid, .glance, .stats { grid-template-columns: repeat(2, 1fr); }
-  .live-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -333,11 +332,10 @@ html:not(.js) .live { display: none; }
   .project { padding: 16px; }
   .term { font-size: 12px; padding: 12px; }
   .live .stage[data-fx="terminal"] { height: 330px; }
-  .live .stage[data-fx="network"], .live .stage[data-fx="descent"] { aspect-ratio: 4 / 3; }
   .next { grid-template-columns: 1fr; }
   .next a:last-child { text-align: left; }
 }
 @media print {
-  .nav, .toc, .cta, .next, .fx-bg, .live { display: none !important; }
+  .nav, .toc, .cta, .next, .fx-bg, .fx-page, .live { display: none !important; }
   .reveal { opacity: 1; transform: none; }
 }

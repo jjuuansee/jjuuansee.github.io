@@ -16,7 +16,6 @@
 
   const STR = {
     en: {
-      layers: ["input", "hidden", "hidden", "output"], opt: ["gradient descent", "momentum", "Adam"], min: "minimum",
       kernels: ["Edges", "Sobel", "Blur"], conv: ["input", "3×3 filter", "output"],
       term: ["24 configurations · patient-grouped split", "training", "best single model (aug B, plain CE): F1 0.986",
         "averaging probabilities", "F1 on the internal test: 0.992", "F1 on the external test: 0.869  (prior shift)"],
@@ -26,7 +25,6 @@
         "location consensus", "in alert", " ≥ max(3, 30%) → notice"],
     },
     es: {
-      layers: ["entrada", "oculta", "oculta", "salida"], opt: ["descenso por gradiente", "momentum", "Adam"], min: "mínimo",
       kernels: ["Bordes", "Sobel", "Desenfoque"], conv: ["entrada", "filtro 3×3", "salida"],
       term: ["24 configuraciones · división agrupada por paciente", "entrenando", "mejor modelo individual (aug B, CE plana): F1 0,986",
         "promediando probabilidades", "F1 en el test interno: 0,992", "F1 en el test externo: 0,869  (cambio de prior)"],
@@ -36,7 +34,6 @@
         "consenso por zona", "en alerta", " ≥ máx(3, 30%) → aviso"],
     },
     fr: {
-      layers: ["entrée", "cachée", "cachée", "sortie"], opt: ["descente de gradient", "momentum", "Adam"], min: "minimum",
       kernels: ["Contours", "Sobel", "Flou"], conv: ["entrée", "filtre 3×3", "sortie"],
       term: ["24 configurations · découpage groupé par patient", "entraînement", `meilleur modèle seul (aug B, CE simple)${NB}: F1 0,986`,
         "moyenne des probabilités", `F1 sur le test interne${NB}: 0,992`, `F1 sur le test externe${NB}: 0,869  (décalage de prior)`],
@@ -46,7 +43,6 @@
         "consensus par zone", "en alerte", ` ≥ max(3, 30${NB}%) → avis`],
     },
     pt: {
-      layers: ["entrada", "oculta", "oculta", "saída"], opt: ["gradiente descendente", "momentum", "Adam"], min: "mínimo",
       kernels: ["Bordas", "Sobel", "Desfoque"], conv: ["entrada", "filtro 3×3", "saída"],
       term: ["24 configurações · divisão agrupada por paciente", "treinando", "melhor modelo individual (aug B, CE simples): F1 0,986",
         "calculando a média das probabilidades", "F1 no teste interno: 0,992", "F1 no teste externo: 0,869  (mudança de prior)"],
@@ -103,57 +99,57 @@
     }, { passive: true });
     area.addEventListener("pointerleave", () => { s.m.in = false; });
   };
-  const tag = (x, text, X, Y, color) => {
-    x.font = `12px ${MONO}`;
-    const w = x.measureText(text).width + 14;
-    x.fillStyle = col("card", 0.88);
-    x.beginPath(); x.roundRect(X, Y, w, 22, 6); x.fill();
-    x.fillStyle = color; x.textAlign = "left"; x.textBaseline = "middle";
-    x.fillText(text, X + 7, Y + 11.5);
-    x.textBaseline = "alphabetic";
-    return w;
-  };
-
-  // ---------- 5 · constelación de nodos (fondo de la portada) ----------
+  // ---------- 5 · constelación de nodos (fondo de toda la portada) ----------
+  // El lienzo está fijo a la pantalla; al desplazarse, los nodos suben un poco más lento que la página.
   const constellation = (el) => {
     const s = canvasIn(el);
-    track(s, el.parentElement);
-    let P = [], v = -1;
+    track(s, document.documentElement);
+    const D = 120, MR = 160;
+    let P = [], W = 0, H = 0, sy = scrollY;
+    const node = () => ({ x: R() * s.w, y: R() * s.h, vx: (R() - 0.5) * 24, vy: (R() - 0.5) * 24 });
+    const fit = () => {
+      // al cambiar el tamaño (por ejemplo la barra del navegador en el celular) los nodos se reacomodan, no se rehacen
+      const n = Math.max(18, Math.min(120, Math.round((s.w * s.h) / 11000)));
+      if (W && H) P.forEach((p) => { p.x *= s.w / W; p.y *= s.h / H; });
+      while (P.length < n) P.push(node());
+      P.length = n;
+      W = s.w; H = s.h;
+    };
+    s.onfit = fit;
+    fit();
     return {
       s,
       frame(t, dt) {
-        if (v !== s.v) {
-          v = s.v;
-          const n = Math.min(110, Math.round((s.w * s.h) / 9000));
-          P = Array.from({ length: n }, () => ({ x: R() * s.w, y: R() * s.h, vx: (R() - 0.5) * 24, vy: (R() - 0.5) * 24 }));
-        }
-        const x = s.x, D = 120;
+        const x = s.x, dy = scrollY - sy;
+        sy = scrollY;
         x.clearRect(0, 0, s.w, s.h);
         for (const p of P) {
+          p.y -= dy * 0.35;
+          if (p.y < -20) p.y += s.h + 40; else if (p.y > s.h + 20) p.y -= s.h + 40;
           if (s.m.in) {
-            const dx = s.m.x - p.x, dy = s.m.y - p.y, d = Math.hypot(dx, dy);
-            if (d < 160 && d > 1) { p.vx += (dx / d) * 18 * dt; p.vy += (dy / d) * 18 * dt; }
+            const ex = s.m.x - p.x, ey = s.m.y - p.y, d = Math.hypot(ex, ey);
+            if (d < MR && d > 1) { p.vx += (ex / d) * 18 * dt; p.vy += (ey / d) * 18 * dt; }
           }
           const sp = Math.hypot(p.vx, p.vy);
           if (sp > 30) { p.vx *= 30 / sp; p.vy *= 30 / sp; }
           p.x += p.vx * dt; p.y += p.vy * dt;
-          if (p.x < 0 || p.x > s.w) p.vx *= -1;
-          if (p.y < 0 || p.y > s.h) p.vy *= -1;
-          p.x = clamp(p.x, 0, s.w); p.y = clamp(p.y, 0, s.h);
+          if (p.x < 0 || p.x > s.w) { p.vx *= -1; p.x = clamp(p.x, 0, s.w); }
         }
         x.lineWidth = 1;
         for (let i = 0; i < P.length; i++) {
           const a = P[i];
           for (let j = i + 1; j < P.length; j++) {
-            const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-            if (d < D) { x.strokeStyle = col("accent", (1 - d / D) * 0.3); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+            const b = P[j], ddx = a.x - b.x, ddy = a.y - b.y;
+            if (Math.abs(ddx) > D || Math.abs(ddy) > D) continue;
+            const d = Math.hypot(ddx, ddy);
+            if (d < D) { x.strokeStyle = col("accent", (1 - d / D) * 0.24); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
           }
           if (s.m.in) {
             const d = Math.hypot(a.x - s.m.x, a.y - s.m.y);
-            if (d < 160) { x.strokeStyle = col("accent", (1 - d / 160) * 0.45); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(s.m.x, s.m.y); x.stroke(); }
+            if (d < MR) { x.strokeStyle = col("accent", (1 - d / MR) * 0.4); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(s.m.x, s.m.y); x.stroke(); }
           }
         }
-        x.fillStyle = col("accent", 0.6);
+        x.fillStyle = col("accent", 0.5);
         for (const p of P) { x.beginPath(); x.arc(p.x, p.y, 1.9, 0, TAU); x.fill(); }
       },
     };
@@ -203,187 +199,6 @@
         for (let i = 0; i < g.length; i++) if (g[i] > 0.1 && g[i] < 1) x.fillRect((i % gw) * cw + 1, Math.floor(i / gw) * cw + 1, cw - 2, cw - 2);
         x.fillStyle = col("accent", 0.17);
         for (let i = 0; i < g.length; i++) if (g[i] === 1) x.fillRect((i % gw) * cw + 1, Math.floor(i / gw) * cw + 1, cw - 2, cw - 2);
-      },
-    };
-  };
-
-  // ---------- 1 · red neuronal con pulsos ----------
-  const network = (el) => {
-    const s = canvasIn(el);
-    track(s, el);
-    const L = [4, 6, 6, 3];
-    let W, B, A, goal, got, P = [], next = 0;
-    const build = () => {
-      W = L.slice(1).map((m, l) => Array.from({ length: L[l] }, () => Array.from({ length: m }, () => R() * 2 - 1)));
-      B = L.map((n) => Array.from({ length: n }, () => (R() - 0.5) * 0.6));
-      A = L.map((n) => new Float32Array(n));
-      P = []; next = 0;
-    };
-    build();
-    el.addEventListener("click", build);
-    const pos = (l, i) => [s.w * (0.1 + (0.8 * l) / (L.length - 1)), s.h * (0.06 + (0.8 * (i + 0.5)) / L[l])];
-    const send = (l, i) => {
-      for (let j = 0; j < L[l + 1]; j++) {
-        const w = W[l][i][j];
-        if (Math.abs(w) * goal[l][i] > 0.12) P.push({ l, a: i, b: j, p: -R() * 0.15, v: w, k: Math.abs(w) * goal[l][i] });
-      }
-    };
-    const wave = () => {
-      // valores de entrada al azar y la pasada hacia adelante completa (sigmoide); los pulsos la muestran capa por capa
-      goal = [Array.from({ length: L[0] }, () => 0.15 + R() * 0.85)];
-      for (let l = 1; l < L.length; l++) {
-        goal.push(Array.from({ length: L[l] }, (_, j) => {
-          let z = B[l][j];
-          for (let i = 0; i < L[l - 1]; i++) z += W[l - 1][i][j] * goal[l - 1][i];
-          return 1 / (1 + Math.exp(-2.4 * z));
-        }));
-      }
-      got = L.map((n) => new Uint8Array(n));
-      for (let i = 0; i < L[0]; i++) { A[0][i] = goal[0][i]; got[0][i] = 1; send(0, i); }
-    };
-    return {
-      s,
-      frame(t, dt) {
-        const x = s.x;
-        x.clearRect(0, 0, s.w, s.h);
-        if (dt > 0 && t > next) { next = t + 2.4; wave(); }
-        else if (!goal) wave();
-        let hov = null;
-        if (s.m.in) for (let l = 0; l < L.length; l++) for (let i = 0; i < L[l]; i++) {
-          const [px, py] = pos(l, i);
-          if ((px - s.m.x) ** 2 + (py - s.m.y) ** 2 < 320) hov = [l, i];
-        }
-        for (let l = 0; l < W.length; l++) for (let i = 0; i < L[l]; i++) for (let j = 0; j < L[l + 1]; j++) {
-          const w = W[l][i][j], [x1, y1] = pos(l, i), [x2, y2] = pos(l + 1, j);
-          const on = hov && ((hov[0] === l && hov[1] === i) || (hov[0] === l + 1 && hov[1] === j));
-          x.strokeStyle = col(w > 0 ? "accent" : "warm", on ? 0.9 : hov ? 0.05 : 0.07 + 0.25 * Math.abs(w));
-          x.lineWidth = on ? 1 + 2 * Math.abs(w) : 1;
-          x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
-        }
-        P = P.filter((q) => {
-          q.p += dt * 1.6;
-          if (q.p >= 1) {
-            const l = q.l + 1, b = q.b;
-            A[l][b] = Math.max(A[l][b], goal[l][b]);
-            if (!got[l][b]) { got[l][b] = 1; if (l < L.length - 1) send(l, b); }
-            return false;
-          }
-          if (q.p < 0) return true;
-          const [x1, y1] = pos(q.l, q.a), [x2, y2] = pos(q.l + 1, q.b);
-          x.fillStyle = col(q.v > 0 ? "accent" : "warm", 0.95);
-          x.beginPath(); x.arc(x1 + (x2 - x1) * q.p, y1 + (y2 - y1) * q.p, 1.6 + 2.2 * Math.min(1, q.k), 0, TAU); x.fill();
-          return true;
-        });
-        // si ningún pulso llega a una neurona (todos sus pesos de entrada son chicos), se enciende igual al pasar la ola
-        if (dt > 0 && goal && !P.length) for (let l = 1; l < L.length; l++) for (let i = 0; i < L[l]; i++) if (!got[l][i]) { got[l][i] = 1; A[l][i] = Math.max(A[l][i], goal[l][i]); }
-        const r = Math.max(6, Math.min(11, s.h / 24));
-        for (let l = 0; l < L.length; l++) for (let i = 0; i < L[l]; i++) {
-          A[l][i] *= 1 - dt * 0.45;
-          const [px, py] = pos(l, i);
-          x.fillStyle = col("card");
-          x.strokeStyle = col(hov && hov[0] === l && hov[1] === i ? "accent" : "line");
-          x.lineWidth = 1.5;
-          x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); x.stroke();
-          x.fillStyle = col("accent", 0.1 + 0.9 * A[l][i]);
-          x.beginPath(); x.arc(px, py, r - 2.5, 0, TAU); x.fill();
-        }
-        x.fillStyle = col("faint"); x.font = `12px ${MONO}`; x.textAlign = "center";
-        T.layers.forEach((n, l) => x.fillText(n, pos(l, 0)[0], s.h - 8));
-      },
-    };
-  };
-
-  // ---------- 7 · descenso por gradiente ----------
-  const descent = (el) => {
-    const s = canvasIn(el);
-    const X0 = -2, X1 = 2, Y0 = -0.9, Y1 = 1.6;
-    const f = (x, y) => (1 - x) ** 2 + 8 * (y - x * x) ** 2;
-    const grad = (x, y) => [-2 * (1 - x) - 32 * x * (y - x * x), 16 * (y - x * x)];
-    const toS = (x, y) => [((x - X0) / (X1 - X0)) * s.w, ((Y1 - y) / (Y1 - Y0)) * s.h];
-    const KIND = [["gd", "text", 0.004], ["mom", "warm", 0.002], ["adam", "accent", 0.03]];
-    let bg = null, bv = -1, btv = -1, O = [], T0 = 0;
-    const start = (x0, y0) => {
-      T0 = 0;
-      O = KIND.map(([k, c, lr], i) => ({ k, c, lr, n: T.opt[i], p: [x0, y0], v: [0, 0], m: [0, 0], q: [0, 0], t: 0, path: [[x0, y0]], dead: false }));
-    };
-    start(-1.5, 1.3);
-    el.addEventListener("click", (e) => {
-      const r = el.getBoundingClientRect();
-      start(X0 + ((e.clientX - r.left) / s.w) * (X1 - X0), Y1 - ((e.clientY - r.top) / s.h) * (Y1 - Y0));
-    });
-    const update = (o) => {
-      if (o.dead) return;
-      const g = grad(o.p[0], o.p[1]);
-      if (o.k === "adam") {
-        o.t++;
-        for (let i = 0; i < 2; i++) {
-          o.m[i] = 0.9 * o.m[i] + 0.1 * g[i];
-          o.q[i] = 0.999 * o.q[i] + 0.001 * g[i] * g[i];
-          o.p[i] -= (o.lr * (o.m[i] / (1 - Math.pow(0.9, o.t)))) / (Math.sqrt(o.q[i] / (1 - Math.pow(0.999, o.t))) + 1e-8);
-        }
-      } else if (o.k === "mom") {
-        for (let i = 0; i < 2; i++) { o.v[i] = 0.9 * o.v[i] + g[i]; o.p[i] -= o.lr * o.v[i]; }
-      } else { o.p[0] -= o.lr * g[0]; o.p[1] -= o.lr * g[1]; }
-      if (!isFinite(o.p[0]) || Math.abs(o.p[0]) > 4 || Math.abs(o.p[1]) > 4) o.dead = true;
-      else o.path.push([o.p[0], o.p[1]]);
-    };
-    const paint = () => {
-      const w = Math.max(1, Math.round(s.w * s.d)), h = Math.max(1, Math.round(s.h * s.d));
-      const oc = document.createElement("canvas");
-      oc.width = w; oc.height = h;
-      const ox = oc.getContext("2d"), im = ox.createImageData(w, h), cb = C.card, ca = C.accent, lv = new Float32Array(w * h);
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        lv[j * w + i] = Math.floor(Math.log(1 + f(X0 + ((i + 0.5) / w) * (X1 - X0), Y1 - ((j + 0.5) / h) * (Y1 - Y0))) * 2.2);
-      }
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        const k = j * w + i, L = lv[k];
-        const edge = (i < w - 1 && lv[k + 1] !== L) || (j < h - 1 && lv[k + w] !== L) || (i > 0 && lv[k - 1] !== L);
-        const a = edge ? 0.26 : Math.max(0, 0.14 - L * 0.012);
-        for (let c = 0; c < 3; c++) im.data[k * 4 + c] = cb[c] * (1 - a) + ca[c] * a;
-        im.data[k * 4 + 3] = 255;
-      }
-      ox.putImageData(im, 0, 0);
-      bg = oc;
-    };
-    return {
-      s,
-      frame(t, dt) {
-        if (bv !== s.v || btv !== themeV) { paint(); bv = s.v; btv = themeV; }
-        if (dt > 0) {
-          T0 += dt;
-          if (T0 > 8) start(-1.8 + R() * 1.1, -0.6 + R() * 2);
-          else for (let i = 0; i < 3; i++) O.forEach(update);
-        }
-        const x = s.x;
-        x.drawImage(bg, 0, 0, s.w, s.h);
-        const [mx, my] = toS(1, 1);
-        x.strokeStyle = col("text"); x.lineWidth = 2;
-        x.beginPath(); x.moveTo(mx - 5, my - 5); x.lineTo(mx + 5, my + 5); x.moveTo(mx + 5, my - 5); x.lineTo(mx - 5, my + 5); x.stroke();
-        x.fillStyle = col("text"); x.font = `12px ${MONO}`; x.textAlign = "right";
-        x.fillText(T.min, mx - 10, my - 8);
-        O.forEach((o) => {
-          x.strokeStyle = col(o.c, 0.85); x.lineWidth = 2;
-          x.beginPath();
-          o.path.forEach((p, k) => { const [a, b] = toS(p[0], p[1]); if (k) x.lineTo(a, b); else x.moveTo(a, b); });
-          x.stroke();
-        });
-        // etiquetas: una columna a la derecha de los puntos (o a la izquierda si no entra), sin pisarse entre sí
-        x.font = `12px ${MONO}`;
-        const pts = O.map((o) => toS(o.p[0], o.p[1]));
-        const wmax = Math.max(...O.map((o) => x.measureText(o.n).width + 14));
-        const right = Math.max(...pts.map((p) => p[0])) + 14;
-        const tx = right + wmax < s.w - 4 ? right : Math.max(4, Math.min(...pts.map((p) => p[0])) - 14 - wmax);
-        const lab = O.map((o, i) => ({ o, p: pts[i], y: clamp(pts[i][1] - 11, 4, s.h - 26) })).sort((a, b) => a.y - b.y);
-        for (let i = 1; i < lab.length; i++) lab[i].y = Math.max(lab[i].y, lab[i - 1].y + 26);
-        const over = lab[lab.length - 1].y - (s.h - 26);
-        if (over > 0) lab.forEach((q) => { q.y -= over; });
-        lab.forEach((q) => {
-          const ex = tx > q.p[0] ? tx : tx + x.measureText(q.o.n).width + 14;
-          x.strokeStyle = col(q.o.c, 0.45); x.lineWidth = 1;
-          x.beginPath(); x.moveTo(q.p[0], q.p[1]); x.lineTo(ex, q.y + 11); x.stroke();
-          x.fillStyle = col(q.o.c); x.beginPath(); x.arc(q.p[0], q.p[1], 5, 0, TAU); x.fill();
-          tag(x, q.o.n, tx, q.y, col(q.o.c));
-        });
       },
     };
   };
@@ -604,7 +419,7 @@
   };
 
   // ---------- registro y bucle compartido ----------
-  const MAKERS = { constellation, life, network, descent, convolution, terminal, detector };
+  const MAKERS = { constellation, life, convolution, terminal, detector };
   const DECOR = new Set(["constellation", "life", "detector"]);
   const live = new Set();
   let raf = 0, last = 0;

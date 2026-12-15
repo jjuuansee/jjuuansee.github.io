@@ -20,11 +20,10 @@ All of them live in `assets/js/effects.js` (canvas, no libraries) and are placed
 
 | Effect | Where |
 |---|---|
-| Node constellation that follows the pointer | home hero background |
+| Node constellation that follows the pointer | background of the whole home page (fades out behind the contact section) |
 | Headings that decode as they appear | home hero and section titles |
 | Numbers that count up | key figures and project metrics |
 | Live wind-turbine detector (EWMA z-score, alert, location consensus) | wind project card on the home page |
-| Forward pass through a small network, and gradient descent vs. momentum vs. Adam | end of the Skills section |
 | Step-by-step 3×3 convolution, and a terminal replaying the runs | chest X-ray case study |
 | Conway's Game of Life | contact section and the 404 page |
 
