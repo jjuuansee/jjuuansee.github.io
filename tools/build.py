@@ -89,7 +89,7 @@ LAYOUT = """<!DOCTYPE html>
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:image" content="{{og_image}}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e79">
+<meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="{{a}}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{{a}}assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{a}}assets/css/style.css">

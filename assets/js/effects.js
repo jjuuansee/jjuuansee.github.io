@@ -59,7 +59,7 @@
   let themeV = 0;
   const swatch = document.createElement("div");
   swatch.hidden = true;
-  swatch.innerHTML = ["text", "muted", "faint", "line", "card", "bg-2", "accent", "good", "warm"]
+  swatch.innerHTML = ["text", "muted", "faint", "line", "card", "bg-2", "accent", "good", "warm", "c1", "c2", "c3", "c4", "c5", "c6"]
     .map((k) => `<i data-k="${k}" style="color:var(--${k})"></i>`).join("");
   document.body.append(swatch);
   const stills = [];
@@ -106,7 +106,8 @@
     track(s, document.documentElement);
     const D = 120, MR = 160;
     let P = [], W = 0, H = 0, sy = scrollY;
-    const node = () => ({ x: R() * s.w, y: R() * s.h, vx: (R() - 0.5) * 24, vy: (R() - 0.5) * 24 });
+    const HUES = ["c1", "c2", "c3", "c4", "c1", "c2", "c5"];
+    const node = () => ({ x: R() * s.w, y: R() * s.h, vx: (R() - 0.5) * 24, vy: (R() - 0.5) * 24, k: HUES[Math.floor(R() * HUES.length)] });
     const fit = () => {
       // al cambiar el tamaño (por ejemplo la barra del navegador en el celular) los nodos se reacomodan, no se rehacen
       const n = Math.max(18, Math.min(120, Math.round((s.w * s.h) / 11000)));
@@ -142,15 +143,17 @@
             const b = P[j], ddx = a.x - b.x, ddy = a.y - b.y;
             if (Math.abs(ddx) > D || Math.abs(ddy) > D) continue;
             const d = Math.hypot(ddx, ddy);
-            if (d < D) { x.strokeStyle = col("accent", (1 - d / D) * 0.24); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+            if (d < D) { x.strokeStyle = col(a.k, (1 - d / D) * 0.58); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
           }
           if (s.m.in) {
             const d = Math.hypot(a.x - s.m.x, a.y - s.m.y);
-            if (d < MR) { x.strokeStyle = col("accent", (1 - d / MR) * 0.4); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(s.m.x, s.m.y); x.stroke(); }
+            if (d < MR) { x.strokeStyle = col(a.k, (1 - d / MR) * 0.65); x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(s.m.x, s.m.y); x.stroke(); }
           }
         }
-        x.fillStyle = col("accent", 0.5);
-        for (const p of P) { x.beginPath(); x.arc(p.x, p.y, 1.9, 0, TAU); x.fill(); }
+        for (const p of P) {
+          x.fillStyle = col(p.k, 0.16); x.beginPath(); x.arc(p.x, p.y, 6, 0, TAU); x.fill();
+          x.fillStyle = col(p.k, 0.95); x.beginPath(); x.arc(p.x, p.y, 2.5, 0, TAU); x.fill();
+        }
       },
     };
   };
@@ -159,7 +162,7 @@
   const life = (el) => {
     const s = canvasIn(el);
     track(s, el.parentElement);
-    const cw = 14;
+    const cw = 14, BAND = ["c1", "c2", "c4", "c3"];
     let g, gw = 1, gh = 1, v = -1, acc = 0;
     const seed = () => {
       gw = Math.max(1, Math.ceil(s.w / cw)); gh = Math.max(1, Math.ceil(s.h / cw));
@@ -195,10 +198,19 @@
         }
         const x = s.x;
         x.clearRect(0, 0, s.w, s.h);
-        x.fillStyle = col("accent", 0.06);
-        for (let i = 0; i < g.length; i++) if (g[i] > 0.1 && g[i] < 1) x.fillRect((i % gw) * cw + 1, Math.floor(i / gw) * cw + 1, cw - 2, cw - 2);
-        x.fillStyle = col("accent", 0.17);
-        for (let i = 0; i < g.length; i++) if (g[i] === 1) x.fillRect((i % gw) * cw + 1, Math.floor(i / gw) * cw + 1, cw - 2, cw - 2);
+        for (let cx = 0; cx < gw; cx++) {
+          // color de la columna: un degradado azul → violeta → rosa → cian a lo ancho
+          const u = (cx / Math.max(1, gw - 1)) * (BAND.length - 1), b0 = Math.floor(u), f = u - b0;
+          const A = C[BAND[b0]], Bc = C[BAND[Math.min(BAND.length - 1, b0 + 1)]];
+          const rgb = [0, 1, 2].map((q) => Math.round(A[q] + (Bc[q] - A[q]) * f)).join(",");
+          for (const alive of [false, true]) {
+            x.fillStyle = `rgba(${rgb},${alive ? 0.44 : 0.15})`;
+            for (let cy = 0; cy < gh; cy++) {
+              const v = g[cy * gw + cx];
+              if (alive ? v === 1 : v > 0.1 && v < 1) x.fillRect(cx * cw + 1, cy * cw + 1, cw - 2, cw - 2);
+            }
+          }
+        }
       },
     };
   };
@@ -257,15 +269,15 @@
         for (let i = 0; i < M * M; i++) {
           const v = out[i], X = ox + (i % M) * c, Y = oy + Math.floor(i / M) * c;
           if (isNaN(v)) { x.strokeStyle = col("line"); x.strokeRect(X + 0.5, Y + 0.5, c - 2, c - 2); }
-          else { x.fillStyle = col(v >= 0 ? "accent" : "warm", Math.min(1, 0.08 + Math.abs(v) / NORM[kn])); x.fillRect(X, Y, c - 1, c - 1); }
+          else { x.fillStyle = col(v >= 0 ? "c1" : "c4", Math.min(1, 0.12 + Math.abs(v) / NORM[kn])); x.fillRect(X, Y, c - 1, c - 1); }
         }
-        x.strokeStyle = col("accent", 0.35);
+        x.strokeStyle = col("c2", 0.5);
         x.beginPath();
         x.moveTo(ix + (cx + 3) * c, iy + cy * c); x.lineTo(kx, ky);
         x.moveTo(ix + (cx + 3) * c, iy + (cy + 3) * c); x.lineTo(kx, ky + 3 * kc);
         x.moveTo(kx + 3 * kc, ky + 1.5 * kc); x.lineTo(ox + cx * c, oy + (cy + 0.5) * c);
         x.stroke();
-        x.strokeStyle = col("accent"); x.lineWidth = 2;
+        x.strokeStyle = col("c2"); x.lineWidth = 2;
         x.strokeRect(ix + cx * c - 1, iy + cy * c - 1, 3 * c + 1, 3 * c + 1);
         x.strokeRect(ox + cx * c - 1, oy + cy * c - 1, c + 1, c + 1);
         x.font = `600 ${Math.max(10, Math.min(14, kc * 0.38))}px ${MONO}`;
@@ -273,7 +285,7 @@
         for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
           const v = K[kn][j * 3 + i];
           x.fillStyle = col("bg-2"); x.fillRect(kx + i * kc, ky + j * kc, kc - 2, kc - 2);
-          x.fillStyle = col(v > 0 ? "accent" : v < 0 ? "warm" : "faint");
+          x.fillStyle = col(v > 0 ? "c1" : v < 0 ? "c4" : "faint");
           x.fillText(kn === 2 ? "1/9" : String(v), kx + (i + 0.5) * kc - 1, ky + (j + 0.5) * kc - 1);
         }
         x.font = `12px ${MONO}`;
@@ -301,8 +313,12 @@
       ["o", T.term[2]], ["c", "python ensemble.py --top 5 --soft-vote"], ["bar", T.term[3]], ["ok", T.term[4]],
       ["c", "python evaluate.py --split external"], ["wr", T.term[5]],
     ];
-    const full = (label) => `${label} ${"█".repeat(20)} 100%`;
-    const line = (l) => (l[0] === "c" ? `<div><b>$</b> ${esc(l[1])}</div>` : `<div class="${l[0] === "o" ? "" : l[0]}">${esc(l[1])}</div>`);
+    const barLine = (label, p) => {
+      const k = Math.round(p * 20);
+      return `<div class="dim">${esc(label)} <span class="bar">${"█".repeat(k)}</span>${"░".repeat(20 - k)} ${Math.round(p * 100)}%</div>`;
+    };
+    const line = (l) => (l[0] === "c" ? `<div><b>$</b> ${esc(l[1])}</div>` : l[0] === "bar" ? barLine(l[1], 1)
+      : `<div class="${l[0] === "o" ? "" : l[0]}">${esc(l[1])}</div>`);
     let li = 0, ci = 0, bar = 0, wait = 0, lines = [];
     return {
       frame(t, dt) {
@@ -317,14 +333,13 @@
           if (ci > s[1].length + 14) { lines.push(s); li++; ci = 0; tail = ""; wait = 0.25; }
         } else if (s[0] === "bar") {
           bar = Math.min(1, bar + dt * 0.6);
-          const k = Math.round(bar * 20);
-          tail = `<div class="dim">${esc(s[1])} ${"█".repeat(k)}${"░".repeat(20 - k)} ${Math.round(bar * 100)}%</div>`;
-          if (bar >= 1) { lines.push(["dim", full(s[1])]); li++; bar = 0; tail = ""; wait = 0.3; }
+          tail = barLine(s[1], bar);
+          if (bar >= 1) { lines.push(s); li++; bar = 0; tail = ""; wait = 0.3; }
         } else { lines.push(s); li++; wait = 0.45; }
         box.innerHTML = lines.map(line).join("") + tail;
       },
       finish() {
-        lines = S.map((l) => (l[0] === "bar" ? ["dim", full(l[1])] : l));
+        lines = S.slice();
         li = S.length; wait = -1e9;
         box.innerHTML = lines.map(line).join("");
       },
@@ -482,8 +497,8 @@
       for (const o of chars) {
         if (o.c === " " || t >= o.at) html += esc(o.c);
         else {
-          if (!o.g || R() < 0.3) o.g = GLYPHS[Math.floor(R() * GLYPHS.length)];
-          html += `<span class="glyph">${esc(o.g)}</span>`;
+          if (!o.g || R() < 0.3) { o.g = GLYPHS[Math.floor(R() * GLYPHS.length)]; o.k = 1 + Math.floor(R() * 5); }
+          html += `<span class="glyph k${o.k}">${esc(o.g)}</span>`;
         }
       }
       vis.innerHTML = html;
